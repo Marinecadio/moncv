@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Administration du CV — Éditeur statique</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --accent: #3730a3;
+        --accent-soft: #eef2ff;
+        --accent-border: #c7d2fe;
+        --danger: #b91c1c;
+        --danger-soft: #fef2f2;
+        --ok: #15803d;
+        --ok-soft: #f0fdf4;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0.75rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-width: 0;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.1rem;
+        height: 2.1rem;
+        border-radius: 0.5rem;
+        background: var(--text);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .save-status {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        padding: 0.48rem 0.8rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.15s, border-color 0.15s;
+      }
+
+      .btn:hover {
+        background: var(--surface-alt);
+      }
+
+      .btn-primary {
+        background: var(--text);
+        border-color: var(--text);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: #1e293b;
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .btn-accent:hover {
+        background: #312e81;
+      }
+
+      .btn-danger {
+        color: var(--danger);
+        border-color: #fecaca;
+        background: var(--danger-soft);
+      }
+
+      .btn-danger:hover {
+        background: #fee2e2;
+      }
+
+      .btn-sm {
+        padding: 0.28rem 0.55rem;
+        font-size: 0.76rem;
+      }
+
+      .btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      .banner {
+        max-width: 1440px;
+        margin: 0.75rem auto 0;
+        padding: 0 1rem;
+      }
+
+      .banner-box {
+        border-radius: 0.65rem;
+        padding: 0.65rem 0.9rem;
+        font-size: 0.84rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        border: 1px solid var(--accent-border);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .banner-box.error {
+        border-color: #fecaca;
+        background: var(--danger-soft);
+        color: var(--danger);
+      }
+
+      .banner-box.success {
+        border-color: #bbf7d0;
+        background: var(--ok-soft);
+        color: var(--ok);
+      }
+
+      .mobile-view-switch {
+        max-width: 1440px;
+        margin: 0.75rem auto 0;
+        padding: 0 1rem;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      .workspace {
+        max-width: 1440px;
+        margin: 0.75rem auto 2rem;
+        padding: 0 1rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        align-items: start;
+      }
+
+      @media (min-width: 1080px) {
+        .mobile-view-switch {
+          display: none;
+        }
+        .workspace {
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        }
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.9rem;
+        overflow: hidden;
+      }
+
+      .panel-hidden {
+        display: none;
+      }
+
+      @media (min-width: 1080px) {
+        .panel-hidden {
+          display: block;
+        }
+      }
+
+      .section-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface-alt);
+      }
+
+      .tab-btn {
+        padding: 0.38rem 0.7rem;
+        border-radius: 0.45rem;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab-btn:hover {
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background: var(--surface);
+        border-color: var(--border-strong);
+        color: var(--accent);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      }
+
+      .form-body {
+        padding: 1.15rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      @media (min-width: 640px) {
+        .field-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .field label,
+      .field-label {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .input,
+      .textarea {
+        width: 100%;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 0.48rem;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.88rem;
+      }
+
+      .textarea {
+        min-height: 5.5rem;
+        resize: vertical;
+      }
+
+      .checkbox-row {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.82rem;
+        color: var(--text);
+      }
+
+      .card-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .item-card {
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.9rem;
+        background: #fcfdff;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .item-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .item-card-title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--text);
+        margin: 0;
+      }
+
+      .item-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+
+      .sublist {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+
+      .sublist-row {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .sublist-row .input {
+        flex: 1;
+      }
+
+      .photo-box {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem;
+        border: 1px dashed var(--border-strong);
+        border-radius: 0.75rem;
+        background: var(--surface-alt);
+      }
+
+      .photo-thumb {
+        width: 4.5rem;
+        height: 4.5rem;
+        border-radius: 0.75rem;
+        object-fit: cover;
+        border: 1px solid var(--border-strong);
+        background: var(--text);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      .hint {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin: 0;
+      }
+
+      /* Apercu du CV */
+      .preview-header {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface-alt);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .preview-header h2 {
+        margin: 0;
+        font-size: 0.88rem;
+        font-weight: 700;
+      }
+
+      .preview-canvas {
+        padding: 1.25rem;
+        background: var(--bg);
+        max-height: calc(100vh - 10rem);
+        overflow-y: auto;
+      }
+
+      .cv-sheet {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .cv-hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.9rem;
+        padding: 1.25rem;
+      }
+
+      .cv-hero-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .cv-avatar-img {
+        width: 4rem;
+        height: 4rem;
+        border-radius: 0.75rem;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .cv-avatar-mono {
+        width: 3.75rem;
+        height: 3.75rem;
+        border-radius: 0.75rem;
+        background: var(--text);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 1.15rem;
+        flex-shrink: 0;
+      }
+
+      .cv-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 0.4rem;
+        align-items: center;
+      }
+
+      .cv-badge {
+        display: inline-block;
+        padding: 0.15rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid var(--accent-border);
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+
+      .cv-loc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+
+      .cv-name {
+        margin: 0;
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .cv-title {
+        margin: 0.35rem 0 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--accent);
+      }
+
+      .cv-tagline {
+        margin: 0.75rem 0 0;
+        font-size: 0.85rem;
+        color: #334155;
+      }
+
+      .cv-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 0.85rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .cv-link-pill {
+        display: inline-block;
+        padding: 0.3rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 0.78rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .cv-sec {
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+      }
+
+      .cv-sec-title {
+        margin: 0 0 0.75rem;
+        font-size: 1.1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .cv-sec-bar {
+        width: 0.25rem;
+        height: 1.1rem;
+        border-radius: 999px;
+        background: var(--accent);
+        display: inline-block;
+      }
+
+      .cv-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 0.75rem;
+        padding: 0.9rem;
+      }
+
+      .cv-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .cv-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+
+      .cv-grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+      }
+
+      @media (min-width: 640px) {
+        .cv-grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cv-grid-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .cv-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      .cv-card-title {
+        margin: 0;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .cv-card-sub {
+        margin: 0.15rem 0 0;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .cv-period {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #334155;
+        background: var(--surface-alt);
+        padding: 0.18rem 0.55rem;
+        border-radius: 999px;
+      }
+
+      .cv-text {
+        margin: 0.5rem 0 0;
+        font-size: 0.82rem;
+        color: #334155;
+      }
+
+      .cv-ul {
+        margin: 0.5rem 0 0;
+        padding-left: 1.15rem;
+        font-size: 0.82rem;
+        color: #334155;
+      }
+
+      .cv-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: 0.55rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .cv-tag {
+        padding: 0.18rem 0.5rem;
+        border-radius: 0.4rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-size: 0.74rem;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-badge" aria-hidden="true">CV</span>
+          <div>
+            <h1 class="brand-title">Éditeur du CV</h1>
+            <div id="save-status" class="save-status" role="status" aria-live="polite">
+              Chargement...
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="btn" for="load-html-input">
+            Charger index.html
+            <input id="load-html-input" type="file" accept=".html,.htm" class="sr-only" />
+          </label>
+          <button id="reload-source-btn" type="button" class="btn">Recharger la source</button>
+          <button id="export-json-btn" type="button" class="btn">Exporter JSON</button>
+          <label class="btn" for="import-json-input">
+            Importer JSON
+            <input id="import-json-input" type="file" accept="application/json,.json" class="sr-only" />
+          </label>
+          <button id="publish-btn" type="button" class="btn btn-accent">Publier (index.html)</button>
+          <a href="./" class="btn btn-primary">Voir le CV</a>
+        </div>
+      </div>
+    </header>
+
+    <div id="banner-container" class="banner" aria-live="polite"></div>
+
+    <div class="mobile-view-switch" role="tablist" aria-label="Basculer entre formulaire et aperçu">
+      <button id="mobile-tab-edit" type="button" class="btn btn-primary" aria-selected="true">Édition</button>
+      <button id="mobile-tab-preview" type="button" class="btn" aria-selected="false">Aperçu du CV</button>
+    </div>
+
+    <main class="workspace">
+      <section id="editor-panel" class="panel" aria-label="Formulaire d'édition du CV">
+        <div id="section-tabs" class="section-tabs" role="tablist" aria-label="Sections du CV"></div>
+        <div id="form-body" class="form-body"></div>
+      </section>
+
+      <section id="preview-panel" class="panel panel-hidden" aria-label="Aperçu en direct du CV">
+        <div class="preview-header">
+          <h2>Aperçu en direct (brouillon)</h2>
+          <span class="hint">Texte échappé — aucune balise exécutée</span>
+        </div>
+        <div class="preview-canvas">
+          <div id="cv-preview" class="cv-sheet"></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        'use strict'
+
+        const STORAGE_DRAFT_KEY = 'moncv_admin_draft_v1'
+        const STORAGE_TEMPLATE_KEY = 'moncv_admin_template_html_v1'
+
+        const SECTION_TABS = [
+          { key: 'header', label: 'En-tête & Photo' },
+          { key: 'profile', label: 'Profil' },
+          { key: 'experiences', label: 'Expériences' },
+          { key: 'projects', label: "Projets d'étude" },
+          { key: 'engagements', label: 'Engagements' },
+          { key: 'education', label: 'Formation' },
+          { key: 'skills', label: 'Compétences' },
+          { key: 'languages', label: 'Langues' },
+          { key: 'contact', label: 'Contact' },
+        ]
+
+        const state = {
+          activeTab: 'header',
+          data: null,
+          templateHtml: '',
+          saveTimer: null,
+        }
+
+        const els = {
+          saveStatus: document.getElementById('save-status'),
+          bannerContainer: document.getElementById('banner-container'),
+          sectionTabs: document.getElementById('section-tabs'),
+          formBody: document.getElementById('form-body'),
+          cvPreview: document.getElementById('cv-preview'),
+          editorPanel: document.getElementById('editor-panel'),
+          previewPanel: document.getElementById('preview-panel'),
+          mobileTabEdit: document.getElementById('mobile-tab-edit'),
+          mobileTabPreview: document.getElementById('mobile-tab-preview'),
+          loadHtmlInput: document.getElementById('load-html-input'),
+          reloadSourceBtn: document.getElementById('reload-source-btn'),
+          exportJsonBtn: document.getElementById('export-json-btn'),
+          importJsonInput: document.getElementById('import-json-input'),
+          publishBtn: document.getElementById('publish-btn'),
+        }
+
+        function node(tag, className, text) {
+          const el = document.createElement(tag)
+          if (className) el.className = className
+          if (text !== undefined && text !== null) el.textContent = String(text)
+          return el
+        }
+
+        function str(v) {
+          return typeof v === 'string' ? v : ''
+        }
+
+        function sanitizeHref(raw) {
+          if (typeof raw !== 'string') return null
+          const trimmed = raw.trim()
+          if (!trimmed) return null
+          if (
+            trimmed.startsWith('#') ||
+            trimmed.startsWith('./') ||
+            trimmed.startsWith('/') ||
+            /^https?:\/\//i.test(trimmed) ||
+            /^mailto:/i.test(trimmed) ||
+            /^tel:/i.test(trimmed)
+          ) {
+            return trimmed
+          }
+          return null
+        }
+
+        function isSafeImageDataUrl(src) {
+          return (
+            typeof src === 'string' &&
+            /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src.trim())
+          )
+        }
+
+        function showBanner(message, type = 'info', extraButton = null) {
+          els.bannerContainer.replaceChildren()
+          if (!message) return
+          const box = node('div', `banner-box${type === 'error' ? ' error' : type === 'success' ? ' success' : ''}`)
+          box.appendChild(node('span', '', message))
+          if (extraButton) {
+            box.appendChild(extraButton)
+          }
+          els.bannerContainer.appendChild(box)
+        }
+
+        function createEmptyStructure() {
+          return {
+            meta: { pageTitle: '', description: '' },
+            ui: {
+              skipToContent: 'Aller au contenu principal',
+              navAriaLabel: 'Navigation principale du CV',
+              topLinkAriaLabel: 'Revenir en haut de la page',
+              menuToggleLabel: 'Ouvrir ou fermer le menu de navigation',
+              printButtonLabel: 'Imprimer / PDF',
+              printButtonAriaLabel: "Imprimer le CV ou l'enregistrer au format PDF",
+              headerLinksAriaLabel: 'Coordonnées principales',
+              footerNote: '',
+              footerLegalLabel: 'Mentions légales',
+              footerLegalHref: './mentions-legales.html',
+            },
+            navigation: [
+              { id: 'profil', label: 'Profil' },
+              { id: 'experiences', label: 'Expériences' },
+              { id: 'projets', label: "Projets d'étude" },
+              { id: 'engagements', label: 'Engagements' },
+              { id: 'formation', label: 'Formation' },
+              { id: 'competences', label: 'Compétences' },
+              { id: 'langues', label: 'Langues' },
+              { id: 'contact', label: 'Contact' },
+            ],
+            header: {
+              id: 'entete',
+              name: '',
+              initials: '',
+              avatarAlt: '',
+              availabilityBadge: '',
+              targetTitle: '',
+              tagline: '',
+              location: '',
+              photo: '',
+              links: [],
+            },
+            sections: {
+              profile: { id: 'profil', title: 'Profil', summary: '' },
+              experiences: { id: 'experiences', title: 'Expériences professionnelles', items: [] },
+              projects: { id: 'projets', title: "Projets d'étude", items: [] },
+              engagements: { id: 'engagements', title: 'Engagements', items: [] },
+              education: { id: 'formation', title: 'Formation', items: [] },
+              skills: { id: 'competences', title: 'Compétences', groups: [] },
+              languages: { id: 'langues', title: 'Langues', items: [] },
+              contact: { id: 'contact', title: 'Contact', intro: '', methods: [] },
+            },
+          }
+        }
+
+        function normalizeCvData(raw) {
+          const base = createEmptyStructure()
+          if (!raw || typeof raw !== 'object') {
+            throw new Error('Format JSON invalide.')
+          }
+
+          const d = base
+          d.meta.pageTitle = str(raw.meta?.pageTitle)
+          d.meta.description = str(raw.meta?.description)
+          if (raw.ui && typeof raw.ui === 'object') {
+            for (const k of Object.keys(d.ui)) {
+              if (typeof raw.ui[k] === 'string') d.ui[k] = raw.ui[k]
+            }
+          }
+          if (Array.isArray(raw.navigation) && raw.navigation.length) {
+            d.navigation = raw.navigation.map((n) => ({
+              id: str(n?.id),
+              label: str(n?.label),
+            }))
+          }
+
+          const h = raw.header || {}
+          d.header = {
+            id: str(h.id) || 'entete',
+            name: str(h.name),
+            initials: str(h.initials),
+            avatarAlt: str(h.avatarAlt),
+            availabilityBadge: str(h.availabilityBadge),
+            targetTitle: str(h.targetTitle),
+            tagline: str(h.tagline),
+            location: str(h.location),
+            photo: isSafeImageDataUrl(h.photo) ? h.photo.trim() : '',
+            links: Array.isArray(h.links)
+              ? h.links.map((l) => ({
+                  label: str(l?.label),
+                  href: str(l?.href),
+                  type: str(l?.type) || 'external',
+                  external: Boolean(l?.external),
+                  ariaLabel: str(l?.ariaLabel),
+                }))
+              : [],
+          }
+
+          const s = raw.sections || {}
+          d.sections.profile = {
+            id: str(s.profile?.id) || 'profil',
+            title: str(s.profile?.title) || 'Profil',
+            summary: str(s.profile?.summary),
+          }
+
+          d.sections.experiences = {
+            id: str(s.experiences?.id) || 'experiences',
+            title: str(s.experiences?.title) || 'Expériences professionnelles',
+            items: Array.isArray(s.experiences?.items)
+              ? s.experiences.items.map((it) => ({
+                  role: str(it?.role),
+                  organization: str(it?.organization),
+                  location: str(it?.location),
+                  period: str(it?.period),
+                  description: str(it?.description),
+                  achievements: Array.isArray(it?.achievements) ? it.achievements.map(str) : [],
+                }))
+              : [],
+          }
+
+          d.sections.projects = {
+            id: str(s.projects?.id) || 'projets',
+            title: str(s.projects?.title) || "Projets d'étude",
+            items: Array.isArray(s.projects?.items)
+              ? s.projects.items.map((it) => ({
+                  title: str(it?.title),
+                  context: str(it?.context),
+                  period: str(it?.period),
+                  description: str(it?.description),
+                }))
+              : [],
+          }
+
+          d.sections.engagements = {
+            id: str(s.engagements?.id) || 'engagements',
+            title: str(s.engagements?.title) || 'Engagements',
+            items: Array.isArray(s.engagements?.items)
+              ? s.engagements.items.map((it) => ({
+                  title: str(it?.title),
+                  organization: str(it?.organization),
+                  period: str(it?.period),
+                  description: str(it?.description),
+                }))
+              : [],
+          }
+
+          d.sections.education = {
+            id: str(s.education?.id) || 'formation',
+            title: str(s.education?.title) || 'Formation',
+            items: Array.isArray(s.education?.items)
+              ? s.education.items.map((it) => ({
+                  degree: str(it?.degree),
+                  institution: str(it?.institution),
+                  location: str(it?.location),
+                  period: str(it?.period),
+                  details: str(it?.details),
+                }))
+              : [],
+          }
+
+          d.sections.skills = {
+            id: str(s.skills?.id) || 'competences',
+            title: str(s.skills?.title) || 'Compétences',
+            groups: Array.isArray(s.skills?.groups)
+              ? s.skills.groups.map((g) => ({
+                  category: str(g?.category),
+                  items: Array.isArray(g?.items) ? g.items.map(str) : [],
+                }))
+              : [],
+          }
+
+          d.sections.languages = {
+            id: str(s.languages?.id) || 'langues',
+            title: str(s.languages?.title) || 'Langues',
+            items: Array.isArray(s.languages?.items)
+              ? s.languages.items.map((it) => ({
+                  name: str(it?.name),
+                  level: str(it?.level),
+                }))
+              : [],
+          }
+
+          d.sections.contact = {
+            id: str(s.contact?.id) || 'contact',
+            title: str(s.contact?.title) || 'Contact',
+            intro: str(s.contact?.intro),
+            methods: Array.isArray(s.contact?.methods)
+              ? s.contact.methods.map((m) => ({
+                  label: str(m?.label),
+                  value: str(m?.value),
+                  href: m?.href ? str(m.href) : null,
+                  external: Boolean(m?.external),
+                  ariaLabel: m?.ariaLabel ? str(m.ariaLabel) : null,
+                }))
+              : [],
+          }
+
+          return d
+        }
+
+        function extractFromIndexHtml(htmlText) {
+          const parser = new DOMParser()
+          const doc = parser.parseFromString(htmlText, 'text/html')
+          const scriptEl = doc.getElementById('cv-data')
+          if (!scriptEl) {
+            throw new Error('Aucun bloc <script type="application/json" id="cv-data"> trouvé dans index.html.')
+          }
+          const parsed = JSON.parse(scriptEl.textContent)
+          return {
+            data: normalizeCvData(parsed),
+            templateHtml: htmlText,
+          }
+        }
+
+        function saveDraftNow() {
+          if (!state.data) return
+          try {
+            localStorage.setItem(STORAGE_DRAFT_KEY, JSON.stringify(state.data))
+            if (state.templateHtml) {
+              localStorage.setItem(STORAGE_TEMPLATE_KEY, state.templateHtml)
+            }
+            const now = new Date()
+            const hh = String(now.getHours()).padStart(2, '0')
+            const mm = String(now.getMinutes()).padStart(2, '0')
+            const ss = String(now.getSeconds()).padStart(2, '0')
+            els.saveStatus.textContent = `Brouillon enregistré automatiquement (${hh}:${mm}:${ss})`
+          } catch (err) {
+            els.saveStatus.textContent = 'Erreur de sauvegarde locale (stockage plein).'
+            showBanner(`Impossible d'enregistrer dans localStorage : ${err.message}`, 'error')
+          }
+        }
+
+        function scheduleDraftSave() {
+          renderPreview()
+          if (state.saveTimer) clearTimeout(state.saveTimer)
+          state.saveTimer = setTimeout(saveDraftNow, 180)
+        }
+
+        function moveItem(arr, index, delta) {
+          const target = index + delta
+          if (target < 0 || target >= arr.length) return
+          const [moved] = arr.splice(index, 1)
+          arr.splice(target, 0, moved)
+          saveDraftNow()
+          renderForm()
+          renderPreview()
+        }
+
+        function removeItem(arr, index) {
+          arr.splice(index, 1)
+          saveDraftNow()
+          renderForm()
+          renderPreview()
+        }
+
+        function buildOrderButtons(arr, index, labelPrefix) {
+          const wrap = node('div', 'item-actions')
+
+          const upBtn = node('button', 'btn btn-sm', 'Monter')
+          upBtn.type = 'button'
+          upBtn.disabled = index === 0
+          upBtn.setAttribute('aria-label', `${labelPrefix} — monter`)
+          upBtn.addEventListener('click', () => moveItem(arr, index, -1))
+
+          const downBtn = node('button', 'btn btn-sm', 'Descendre')
+          downBtn.type = 'button'
+          downBtn.disabled = index === arr.length - 1
+          downBtn.setAttribute('aria-label', `${labelPrefix} — descendre`)
+          downBtn.addEventListener('click', () => moveItem(arr, index, 1))
+
+          const delBtn = node('button', 'btn btn-sm btn-danger', 'Supprimer')
+          delBtn.type = 'button'
+          delBtn.setAttribute('aria-label', `${labelPrefix} — supprimer`)
+          delBtn.addEventListener('click', () => removeItem(arr, index))
+
+          wrap.append(upBtn, downBtn, delBtn)
+          return wrap
+        }
+
+        function makeInputField(labelText, value, onChange, multiline = false, placeholder = '') {
+          const wrapper = node('div', 'field')
+          const id = `f-${Math.random().toString(36).slice(2, 9)}`
+          const label = node('label', '', labelText)
+          label.setAttribute('for', id)
+          const input = multiline ? node('textarea', 'textarea') : node('input', 'input')
+          input.id = id
+          if (!multiline) input.type = 'text'
+          input.value = value ?? ''
+          if (placeholder) input.placeholder = placeholder
+          input.addEventListener('input', () => {
+            onChange(input.value)
+            scheduleDraftSave()
+          })
+          wrapper.append(label, input)
+          return wrapper
+        }
+
+        function makeCheckboxField(labelText, checked, onChange) {
+          const label = node('label', 'checkbox-row')
+          const input = document.createElement('input')
+          input.type = 'checkbox'
+          input.checked = Boolean(checked)
+          input.addEventListener('change', () => {
+            onChange(input.checked)
+            scheduleDraftSave()
+          })
+          label.append(input, node('span', '', labelText))
+          return label
+        }
+
+        function resizeImageFile(file) {
+          return new Promise((resolve, reject) => {
+            const reader = new FileReader()
+            reader.onerror = () => reject(new Error('Lecture du fichier image impossible.'))
+            reader.onload = () => {
+              const img = new Image()
+              img.onerror = () => reject(new Error('Image invalide ou non prise en charge.'))
+              img.onload = () => {
+                const maxSide = 320
+                let w = img.naturalWidth || img.width
+                let h = img.naturalHeight || img.height
+                if (w > maxSide || h > maxSide) {
+                  if (w >= h) {
+                    h = Math.round((h * maxSide) / w)
+                    w = maxSide
+                  } else {
+                    w = Math.round((w * maxSide) / h)
+                    h = maxSide
+                  }
+                }
+                const canvas = document.createElement('canvas')
+                canvas.width = w
+                canvas.height = h
+                const ctx = canvas.getContext('2d')
+                ctx.fillStyle = '#ffffff'
+                ctx.fillRect(0, 0, w, h)
+                ctx.drawImage(img, 0, 0, w, h)
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.82)
+                resolve({ dataUrl, width: w, height: h })
+              }
+              img.src = reader.result
+            }
+            reader.readAsDataURL(file)
+          })
+        }
+
+        function renderTabs() {
+          els.sectionTabs.replaceChildren()
+          for (const tab of SECTION_TABS) {
+            const btn = node('button', 'tab-btn', tab.label)
+            btn.type = 'button'
+            btn.setAttribute('role', 'tab')
+            btn.setAttribute('aria-selected', String(state.activeTab === tab.key))
+            btn.addEventListener('click', () => {
+              state.activeTab = tab.key
+              renderTabs()
+              renderForm()
+            })
+            els.sectionTabs.appendChild(btn)
+          }
+        }
+
+        function renderHeaderForm(container) {
+          const h = state.data.header
+          const meta = state.data.meta
+
+          const photoBox = node('div', 'photo-box')
+          let thumb
+          if (isSafeImageDataUrl(h.photo)) {
+            thumb = node('img', 'photo-thumb')
+            thumb.src = h.photo
+            thumb.alt = h.avatarAlt || h.name
+          } else {
+            thumb = node('div', 'photo-thumb', h.initials || 'MC')
+          }
+
+          const photoControls = node('div', 'field')
+          const photoLabel = node('span', 'field-label', 'Photo de profil (réduite automatiquement à 320 px max)')
+          const photoBtns = node('div', 'item-actions')
+
+          const fileLabel = node('label', 'btn btn-sm', h.photo ? 'Changer la photo' : 'Ajouter une photo')
+          const fileInput = document.createElement('input')
+          fileInput.type = 'file'
+          fileInput.accept = 'image/*'
+          fileInput.className = 'sr-only'
+          fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0]
+            if (!file) return
+            try {
+              const { dataUrl, width, height } = await resizeImageFile(file)
+              h.photo = dataUrl
+              saveDraftNow()
+              renderForm()
+              renderPreview()
+              const kb = Math.round((dataUrl.length * 3) / 4 / 1024)
+              showBanner(`Photo réduite (${width}×${height} px, ~${kb} Ko) et intégrée au brouillon.`, 'success')
+            } catch (err) {
+              showBanner(err.message, 'error')
+            }
+          })
+          fileLabel.appendChild(fileInput)
+          photoBtns.appendChild(fileLabel)
+
+          if (h.photo) {
+            const removePhotoBtn = node('button', 'btn btn-sm btn-danger', 'Supprimer la photo')
+            removePhotoBtn.type = 'button'
+            removePhotoBtn.addEventListener('click', () => {
+              h.photo = ''
+              saveDraftNow()
+              renderForm()
+              renderPreview()
+            })
+            photoBtns.appendChild(removePhotoBtn)
+          }
+
+          photoControls.append(photoLabel, photoBtns)
+          photoBox.append(thumb, photoControls)
+          container.appendChild(photoBox)
+
+          const row1 = node('div', 'field-row')
+          row1.append(
+            makeInputField('Nom complet', h.name, (v) => {
+              h.name = v
+            }),
+            makeInputField('Initiales (monogramme si pas de photo)', h.initials, (v) => {
+              h.initials = v
+            })
+          )
+          container.appendChild(row1)
+
+          container.appendChild(
+            makeInputField('Titre visé', h.targetTitle, (v) => {
+              h.targetTitle = v
+            }, true)
+          )
+
+          const row2 = node('div', 'field-row')
+          row2.append(
+            makeInputField('Badge de disponibilité', h.availabilityBadge, (v) => {
+              h.availabilityBadge = v
+            }),
+            makeInputField('Localisation', h.location, (v) => {
+              h.location = v
+            })
+          )
+          container.appendChild(row2)
+
+          container.appendChild(
+            makeInputField("Phrase d'accroche (optionnelle)", h.tagline, (v) => {
+              h.tagline = v
+            }, true)
+          )
+
+          const rowMeta = node('div', 'field-row')
+          rowMeta.append(
+            makeInputField("Texte alternatif de l'avatar / photo", h.avatarAlt, (v) => {
+              h.avatarAlt = v
+            }),
+            makeInputField("Titre de l'onglet navigateur", meta.pageTitle, (v) => {
+              meta.pageTitle = v
+            })
+          )
+          container.appendChild(rowMeta)
+
+          const linksHeader = node('div', 'item-card-head')
+          linksHeader.appendChild(node('h3', 'item-card-title', "Liens rapides d'en-tête"))
+          const addLinkBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter un lien')
+          addLinkBtn.type = 'button'
+          addLinkBtn.addEventListener('click', () => {
+            h.links.push({ label: '', href: '', type: 'external', external: false, ariaLabel: '' })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          linksHeader.appendChild(addLinkBtn)
+          container.appendChild(linksHeader)
+
+          const linksList = node('div', 'card-list')
+          h.links.forEach((lnk, idx) => {
+            const card = node('div', 'item-card')
+            const head = node('div', 'item-card-head')
+            head.appendChild(node('h4', 'item-card-title', `Lien #${idx + 1}`))
+            head.appendChild(buildOrderButtons(h.links, idx, `Lien ${idx + 1}`))
+            card.appendChild(head)
+
+            const r = node('div', 'field-row')
+            r.append(
+              makeInputField('Libellé affiché', lnk.label, (v) => {
+                lnk.label = v
+              }),
+              makeInputField('URL (mailto:, tel:, https://...)', lnk.href, (v) => {
+                lnk.href = v
+              })
+            )
+            const r2 = node('div', 'field-row')
+            r2.append(
+              makeInputField('Icône (email, phone, linkedin, github, external)', lnk.type, (v) => {
+                lnk.type = v
+              }),
+              makeInputField('Libellé accessibilité (aria-label)', lnk.ariaLabel, (v) => {
+                lnk.ariaLabel = v
+              })
+            )
+            card.append(r, r2, makeCheckboxField('Ouvrir dans un nouvel onglet', lnk.external, (v) => {
+              lnk.external = v
+            }))
+            linksList.appendChild(card)
+          })
+          container.appendChild(linksList)
+        }
+
+        function renderProfileForm(container) {
+          const p = state.data.sections.profile
+          container.appendChild(
+            makeInputField('Titre de la section', p.title, (v) => {
+              p.title = v
+            })
+          )
+          container.appendChild(
+            makeInputField('Texte de présentation', p.summary, (v) => {
+              p.summary = v
+            }, true)
+          )
+        }
+
+        function renderExperiencesForm(container) {
+          const sec = state.data.sections.experiences
+          container.appendChild(
+            makeInputField('Titre de la section', sec.title, (v) => {
+              sec.title = v
+            })
+          )
+
+          const head = node('div', 'item-card-head')
+          head.appendChild(node('h3', 'item-card-title', 'Liste des expériences'))
+          const addBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter une expérience')
+          addBtn.type = 'button'
+          addBtn.addEventListener('click', () => {
+            sec.items.push({ role: '', organization: '', location: '', period: '', description: '', achievements: [] })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          head.appendChild(addBtn)
+          container.appendChild(head)
+
+          const list = node('div', 'card-list')
+          sec.items.forEach((item, idx) => {
+            const card = node('div', 'item-card')
+            const cardHead = node('div', 'item-card-head')
+            cardHead.appendChild(node('h4', 'item-card-title', item.role || `Expérience #${idx + 1}`))
+            cardHead.appendChild(buildOrderButtons(sec.items, idx, `Expérience ${idx + 1}`))
+            card.appendChild(cardHead)
+
+            const r1 = node('div', 'field-row')
+            r1.append(
+              makeInputField('Intitulé du poste', item.role, (v) => {
+                item.role = v
+              }),
+              makeInputField('Organisation / Entreprise', item.organization, (v) => {
+                item.organization = v
+              })
+            )
+            const r2 = node('div', 'field-row')
+            r2.append(
+              makeInputField('Lieu (optionnel)', item.location, (v) => {
+                item.location = v
+              }),
+              makeInputField('Période (optionnelle)', item.period, (v) => {
+                item.period = v
+              })
+            )
+            card.append(
+              r1,
+              r2,
+              makeInputField('Description courte (optionnelle)', item.description, (v) => {
+                item.description = v
+              }, true)
+            )
+
+            const subHead = node('div', 'item-card-head')
+            subHead.appendChild(node('span', 'field-label', 'Points / réalisations'))
+            const addPointBtn = node('button', 'btn btn-sm', '+ Ajouter un point')
+            addPointBtn.type = 'button'
+            addPointBtn.addEventListener('click', () => {
+              item.achievements.push('')
+              saveDraftNow()
+              renderForm()
+              renderPreview()
+            })
+            subHead.appendChild(addPointBtn)
+            card.appendChild(subHead)
+
+            const subList = node('div', 'sublist')
+            item.achievements.forEach((pt, pIdx) => {
+              const row = node('div', 'sublist-row')
+              const inp = node('input', 'input')
+              inp.type = 'text'
+              inp.value = pt
+              inp.addEventListener('input', () => {
+                item.achievements[pIdx] = inp.value
+                scheduleDraftSave()
+              })
+              row.append(inp, buildOrderButtons(item.achievements, pIdx, `Point ${pIdx + 1}`))
+              subList.appendChild(row)
+            })
+            card.appendChild(subList)
+            list.appendChild(card)
+          })
+          container.appendChild(list)
+        }
+
+        function renderProjectsForm(container) {
+          const sec = state.data.sections.projects
+          container.appendChild(
+            makeInputField('Titre de la section', sec.title, (v) => {
+              sec.title = v
+            })
+          )
+
+          const head = node('div', 'item-card-head')
+          head.appendChild(node('h3', 'item-card-title', "Liste des projets d'étude"))
+          const addBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter un projet')
+          addBtn.type = 'button'
+          addBtn.addEventListener('click', () => {
+            sec.items.push({ title: '', context: '', period: '', description: '' })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          head.appendChild(addBtn)
+          container.appendChild(head)
+
+          const list = node('div', 'card-list')
+          sec.items.forEach((item, idx) => {
+            const card = node('div', 'item-card')
+            const cardHead = node('div', 'item-card-head')
+            cardHead.appendChild(node('h4', 'item-card-title', item.title || `Projet #${idx + 1}`))
+            cardHead.appendChild(buildOrderButtons(sec.items, idx, `Projet ${idx + 1}`))
+            card.appendChild(cardHead)
+
+            card.appendChild(
+              makeInputField('Titre du projet', item.title, (v) => {
+                item.title = v
+              })
+            )
+            const r = node('div', 'field-row')
+            r.append(
+              makeInputField('Contexte', item.context, (v) => {
+                item.context = v
+              }),
+              makeInputField('Date / période (optionnelle)', item.period, (v) => {
+                item.period = v
+              })
+            )
+            card.append(
+              r,
+              makeInputField('Description', item.description, (v) => {
+                item.description = v
+              }, true)
+            )
+            list.appendChild(card)
+          })
+          container.appendChild(list)
+        }
+
+        function renderEngagementsForm(container) {
+          const sec = state.data.sections.engagements
+          container.appendChild(
+            makeInputField('Titre de la section', sec.title, (v) => {
+              sec.title = v
+            })
+          )
+
+          const head = node('div', 'item-card-head')
+          head.appendChild(node('h3', 'item-card-title', 'Liste des engagements'))
+          const addBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter un engagement')
+          addBtn.type = 'button'
+          addBtn.addEventListener('click', () => {
+            sec.items.push({ title: '', organization: '', period: '', description: '' })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          head.appendChild(addBtn)
+          container.appendChild(head)
+
+          const list = node('div', 'card-list')
+          sec.items.forEach((item, idx) => {
+            const card = node('div', 'item-card')
+            const cardHead = node('div', 'item-card-head')
+            cardHead.appendChild(node('h4', 'item-card-title', item.title || `Engagement #${idx + 1}`))
+            cardHead.appendChild(buildOrderButtons(sec.items, idx, `Engagement ${idx + 1}`))
+            card.appendChild(cardHead)
+
+            card.appendChild(
+              makeInputField("Titre de l'engagement", item.title, (v) => {
+                item.title = v
+              })
+            )
+            const r = node('div', 'field-row')
+            r.append(
+              makeInputField('Association / Structure (optionnelle)', item.organization, (v) => {
+                item.organization = v
+              }),
+              makeInputField('Période (optionnelle)', item.period, (v) => {
+                item.period = v
+              })
+            )
+            card.append(
+              r,
+              makeInputField('Description (optionnelle)', item.description, (v) => {
+                item.description = v
+              }, true)
+            )
+            list.appendChild(card)
+          })
+          container.appendChild(list)
+        }
+
+        function renderEducationForm(container) {
+          const sec = state.data.sections.education
+          container.appendChild(
+            makeInputField('Titre de la section', sec.title, (v) => {
+              sec.title = v
+            })
+          )
+
+          const head = node('div', 'item-card-head')
+          head.appendChild(node('h3', 'item-card-title', 'Liste des formations'))
+          const addBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter une formation')
+          addBtn.type = 'button'
+          addBtn.addEventListener('click', () => {
+            sec.items.push({ degree: '', institution: '', location: '', period: '', details: '' })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          head.appendChild(addBtn)
+          container.appendChild(head)
+
+          const list = node('div', 'card-list')
+          sec.items.forEach((item, idx) => {
+            const card = node('div', 'item-card')
+            const cardHead = node('div', 'item-card-head')
+            cardHead.appendChild(node('h4', 'item-card-title', item.degree || `Formation #${idx + 1}`))
+            cardHead.appendChild(buildOrderButtons(sec.items, idx, `Formation ${idx + 1}`))
+            card.appendChild(cardHead)
+
+            const r1 = node('div', 'field-row')
+            r1.append(
+              makeInputField('Diplôme / Programme', item.degree, (v) => {
+                item.degree = v
+              }),
+              makeInputField('Établissement', item.institution, (v) => {
+                item.institution = v
+              })
+            )
+            const r2 = node('div', 'field-row')
+            r2.append(
+              makeInputField('Lieu (optionnel)', item.location, (v) => {
+                item.location = v
+              }),
+              makeInputField('Période', item.period, (v) => {
+                item.period = v
+              })
+            )
+            card.append(
+              r1,
+              r2,
+              makeInputField('Détails / Enseignements', item.details, (v) => {
+                item.details = v
+              }, true)
+            )
+            list.appendChild(card)
+          })
+          container.appendChild(list)
+        }
+
+        function renderSkillsForm(container) {
+          const sec = state.data.sections.skills
+          container.appendChild(
+            makeInputField('Titre de la section', sec.title, (v) => {
+              sec.title = v
+            })
+          )
+
+          const head = node('div', 'item-card-head')
+          head.appendChild(node('h3', 'item-card-title', 'Catégories de compétences'))
+          const addBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter une catégorie')
+          addBtn.type = 'button'
+          addBtn.addEventListener('click', () => {
+            sec.groups.push({ category: '', items: [] })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          head.appendChild(addBtn)
+          container.appendChild(head)
+
+          const list = node('div', 'card-list')
+          sec.groups.forEach((grp, idx) => {
+            const card = node('div', 'item-card')
+            const cardHead = node('div', 'item-card-head')
+            cardHead.appendChild(node('h4', 'item-card-title', grp.category || `Catégorie #${idx + 1}`))
+            cardHead.appendChild(buildOrderButtons(sec.groups, idx, `Catégorie ${idx + 1}`))
+            card.appendChild(cardHead)
+
+            card.appendChild(
+              makeInputField('Nom de la catégorie', grp.category, (v) => {
+                grp.category = v
+              })
+            )
+
+            const subHead = node('div', 'item-card-head')
+            subHead.appendChild(node('span', 'field-label', 'Compétences de cette catégorie'))
+            const addSkillBtn = node('button', 'btn btn-sm', '+ Ajouter une compétence')
+            addSkillBtn.type = 'button'
+            addSkillBtn.addEventListener('click', () => {
+              grp.items.push('')
+              saveDraftNow()
+              renderForm()
+              renderPreview()
+            })
+            subHead.appendChild(addSkillBtn)
+            card.appendChild(subHead)
+
+            const subList = node('div', 'sublist')
+            grp.items.forEach((sk, sIdx) => {
+              const row = node('div', 'sublist-row')
+              const inp = node('input', 'input')
+              inp.type = 'text'
+              inp.value = sk
+              inp.addEventListener('input', () => {
+                grp.items[sIdx] = inp.value
+                scheduleDraftSave()
+              })
+              row.append(inp, buildOrderButtons(grp.items, sIdx, `Compétence ${sIdx + 1}`))
+              subList.appendChild(row)
+            })
+            card.appendChild(subList)
+            list.appendChild(card)
+          })
+          container.appendChild(list)
+        }
+
+        function renderLanguagesForm(container) {
+          const sec = state.data.sections.languages
+          container.appendChild(
+            makeInputField('Titre de la section', sec.title, (v) => {
+              sec.title = v
+            })
+          )
+
+          const head = node('div', 'item-card-head')
+          head.appendChild(node('h3', 'item-card-title', 'Liste des langues'))
+          const addBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter une langue')
+          addBtn.type = 'button'
+          addBtn.addEventListener('click', () => {
+            sec.items.push({ name: '', level: '' })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          head.appendChild(addBtn)
+          container.appendChild(head)
+
+          const list = node('div', 'card-list')
+          sec.items.forEach((item, idx) => {
+            const card = node('div', 'item-card')
+            const cardHead = node('div', 'item-card-head')
+            cardHead.appendChild(node('h4', 'item-card-title', item.name || `Langue #${idx + 1}`))
+            cardHead.appendChild(buildOrderButtons(sec.items, idx, `Langue ${idx + 1}`))
+            card.appendChild(cardHead)
+
+            const r = node('div', 'field-row')
+            r.append(
+              makeInputField('Langue', item.name, (v) => {
+                item.name = v
+              }),
+              makeInputField('Niveau', item.level, (v) => {
+                item.level = v
+              })
+            )
+            card.appendChild(r)
+            list.appendChild(card)
+          })
+          container.appendChild(list)
+        }
+
+        function renderContactForm(container) {
+          const sec = state.data.sections.contact
+          container.appendChild(
+            makeInputField('Titre de la section', sec.title, (v) => {
+              sec.title = v
+            })
+          )
+          container.appendChild(
+            makeInputField("Texte d'introduction (optionnel)", sec.intro, (v) => {
+              sec.intro = v
+            }, true)
+          )
+
+          const head = node('div', 'item-card-head')
+          head.appendChild(node('h3', 'item-card-title', 'Coordonnées affichées'))
+          const addBtn = node('button', 'btn btn-sm btn-primary', '+ Ajouter une information')
+          addBtn.type = 'button'
+          addBtn.addEventListener('click', () => {
+            sec.methods.push({ label: '', value: '', href: null, external: false, ariaLabel: null })
+            saveDraftNow()
+            renderForm()
+            renderPreview()
+          })
+          head.appendChild(addBtn)
+          container.appendChild(head)
+
+          const list = node('div', 'card-list')
+          sec.methods.forEach((m, idx) => {
+            const card = node('div', 'item-card')
+            const cardHead = node('div', 'item-card-head')
+            cardHead.appendChild(node('h4', 'item-card-title', m.label || `Contact #${idx + 1}`))
+            cardHead.appendChild(buildOrderButtons(sec.methods, idx, `Contact ${idx + 1}`))
+            card.appendChild(cardHead)
+
+            const r1 = node('div', 'field-row')
+            r1.append(
+              makeInputField('Libellé (ex : E-mail)', m.label, (v) => {
+                m.label = v
+              }),
+              makeInputField('Valeur affichée', m.value, (v) => {
+                m.value = v
+              })
+            )
+            const r2 = node('div', 'field-row')
+            r2.append(
+              makeInputField('Lien optionnel (mailto:, tel:, https://...)', m.href || '', (v) => {
+                m.href = v.trim() ? v : null
+              }),
+              makeInputField('Libellé accessibilité (optionnel)', m.ariaLabel || '', (v) => {
+                m.ariaLabel = v.trim() ? v : null
+              })
+            )
+            card.append(
+              r1,
+              r2,
+              makeCheckboxField('Ouvrir dans un nouvel onglet', m.external, (v) => {
+                m.external = v
+              })
+            )
+            list.appendChild(card)
+          })
+          container.appendChild(list)
+        }
+
+        function renderForm() {
+          els.formBody.replaceChildren()
+          if (!state.data) return
+
+          const renderers = {
+            header: renderHeaderForm,
+            profile: renderProfileForm,
+            experiences: renderExperiencesForm,
+            projects: renderProjectsForm,
+            engagements: renderEngagementsForm,
+            education: renderEducationForm,
+            skills: renderSkillsForm,
+            languages: renderLanguagesForm,
+            contact: renderContactForm,
+          }
+          const fn = renderers[state.activeTab] || renderHeaderForm
+          fn(els.formBody)
+        }
+
+        function buildPreviewSection(title) {
+          const sec = node('section', 'cv-sec')
+          const h = node('h3', 'cv-sec-title')
+          const bar = node('span', 'cv-sec-bar')
+          bar.setAttribute('aria-hidden', 'true')
+          h.append(bar, document.createTextNode(title))
+          sec.appendChild(h)
+          return sec
+        }
+
+        function renderPreview() {
+          els.cvPreview.replaceChildren()
+          if (!state.data) return
+          const { header, sections } = state.data
+
+          const hero = node('header', 'cv-hero')
+          const top = node('div', 'cv-hero-top')
+          if (isSafeImageDataUrl(header.photo)) {
+            const img = node('img', 'cv-avatar-img')
+            img.src = header.photo
+            img.alt = header.avatarAlt || header.name
+            top.appendChild(img)
+          } else {
+            top.appendChild(node('div', 'cv-avatar-mono', header.initials || 'MC'))
+          }
+
+          const info = node('div')
+          const badges = node('div', 'cv-badges')
+          if (header.availabilityBadge) badges.appendChild(node('span', 'cv-badge', header.availabilityBadge))
+          if (header.location) badges.appendChild(node('span', 'cv-loc', header.location))
+          info.append(
+            badges,
+            node('h2', 'cv-name', header.name),
+            node('p', 'cv-title', header.targetTitle)
+          )
+          top.appendChild(info)
+          hero.appendChild(top)
+
+          if (header.tagline) {
+            hero.appendChild(node('p', 'cv-tagline', header.tagline))
+          }
+
+          if (header.links.length) {
+            const ul = node('ul', 'cv-links')
+            for (const l of header.links) {
+              const safeHref = sanitizeHref(l.href)
+              if (!safeHref && !l.label) continue
+              const li = node('li')
+              if (safeHref) {
+                const a = node('a', 'cv-link-pill', l.label || safeHref)
+                a.href = safeHref
+                if (l.external) {
+                  a.target = '_blank'
+                  a.rel = 'noopener noreferrer'
+                }
+                li.appendChild(a)
+              } else {
+                li.appendChild(node('span', 'cv-link-pill', l.label))
+              }
+              ul.appendChild(li)
+            }
+            hero.appendChild(ul)
+          }
+          els.cvPreview.appendChild(hero)
+
+          const secProf = buildPreviewSection(sections.profile.title)
+          const profCard = node('div', 'cv-card')
+          profCard.appendChild(node('p', 'cv-text', sections.profile.summary))
+          secProf.appendChild(profCard)
+          els.cvPreview.appendChild(secProf)
+
+          const secExp = buildPreviewSection(sections.experiences.title)
+          const expStack = node('div', 'cv-stack')
+          for (const it of sections.experiences.items) {
+            const card = node('article', 'cv-card')
+            const ch = node('div', 'cv-card-head')
+            const left = node('div')
+            left.appendChild(node('h4', 'cv-card-title', it.role))
+            const orgLine = it.location ? `${it.organization} — ${it.location}` : it.organization
+            if (orgLine) left.appendChild(node('p', 'cv-card-sub', orgLine))
+            ch.appendChild(left)
+            if (it.period) ch.appendChild(node('span', 'cv-period', it.period))
+            card.appendChild(ch)
+            if (it.description) card.appendChild(node('p', 'cv-text', it.description))
+            if (it.achievements.length) {
+              const ul = node('ul', 'cv-ul')
+              for (const pt of it.achievements) ul.appendChild(node('li', '', pt))
+              card.appendChild(ul)
+            }
+            expStack.appendChild(card)
+          }
+          secExp.appendChild(expStack)
+          els.cvPreview.appendChild(secExp)
+
+          const secProj = buildPreviewSection(sections.projects.title)
+          const projGrid = node('div', 'cv-grid-2')
+          for (const pr of sections.projects.items) {
+            const card = node('article', 'cv-card')
+            const ch = node('div', 'cv-card-head')
+            const left = node('div')
+            if (pr.context) left.appendChild(node('p', 'cv-card-sub', pr.context))
+            left.appendChild(node('h4', 'cv-card-title', pr.title))
+            ch.appendChild(left)
+            if (pr.period) ch.appendChild(node('span', 'cv-period', pr.period))
+            card.appendChild(ch)
+            if (pr.description) card.appendChild(node('p', 'cv-text', pr.description))
+            projGrid.appendChild(card)
+          }
+          secProj.appendChild(projGrid)
+          els.cvPreview.appendChild(secProj)
+
+          const secEng = buildPreviewSection(sections.engagements.title)
+          const engGrid = node('div', 'cv-grid-2')
+          for (const eg of sections.engagements.items) {
+            const card = node('article', 'cv-card')
+            const ch = node('div', 'cv-card-head')
+            const left = node('div')
+            left.appendChild(node('h4', 'cv-card-title', eg.title))
+            if (eg.organization) left.appendChild(node('p', 'cv-card-sub', eg.organization))
+            ch.appendChild(left)
+            if (eg.period) ch.appendChild(node('span', 'cv-period', eg.period))
+            card.appendChild(ch)
+            if (eg.description) card.appendChild(node('p', 'cv-text', eg.description))
+            engGrid.appendChild(card)
+          }
+          secEng.appendChild(engGrid)
+          els.cvPreview.appendChild(secEng)
+
+          const secEdu = buildPreviewSection(sections.education.title)
+          const eduStack = node('div', 'cv-stack')
+          for (const ed of sections.education.items) {
+            const card = node('article', 'cv-card')
+            const ch = node('div', 'cv-card-head')
+            const left = node('div')
+            left.appendChild(node('h4', 'cv-card-title', ed.degree))
+            const instLine = ed.location ? `${ed.institution} — ${ed.location}` : ed.institution
+            if (instLine) left.appendChild(node('p', 'cv-card-sub', instLine))
+            ch.appendChild(left)
+            if (ed.period) ch.appendChild(node('span', 'cv-period', ed.period))
+            card.appendChild(ch)
+            if (ed.details) card.appendChild(node('p', 'cv-text', ed.details))
+            eduStack.appendChild(card)
+          }
+          secEdu.appendChild(eduStack)
+          els.cvPreview.appendChild(secEdu)
+
+          const secSk = buildPreviewSection(sections.skills.title)
+          const skGrid = node('div', 'cv-grid-3')
+          for (const grp of sections.skills.groups) {
+            const card = node('article', 'cv-card')
+            card.appendChild(node('h4', 'cv-card-title', grp.category))
+            const ul = node('ul', 'cv-tags')
+            for (const sk of grp.items) ul.appendChild(node('li', 'cv-tag', sk))
+            card.appendChild(ul)
+            skGrid.appendChild(card)
+          }
+          secSk.appendChild(skGrid)
+          els.cvPreview.appendChild(secSk)
+
+          const secLang = buildPreviewSection(sections.languages.title)
+          const langGrid = node('div', 'cv-grid-3')
+          for (const lg of sections.languages.items) {
+            const card = node('article', 'cv-card')
+            const ch = node('div', 'cv-card-head')
+            ch.append(node('h4', 'cv-card-title', lg.name), node('span', 'cv-badge', lg.level))
+            card.appendChild(ch)
+            langGrid.appendChild(card)
+          }
+          secLang.appendChild(langGrid)
+          els.cvPreview.appendChild(secLang)
+
+          const secContact = buildPreviewSection(sections.contact.title)
+          if (sections.contact.intro) secContact.appendChild(node('p', 'cv-text', sections.contact.intro))
+          const cGrid = node('div', 'cv-grid-2')
+          for (const m of sections.contact.methods) {
+            const card = node('div', 'cv-card')
+            card.appendChild(node('div', 'field-label', m.label))
+            const safeHref = sanitizeHref(m.href)
+            if (safeHref) {
+              const a = node('a', 'cv-card-sub', m.value)
+              a.href = safeHref
+              if (m.external) {
+                a.target = '_blank'
+                a.rel = 'noopener noreferrer'
+              }
+              card.appendChild(a)
+            } else {
+              card.appendChild(node('p', 'cv-card-title', m.value))
+            }
+            cGrid.appendChild(card)
+          }
+          secContact.appendChild(cGrid)
+          els.cvPreview.appendChild(secContact)
+        }
+
+        function downloadFile(filename, content, mimeType) {
+          const blob = new Blob([content], { type: mimeType })
+          const url = URL.createObjectURL(blob)
+          const a = document.createElement('a')
+          a.href = url
+          a.download = filename
+          document.body.appendChild(a)
+          a.click()
+          a.remove()
+          setTimeout(() => URL.revokeObjectURL(url), 1000)
+        }
+
+        function serializeJsonForHtmlScript(obj) {
+          return JSON.stringify(obj, null, 2)
+            .replace(/</g, '\\u003C')
+            .replace(/>/g, '\\u003E')
+            .replace(/\u2028/g, '\\u2028')
+            .replace(/\u2029/g, '\\u2029')
+        }
+
+        function publishIndexHtml() {
+          if (!state.data) return
+          if (!state.templateHtml) {
+            showBanner(
+              "Aucun modèle index.html n'est encore chargé. Cliquez sur « Charger index.html » pour sélectionner le fichier index.html du projet avant de publier.",
+              'error'
+            )
+            return
+          }
+
+          const scriptRegex = /(<script\b[^>]*\bid=["']cv-data["'][^>]*>)[\s\S]*?(<\/script>)/i
+          if (!scriptRegex.test(state.templateHtml)) {
+            showBanner('Le modèle index.html chargé ne contient pas la balise <script id="cv-data">.', 'error')
+            return
+          }
+
+          const safeJson = serializeJsonForHtmlScript(state.data)
+          const indentedJson = safeJson
+            .split('\n')
+            .map((line) => `      ${line}`)
+            .join('\n')
+
+          const newHtml = state.templateHtml.replace(scriptRegex, (_, openTag, closeTag) => {
+            return `${openTag}\n${indentedJson}\n    ${closeTag}`
+          })
+
+          downloadFile('index.html', newHtml, 'text/html;charset=utf-8')
+          showBanner(
+            'Fichier index.html généré et téléchargé. Place-le à la racine du projet pour remplacer l’ancien index.html (et lance npm run build si tu déploies le dossier dist/).',
+            'success'
+          )
+        }
+
+        async function fetchIndexHtmlTemplate() {
+          for (const candidate of ['./index.html', '../index.html']) {
+            try {
+              const resp = await fetch(candidate, { cache: 'no-store' })
+              if (resp.ok) {
+                const text = await resp.text()
+                if (text.includes('id="cv-data"') || text.includes("id='cv-data'")) {
+                  return text
+                }
+              }
+            } catch {
+              // Ignorer et essayer le candidat suivant
+            }
+          }
+          return null
+        }
+
+        async function reloadFromSource(overwriteDraft = false) {
+          const htmlText = await fetchIndexHtmlTemplate()
+          if (!htmlText) {
+            if (overwriteDraft) {
+              showBanner(
+                'Impossible de lire index.html automatiquement (protocole file:// ou serveur absent). Utilisez le bouton « Charger index.html ».',
+                'error'
+              )
+            }
+            return false
+          }
+
+          try {
+            const extracted = extractFromIndexHtml(htmlText)
+            state.templateHtml = extracted.templateHtml
+            localStorage.setItem(STORAGE_TEMPLATE_KEY, state.templateHtml)
+            if (overwriteDraft || !state.data) {
+              state.data = extracted.data
+              saveDraftNow()
+              renderTabs()
+              renderForm()
+              renderPreview()
+              if (overwriteDraft) {
+                showBanner('Données rechargées depuis index.html.', 'success')
+              }
+            }
+            return true
+          } catch (err) {
+            showBanner(err.message, 'error')
+            return false
+          }
+        }
+
+        function bindEvents() {
+          els.mobileTabEdit.addEventListener('click', () => {
+            els.editorPanel.classList.remove('panel-hidden')
+            els.previewPanel.classList.add('panel-hidden')
+            els.mobileTabEdit.classList.add('btn-primary')
+            els.mobileTabPreview.classList.remove('btn-primary')
+            els.mobileTabEdit.setAttribute('aria-selected', 'true')
+            els.mobileTabPreview.setAttribute('aria-selected', 'false')
+          })
+
+          els.mobileTabPreview.addEventListener('click', () => {
+            els.editorPanel.classList.add('panel-hidden')
+            els.previewPanel.classList.remove('panel-hidden')
+            els.mobileTabPreview.classList.add('btn-primary')
+            els.mobileTabEdit.classList.remove('btn-primary')
+            els.mobileTabPreview.setAttribute('aria-selected', 'true')
+            els.mobileTabEdit.setAttribute('aria-selected', 'false')
+          })
+
+          els.loadHtmlInput.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0]
+            if (!file) return
+            try {
+              const text = await file.text()
+              const extracted = extractFromIndexHtml(text)
+              state.templateHtml = extracted.templateHtml
+              state.data = extracted.data
+              saveDraftNow()
+              renderTabs()
+              renderForm()
+              renderPreview()
+              showBanner(`Fichier ${file.name} chargé avec succès.`, 'success')
+            } catch (err) {
+              showBanner(err.message, 'error')
+            } finally {
+              e.target.value = ''
+            }
+          })
+
+          els.reloadSourceBtn.addEventListener('click', async () => {
+            await reloadFromSource(true)
+          })
+
+          els.exportJsonBtn.addEventListener('click', () => {
+            if (!state.data) return
+            downloadFile('cv-data.json', JSON.stringify(state.data, null, 2), 'application/json;charset=utf-8')
+            showBanner('Sauvegarde JSON téléchargée (cv-data.json).', 'success')
+          })
+
+          els.importJsonInput.addEventListener('change', async (e) => {
+            const file = e.target.files?.[0]
+            if (!file) return
+            try {
+              const parsed = JSON.parse(await file.text())
+              state.data = normalizeCvData(parsed)
+              saveDraftNow()
+              renderTabs()
+              renderForm()
+              renderPreview()
+              showBanner(`Données JSON importées depuis ${file.name}.`, 'success')
+            } catch (err) {
+              showBanner(`Erreur d'import JSON : ${err.message}`, 'error')
+            } finally {
+              e.target.value = ''
+            }
+          })
+
+          els.publishBtn.addEventListener('click', publishIndexHtml)
+        }
+
+        async function init() {
+          bindEvents()
+
+          const savedTemplate = localStorage.getItem(STORAGE_TEMPLATE_KEY)
+          if (savedTemplate) {
+            state.templateHtml = savedTemplate
+          }
+
+          const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY)
+          if (savedDraft) {
+            try {
+              state.data = normalizeCvData(JSON.parse(savedDraft))
+              renderTabs()
+              renderForm()
+              renderPreview()
+              els.saveStatus.textContent = 'Brouillon restauré depuis le navigateur'
+              const resetBtn = node('button', 'btn btn-sm', 'Ignorer et recharger index.html')
+              resetBtn.type = 'button'
+              resetBtn.addEventListener('click', () => reloadFromSource(true))
+              showBanner('Un brouillon enregistré localement a été restauré.', 'info', resetBtn)
+              // Rafraîchir silencieusement le modèle HTML en arrière-plan
+              await reloadFromSource(false)
+              return
+            } catch {
+              localStorage.removeItem(STORAGE_DRAFT_KEY)
+            }
+          }
+
+          const loaded = await reloadFromSource(true)
+          if (!loaded) {
+            state.data = createEmptyStructure()
+            renderTabs()
+            renderForm()
+            renderPreview()
+            els.saveStatus.textContent = 'En attente de chargement de index.html'
+            showBanner(
+              'Ouvrez cette page via le serveur Vite ou cliquez sur « Charger index.html » pour importer vos données.',
+              'info'
+            )
+          }
+        }
+
+        init()
+      })()
+    </script>
+  </body>
+</html>
