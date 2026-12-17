@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  html {
+    font-size: 13px;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  section,
+  article {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
