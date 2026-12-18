@@ -16,7 +16,7 @@
   <div id="reading-progress" aria-hidden="true"></div>
   <a href="#une" class="skip-link">Aller directement au contenu</a>
 
-  <!-- a) Barre d'infos du haut -->
+  <!-- a) Barre d'infos du haut (sans météo ni édition de nuit, avec FR / EN) -->
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__meta">
@@ -25,13 +25,12 @@
         <span id="issue-number">N° 2026</span>
         <span class="sep" aria-hidden="true">·</span>
         <span id="meta-city">Paris — Mobile</span>
-        <span class="sep hide-sm" aria-hidden="true">·</span>
-        <span id="meta-weather" class="hide-sm">Météo : ciel dégagé pour les recrutements</span>
       </div>
       <div class="topbar__actions">
-        <button type="button" id="theme-toggle" class="topbar__btn" aria-pressed="false" aria-label="Activer le mode Édition de nuit">
-          <span class="theme-label">Édition de nuit</span>
-        </button>
+        <div class="lang-switch" role="group" aria-label="Changer de langue">
+          <button type="button" id="lang-fr" class="lang-btn is-active" aria-pressed="true">FR</button>
+          <button type="button" id="lang-en" class="lang-btn" aria-pressed="false">EN</button>
+        </div>
         <button type="button" id="print-cv-btn" class="topbar__btn">Imprimer / PDF</button>
       </div>
     </div>
@@ -41,7 +40,7 @@
   <header class="masthead">
     <div class="container">
       <div class="masthead__brand">
-        <p class="masthead__kicker meta-label">Quotidien indépendant de stratégie, tech &amp; IA</p>
+        <p id="masthead-kicker" class="masthead__kicker meta-label">Curriculum Vitae</p>
         <h1 class="masthead__title">The Daily Dev</h1>
         <p id="masthead-subtitle" class="masthead__subtitle"></p>
       </div>
@@ -51,12 +50,12 @@
           <span></span><span></span><span></span>
         </button>
         <ul id="nav-list" class="nav-list">
-          <li><a href="#une">Une</a></li>
-          <li><a href="#dossier">Projets</a></li>
-          <li><a href="#competences">Compétences</a></li>
-          <li><a href="#archives">Parcours</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="#mentions">Mentions</a></li>
+          <li><a href="#une" data-i18n="nav_une">Une</a></li>
+          <li><a href="#dossier" data-i18n="nav_projets">Projets</a></li>
+          <li><a href="#competences" data-i18n="nav_competences">Compétences</a></li>
+          <li><a href="#parcours" data-i18n="nav_parcours">Parcours</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+          <li><a href="#mentions" data-i18n="nav_mentions">Mentions</a></li>
         </ul>
       </nav>
     </div>
@@ -64,11 +63,11 @@
 
   <!-- c) Bandeau d'actualités (ticker) -->
   <div class="ticker-wrap" role="region" aria-label="Dernières nouvelles">
-    <div class="ticker-badge">DERNIÈRES NOUVELLES</div>
+    <div class="ticker-badge" id="ticker-badge">DERNIÈRES NOUVELLES</div>
     <div class="ticker-viewport" id="ticker-viewport">
       <div class="ticker-track" id="ticker-track" tabindex="0" aria-live="off"></div>
     </div>
-    <button type="button" id="ticker-toggle" class="ticker-toggle" aria-pressed="false" aria-label="Mettre en pause le bandeau d'actualités">
+    <button type="button" id="ticker-toggle" class="ticker-toggle" aria-pressed="false">
       Pause
     </button>
   </div>
@@ -84,12 +83,12 @@
           <div id="hero-editorial" class="hero__editorial drop-cap"></div>
 
           <div class="hero__cta">
-            <a href="#dossier" class="btn btn--primary">Lire mes projets</a>
-            <a href="#contact" class="btn btn--outline">Me contacter</a>
+            <a href="#dossier" id="cta-projects" class="btn btn--primary">Lire mes projets</a>
+            <a href="#contact" id="cta-contact" class="btn btn--outline">Me contacter</a>
           </div>
 
           <div class="hero__counter">
-            <span class="meta-label">Projets &amp; missions livrés en 2026 :</span>
+            <span id="counter-label" class="meta-label">Projets &amp; missions livrés en 2026 :</span>
             <strong id="project-counter" data-target="0">0</strong>
           </div>
         </article>
@@ -103,12 +102,12 @@
           </figure>
 
           <div class="brief-box">
-            <h3 class="brief-box__title meta-label">En bref</h3>
+            <h3 id="brief-title" class="brief-box__title meta-label">En bref</h3>
             <dl id="brief-list" class="brief-list"></dl>
           </div>
 
           <div class="brief-box this-month">
-            <h3 class="brief-box__title meta-label">Ce mois-ci</h3>
+            <h3 id="this-month-title" class="brief-box__title meta-label">Ce mois-ci</h3>
             <ul id="this-month-list" class="this-month__list"></ul>
           </div>
         </aside>
@@ -120,8 +119,8 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-num meta-label">Rubrique 02 · Dossier spécial</span>
-            <h2 class="section-title">Dossier 2026</h2>
+            <span id="sec2-kicker" class="section-num meta-label">Rubrique 02 · Dossier spécial</span>
+            <h2 id="sec2-title" class="section-title">Dossier 2026</h2>
           </div>
           <div id="project-filters" class="filters" role="group" aria-label="Filtrer les projets par catégorie"></div>
         </div>
@@ -129,32 +128,32 @@
       </div>
     </section>
 
-    <!-- f) Rubrique « Cote des compétences » -->
+    <!-- f) Rubrique « Compétences » (sans cote boursière) -->
     <section id="competences" class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-num meta-label">Rubrique 03 · Page Bourse</span>
-            <h2 class="section-title">Cote des compétences</h2>
+            <span id="sec3-kicker" class="section-num meta-label">Rubrique 03</span>
+            <h2 id="sec3-title" class="section-title">Compétences</h2>
           </div>
-          <p class="section-note meta-label">Valeurs en hausse · Indice 2026</p>
+          <p id="sec3-note" class="section-note meta-label">Savoir-faire clés &amp; outils</p>
         </div>
         <div id="skills-grid" class="skills-grid"></div>
       </div>
     </section>
 
-    <!-- g) Rubrique « Archives » -->
-    <section id="archives" class="section reveal">
+    <!-- g) Rubrique « Parcours » (nouveau design frise éditoriale) -->
+    <section id="parcours" class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-num meta-label">Rubrique 04 · Parcours</span>
-            <h2 class="section-title">Archives</h2>
+            <span id="sec4-kicker" class="section-num meta-label">Rubrique 04 · Expériences &amp; Formation</span>
+            <h2 id="sec4-title" class="section-title">Parcours</h2>
           </div>
-          <p class="section-note meta-label">Expériences &amp; Formations</p>
+          <p id="sec4-note" class="section-note meta-label">Frise chronologique</p>
         </div>
 
-        <div id="archives-grid" class="archives-grid"></div>
+        <div id="parcours-grid" class="parcours-layout"></div>
 
         <blockquote class="pull-quote">
           <p id="pull-quote-text"></p>
@@ -163,42 +162,42 @@
       </div>
     </section>
 
-    <!-- h) Rubrique « Petites annonces » -->
+    <!-- h) Rubrique « Contact / Petites annonces » -->
     <section id="contact" class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-num meta-label">Rubrique 05 · Annonces classées</span>
-            <h2 class="section-title">Petites annonces</h2>
+            <span id="sec5-kicker" class="section-num meta-label">Rubrique 05 · Annonces classées</span>
+            <h2 id="sec5-title" class="section-title">Petites annonces</h2>
           </div>
         </div>
 
         <div class="classifieds">
           <div class="classifieds__ad">
-            <h3 class="classifieds__title">À pourvoir immédiatement</h3>
+            <h3 id="classifieds-heading" class="classifieds__title">À pourvoir au plus vite</h3>
             <dl id="classifieds-info" class="classifieds__dl"></dl>
           </div>
 
           <div class="classifieds__form-wrap">
-            <h3 class="classifieds__form-title">Envoyer un télégramme</h3>
+            <h3 id="form-heading" class="classifieds__form-title">Envoyer un télégramme</h3>
             <!-- Pour brancher à Formspree : ajoute action="https://formspree.io/f/TON_ID" method="POST" -->
             <form id="contact-form" class="contact-form" novalidate>
               <div class="form-group">
-                <label for="c-name" class="meta-label">Nom complet *</label>
+                <label for="c-name" id="label-name" class="meta-label">Nom complet *</label>
                 <input id="c-name" name="name" type="text" required placeholder="Camille Dupont" />
                 <span class="field-error" id="err-name"></span>
               </div>
               <div class="form-group">
-                <label for="c-email" class="meta-label">Adresse e-mail *</label>
+                <label for="c-email" id="label-email" class="meta-label">Adresse e-mail *</label>
                 <input id="c-email" name="email" type="email" required placeholder="camille@cabinet.fr" />
                 <span class="field-error" id="err-email"></span>
               </div>
               <div class="form-group">
-                <label for="c-message" class="meta-label">Votre message *</label>
+                <label for="c-message" id="label-message" class="meta-label">Votre message *</label>
                 <textarea id="c-message" name="message" rows="4" required placeholder="Bonjour Marine, parlons d'un stage en conseil IT & IA..."></textarea>
                 <span class="field-error" id="err-message"></span>
               </div>
-              <button type="submit" class="btn btn--primary">Transmettre l'annonce</button>
+              <button type="submit" id="submit-btn" class="btn btn--primary">Transmettre une proposition</button>
               <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -206,24 +205,24 @@
       </div>
     </section>
 
-    <!-- Mentions légales intégrées sur la même page (sans adresse postale ni téléphone) -->
+    <!-- Mentions légales intégrées sur la même page -->
     <section id="mentions" class="section reveal">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-num meta-label">Informations réglementaires</span>
-            <h2 class="section-title">Mentions légales</h2>
+            <span id="sec6-kicker" class="section-num meta-label">Informations réglementaires</span>
+            <h2 id="sec6-title" class="section-title">Mentions légales</h2>
           </div>
         </div>
         <div class="legal-grid">
           <article class="legal-box">
-            <h3 class="meta-label">Éditeur du site</h3>
-            <p><strong>Marine Cadio</strong> — Localisation : Paris — Mobile (France &amp; International).</p>
+            <h3 id="legal1-title" class="meta-label">Éditeur du site</h3>
+            <p id="legal1-body"><strong>Marine Cadio</strong> — Localisation : Paris — Mobile (France &amp; International).</p>
             <p>Contact : <a href="mailto:marine.cadio3@gmail.com">marine.cadio3@gmail.com</a></p>
           </article>
           <article class="legal-box">
-            <h3 class="meta-label">Hébergement &amp; données</h3>
-            <p>Site statique hébergé sur GitHub Pages. Aucune adresse postale personnelle ni numéro de téléphone ne sont publiés.</p>
+            <h3 id="legal2-title" class="meta-label">Hébergement &amp; données</h3>
+            <p id="legal2-body">Site statique hébergé sur GitHub Pages. Aucune adresse postale personnelle ni numéro de téléphone ne sont publiés.</p>
           </article>
         </div>
       </div>
@@ -234,7 +233,7 @@
   <footer class="colophon">
     <div class="container colophon__inner">
       <p id="colophon-text"></p>
-      <a href="#top" class="colophon__top meta-label">Retour en haut ↑</a>
+      <a href="#top" id="back-to-top" class="colophon__top meta-label">Retour en haut ↑</a>
     </div>
   </footer>
 
