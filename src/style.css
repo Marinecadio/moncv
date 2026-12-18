@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #f4f4f2;       /* Papier éditorial très légèrement chaud */
+  --bg-page: #f7f7f5;       /* Fond éditorial clair et doux */
+  --bg-soft: #efefef;       /* Gris léger pour les blocs alternés */
+  --bg-accent: #e5ecef;     /* Touche gris-bleu pâle comme ta réf. de gauche */
   --bg-card: #ffffff;
-  --ink: #0a0a0c;           /* Noir profond */
-  --ink-muted: #52525b;
-  --border-grid: #d4d4d8;   /* Lignes de grille fines façon magazine */
-  --accent: #1d4ed8;        /* Bleu tech net */
+  --ink: #1a1a1a;           /* Noir charbon mat (moins agressif que #000) */
+  --ink-muted: #666666;
+  --line: #e2e2df;          /* Lignes très fines et discrètes */
 }
 
 html {
@@ -16,135 +17,124 @@ html {
 body {
   background-color: var(--bg-page) !important;
   color: var(--ink) !important;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
-/* --- Header façon barre éditoriale minimaliste --- */
+/* --- Header ultra sobre, sans barre noire lourde --- */
 header {
-  background-color: rgba(244, 244, 242, 0.92) !important;
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--ink) !important;
+  background-color: rgba(247, 247, 245, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line) !important;
 }
 
-/* --- Structure principale & Grille magazine --- */
 main {
-  max-width: 1120px !important;
+  max-width: 1080px !important;
   margin-inline: auto;
   padding-inline: 1.5rem;
 }
 
-/* --- Hero : bloc sombre tech + photo cadrée éditorial --- */
+/* --- Hero épuré : fond clair, grande photo droite, zéro gadget "IA" --- */
 #entete {
-  background-color: var(--ink) !important;
-  color: #ffffff !important;
+  background-color: transparent !important;
+  color: var(--ink) !important;
   border: none !important;
   border-radius: 0 !important;
-  padding: 3rem !important;
   box-shadow: none !important;
-  position: relative;
-  overflow: hidden;
+  padding: 2.5rem 0 3rem 0 !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 
+/* On retire le texte "EDITION 2027" */
 #entete::before {
-  content: "EDITION 2027 · STRATEGY & AI";
-  position: absolute;
-  top: 1.25rem;
-  right: 1.5rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.45);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  display: none !important;
 }
 
 #entete h1 {
-  font-size: clamp(2.4rem, 5vw, 4rem) !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.04em !important;
-  line-height: 0.98 !important;
-  color: #ffffff !important;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.08 !important;
+  color: var(--ink) !important;
 }
 
 #entete p,
 #entete span {
-  color: #d4d4d8 !important;
+  color: var(--ink-muted) !important;
 }
 
-/* Badge disponibilité façon tag tech */
+/* Badge disponibilité sobre (texte simple souligné/discret) */
 #entete .rounded-full {
-  border-radius: 2px !important;
-  background-color: rgba(29, 78, 216, 0.22) !important;
-  border: 1px solid rgba(96, 165, 250, 0.5) !important;
-  color: #93c5fd !important;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.72rem !important;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: var(--ink-muted) !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  text-transform: none !important;
 }
 
-/* Photo : rectangle éditorial net à la place du rond */
+/* Photo rectangulaire propre, style portrait éditorial */
 #entete img {
-  border-radius: 0 !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  filter: contrast(1.04) saturate(0.92);
-  width: 150px !important;
-  height: 185px !important;
+  border-radius: 2px !important;
+  border: none !important;
+  width: 180px !important;
+  height: 225px !important;
   object-fit: cover !important;
   object-position: center top !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
-/* --- Sections : lignes franches & angles droits façon presse tech --- */
+/* --- Sections : beaucoup d'air, pas de majuscules criardes --- */
 main section {
   background-color: transparent !important;
   border: none !important;
-  border-top: 1px solid var(--ink) !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--line) !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding-top: 2.25rem !important;
-  margin-top: 2.75rem !important;
+  padding: 2.5rem 0 !important;
+  margin-top: 0 !important;
 }
 
-main section > h2,
 main section h2 {
-  font-size: 1.35rem !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.02em !important;
-  text-transform: uppercase;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+  text-transform: none !important; /* Fin des majuscules forcées */
   color: var(--ink) !important;
 }
 
-/* Cartes internes plates à bordures fines (esprit Bento / Magazine) */
+/* Blocs de contenu façon magazine minimaliste (sans grosses ombres ni bordures noires) */
 main article,
 main section > div.bg-white,
 main section .rounded-2xl,
 main section .rounded-xl {
   background-color: var(--bg-card) !important;
-  border: 1px solid var(--border-grid) !important;
-  border-radius: 0 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 2px !important;
   box-shadow: none !important;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+main article:nth-child(even) {
+  background-color: var(--bg-soft) !important;
 }
 
 main article:hover {
-  border-color: var(--ink) !important;
-  transform: translateY(-2px);
+  background-color: var(--bg-accent) !important;
+  border-color: #cbd5e1 !important;
 }
 
-/* Boutons & pills carrés / tech */
+/* Boutons propres et sobres */
 button,
 a.rounded-full,
 a.rounded-lg {
-  border-radius: 2px !important;
+  border-radius: 4px !important;
 }
 
-/* --- Impression PDF propre --- */
 @media print {
   body {
     background: #ffffff !important;
-  }
-  #entete {
-    background: #0a0a0c !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
   }
 }
