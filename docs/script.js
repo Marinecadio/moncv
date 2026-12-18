@@ -38,7 +38,7 @@ const I18N = {
       { label: "Localisation", value: "Paris — Mobile (France & International)" },
       { label: "Disponibilité", value: "Stage 6 mois dès le 15 février 2027" },
       { label: "Formation", value: "Master Stratégie & Management Int. (Paris-Saclay)" },
-      { label: "Langues", value: "Français (natif) · Anglais (B1) · Espagnol (B2)" }
+      { label: "Langues", value: "Français (natif) · Anglais (B2) · Espagnol (B2)" }
     ],
     thisMonthTitle: "Ce mois-ci",
     ceMoisCi: [
@@ -180,7 +180,7 @@ const I18N = {
         groupe: "Langues",
         items: [
           "Français — natif",
-          "Anglais — B1",
+          "Anglais — B2",
           "Espagnol — B2"
         ]
       }
@@ -274,7 +274,7 @@ const I18N = {
       { label: "Location", value: "Paris — Mobile (France & International)" },
       { label: "Availability", value: "6-month internship from Feb 15, 2027" },
       { label: "Education", value: "Master Strategy & Int. Mgmt (Paris-Saclay)" },
-      { label: "Languages", value: "French (native) · English (B1) · Spanish (B2)" }
+      { label: "Languages", value: "French (native) · English (B2) · Spanish (B2)" }
     ],
     thisMonthTitle: "This month",
     ceMoisCi: [
@@ -416,7 +416,7 @@ const I18N = {
         groupe: "Languages",
         items: [
           "French — native",
-          "English — B1",
+          "English — B2",
           "Spanish — B2"
         ]
       }
