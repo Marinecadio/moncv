@@ -1290,3 +1290,22 @@ document.getElementById("close-slot-modal")?.addEventListener("click", () => {
   slotModal?.close();
 });
 
+document.getElementById("slot-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const { subject, body } = getSlotPayload();
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+});
+
+document.getElementById("copy-slot-message")?.addEventListener("click", async () => {
+  const { subject, body } = getSlotPayload();
+  const text = `À : ${CONTACT_EMAIL}\nObjet : ${subject}\n\n${body}`;
+  const feedback = document.getElementById("slot-feedback");
+  try {
+    await navigator.clipboard.writeText(text);
+    if (feedback) feedback.textContent = "Message copié dans le presse-papier.";
+  } catch {
+    if (feedback) feedback.textContent = `Copie manuelle : ${CONTACT_EMAIL}`;
+  }
+});
+
