@@ -121,6 +121,31 @@
         gap: 0.5rem;
       }
 
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.15rem;
+        border: 1px solid var(--border-strong);
+        border-radius: 0.5rem;
+        background: var(--bg);
+      }
+
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 0.3rem 0.58rem;
+        border-radius: 0.38rem;
+        cursor: pointer;
+      }
+
+      .lang-btn[aria-pressed="true"] {
+        background: var(--text);
+        color: #fff;
+      }
+
       .btn {
         display: inline-flex;
         align-items: center;
@@ -413,18 +438,18 @@
       }
 
       .photo-thumb {
-        width: 4.5rem;
-        height: 4.5rem;
-        border-radius: 0.75rem;
+        width: 4.75rem;
+        height: 4.75rem;
+        border-radius: 9999px;
         object-fit: cover;
-        border: 1px solid var(--border-strong);
+        border: 2px solid var(--border-strong);
         background: var(--text);
         color: #fff;
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 700;
-        font-size: 1.1rem;
+        font-size: 1.15rem;
         flex-shrink: 0;
       }
 
@@ -473,30 +498,30 @@
 
       .cv-hero-top {
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         gap: 1rem;
       }
 
       .cv-avatar-img {
-        width: 4rem;
-        height: 4rem;
-        border-radius: 0.75rem;
+        width: 4.75rem;
+        height: 4.75rem;
+        border-radius: 9999px;
         object-fit: cover;
-        border: 1px solid var(--border);
+        border: 2px solid var(--border);
         flex-shrink: 0;
       }
 
       .cv-avatar-mono {
-        width: 3.75rem;
-        height: 3.75rem;
-        border-radius: 0.75rem;
+        width: 4.75rem;
+        height: 4.75rem;
+        border-radius: 9999px;
         background: var(--text);
         color: #fff;
         display: flex;
         align-items: center;
         justify-content: center;
         font-weight: 700;
-        font-size: 1.15rem;
+        font-size: 1.25rem;
         flex-shrink: 0;
       }
 
@@ -581,10 +606,29 @@
 
       .cv-sec-bar {
         width: 0.25rem;
-        height: 1.1rem;
+        height: 1.15rem;
         border-radius: 999px;
         background: var(--accent);
         display: inline-block;
+        flex-shrink: 0;
+      }
+
+      .cv-sec-icon {
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 0.45rem;
+        border: 1px solid var(--accent-border);
+        background: var(--accent-soft);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .cv-sec-icon svg {
+        width: 0.95rem;
+        height: 0.95rem;
       }
 
       .cv-card {
@@ -697,6 +741,10 @@
         </div>
 
         <div class="toolbar">
+          <div id="lang-switch" class="lang-switch" role="group" aria-label="Langue d'édition">
+            <button id="lang-btn-fr" type="button" class="lang-btn" aria-pressed="true">FR</button>
+            <button id="lang-btn-en" type="button" class="lang-btn" aria-pressed="false">EN</button>
+          </div>
           <label class="btn" for="load-html-input">
             Charger index.html
             <input id="load-html-input" type="file" accept=".html,.htm" class="sr-only" />
@@ -728,7 +776,7 @@
 
       <section id="preview-panel" class="panel panel-hidden" aria-label="Aperçu en direct du CV">
         <div class="preview-header">
-          <h2>Aperçu en direct (brouillon)</h2>
+          <h2 id="preview-title">Aperçu en direct (FR)</h2>
           <span class="hint">Texte échappé — aucune balise exécutée</span>
         </div>
         <div class="preview-canvas">
@@ -741,7 +789,9 @@
       (() => {
         'use strict'
 
-        const STORAGE_DRAFT_KEY = 'moncv_admin_draft_v1'
+        const SVG_NS = 'http://www.w3.org/2000/svg'
+        const STORAGE_DRAFT_KEY = 'moncv_admin_draft_v2'
+        const STORAGE_DRAFT_LEGACY_KEY = 'moncv_admin_draft_v1'
         const STORAGE_TEMPLATE_KEY = 'moncv_admin_template_html_v1'
 
         const SECTION_TABS = [
@@ -757,6 +807,7 @@
         ]
 
         const state = {
+          activeLang: 'fr',
           activeTab: 'header',
           data: null,
           templateHtml: '',
@@ -766,6 +817,9 @@
         const els = {
           saveStatus: document.getElementById('save-status'),
           bannerContainer: document.getElementById('banner-container'),
+          langBtnFr: document.getElementById('lang-btn-fr'),
+          langBtnEn: document.getElementById('lang-btn-en'),
+          previewTitle: document.getElementById('preview-title'),
           sectionTabs: document.getElementById('section-tabs'),
           formBody: document.getElementById('form-body'),
           cvPreview: document.getElementById('cv-preview'),
@@ -808,11 +862,53 @@
           return null
         }
 
-        function isSafeImageDataUrl(src) {
-          return (
-            typeof src === 'string' &&
-            /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src.trim())
-          )
+        function sanitizeImageSource(src) {
+          if (typeof src !== 'string') return null
+          const trimmed = src.trim()
+          if (!trimmed) return null
+          if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {
+            return trimmed
+          }
+          if (/^(\.\/|\/)[^\s"'<>]+\.(png|jpe?g|webp|gif|avif|svg)$/i.test(trimmed)) {
+            return trimmed
+          }
+          return null
+        }
+
+        function createSectionIcon(type) {
+          const svg = document.createElementNS(SVG_NS, 'svg')
+          svg.setAttribute('viewBox', '0 0 24 24')
+          svg.setAttribute('fill', 'none')
+          svg.setAttribute('stroke', 'currentColor')
+          svg.setAttribute('stroke-width', '1.8')
+          svg.setAttribute('stroke-linecap', 'round')
+          svg.setAttribute('stroke-linejoin', 'round')
+          svg.setAttribute('aria-hidden', 'true')
+
+          const paths = {
+            profile: ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
+            experiences: [
+              'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z',
+              'M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16',
+            ],
+            projects: ['M12 2L2 7l10 5 10-5-10-5z', 'M2 17l10 5 10-5', 'M2 12l10 5 10-5'],
+            engagements: ['M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z', 'M8.21 13.89L7 23l5-3 5 3-1.21-9.12'],
+            education: ['M22 10l-10-5-10 5 10 5 10-5z', 'M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5'],
+            skills: ['M4 21v-7', 'M4 10V3', 'M12 21v-9', 'M12 8V3', 'M20 21v-5', 'M20 12V3', 'M2 14h4', 'M10 8h4', 'M18 16h4'],
+            languages: [
+              'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
+              'M2 12h20',
+              'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z',
+            ],
+            contact: ['M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M22 6l-10 7L2 6'],
+          }
+
+          for (const d of paths[type] || paths.profile) {
+            const p = document.createElementNS(SVG_NS, 'path')
+            p.setAttribute('d', d)
+            svg.appendChild(p)
+          }
+          return svg
         }
 
         function showBanner(message, type = 'info', extraButton = null) {
@@ -826,29 +922,31 @@
           els.bannerContainer.appendChild(box)
         }
 
-        function createEmptyStructure() {
+        function createEmptyLocale(langCode) {
+          const isEn = langCode === 'en'
           return {
             meta: { pageTitle: '', description: '' },
             ui: {
-              skipToContent: 'Aller au contenu principal',
-              navAriaLabel: 'Navigation principale du CV',
-              topLinkAriaLabel: 'Revenir en haut de la page',
-              menuToggleLabel: 'Ouvrir ou fermer le menu de navigation',
-              printButtonLabel: 'Imprimer / PDF',
-              printButtonAriaLabel: "Imprimer le CV ou l'enregistrer au format PDF",
-              headerLinksAriaLabel: 'Coordonnées principales',
+              skipToContent: isEn ? 'Skip to main content' : 'Aller au contenu principal',
+              navAriaLabel: isEn ? 'Main resume navigation' : 'Navigation principale du CV',
+              topLinkAriaLabel: isEn ? 'Back to top' : 'Revenir en haut de la page',
+              menuToggleLabel: isEn ? 'Open or close navigation menu' : 'Ouvrir ou fermer le menu de navigation',
+              printButtonLabel: isEn ? 'Print / PDF' : 'Imprimer / PDF',
+              printButtonAriaLabel: isEn ? 'Print resume or save as PDF' : "Imprimer le CV ou l'enregistrer au format PDF",
+              langSwitchAriaLabel: isEn ? 'Switch resume language' : 'Changer la langue du CV',
+              headerLinksAriaLabel: isEn ? 'Key contact links' : 'Coordonnées principales',
               footerNote: '',
-              footerLegalLabel: 'Mentions légales',
+              footerLegalLabel: isEn ? 'Legal notice' : 'Mentions légales',
               footerLegalHref: './mentions-legales.html',
             },
             navigation: [
-              { id: 'profil', label: 'Profil' },
-              { id: 'experiences', label: 'Expériences' },
-              { id: 'projets', label: "Projets d'étude" },
-              { id: 'engagements', label: 'Engagements' },
-              { id: 'formation', label: 'Formation' },
-              { id: 'competences', label: 'Compétences' },
-              { id: 'langues', label: 'Langues' },
+              { id: 'profil', label: isEn ? 'Profile' : 'Profil' },
+              { id: 'experiences', label: isEn ? 'Experience' : 'Expériences' },
+              { id: 'projets', label: isEn ? 'Projects' : "Projets d'étude" },
+              { id: 'engagements', label: isEn ? 'Involvement' : 'Engagements' },
+              { id: 'formation', label: isEn ? 'Education' : 'Formation' },
+              { id: 'competences', label: isEn ? 'Skills' : 'Compétences' },
+              { id: 'langues', label: isEn ? 'Languages' : 'Langues' },
               { id: 'contact', label: 'Contact' },
             ],
             header: {
@@ -856,33 +954,30 @@
               name: '',
               initials: '',
               avatarAlt: '',
+              monogramAlt: '',
               availabilityBadge: '',
               targetTitle: '',
               tagline: '',
               location: '',
-              photo: '',
               links: [],
             },
             sections: {
-              profile: { id: 'profil', title: 'Profil', summary: '' },
-              experiences: { id: 'experiences', title: 'Expériences professionnelles', items: [] },
-              projects: { id: 'projets', title: "Projets d'étude", items: [] },
-              engagements: { id: 'engagements', title: 'Engagements', items: [] },
-              education: { id: 'formation', title: 'Formation', items: [] },
-              skills: { id: 'competences', title: 'Compétences', groups: [] },
-              languages: { id: 'langues', title: 'Langues', items: [] },
-              contact: { id: 'contact', title: 'Contact', intro: '', methods: [] },
+              profile: { id: 'profil', icon: 'profile', title: isEn ? 'Profile' : 'Profil', summary: '' },
+              experiences: { id: 'experiences', icon: 'experiences', title: isEn ? 'Work Experience' : 'Expériences professionnelles', items: [] },
+              projects: { id: 'projets', icon: 'projects', title: isEn ? 'Academic Projects' : "Projets d'étude", items: [] },
+              engagements: { id: 'engagements', icon: 'engagements', title: isEn ? 'Extracurricular Involvement' : 'Engagements', items: [] },
+              education: { id: 'formation', icon: 'education', title: isEn ? 'Education' : 'Formation', items: [] },
+              skills: { id: 'competences', icon: 'skills', title: isEn ? 'Skills' : 'Compétences', groups: [] },
+              languages: { id: 'langues', icon: 'languages', title: isEn ? 'Languages' : 'Langues', items: [] },
+              contact: { id: 'contact', icon: 'contact', title: 'Contact', intro: '', methods: [] },
             },
           }
         }
 
-        function normalizeCvData(raw) {
-          const base = createEmptyStructure()
-          if (!raw || typeof raw !== 'object') {
-            throw new Error('Format JSON invalide.')
-          }
+        function normalizeSingleLocale(raw, langCode) {
+          const d = createEmptyLocale(langCode)
+          if (!raw || typeof raw !== 'object') return d
 
-          const d = base
           d.meta.pageTitle = str(raw.meta?.pageTitle)
           d.meta.description = str(raw.meta?.description)
           if (raw.ui && typeof raw.ui === 'object') {
@@ -903,11 +998,11 @@
             name: str(h.name),
             initials: str(h.initials),
             avatarAlt: str(h.avatarAlt),
+            monogramAlt: str(h.monogramAlt),
             availabilityBadge: str(h.availabilityBadge),
             targetTitle: str(h.targetTitle),
             tagline: str(h.tagline),
             location: str(h.location),
-            photo: isSafeImageDataUrl(h.photo) ? h.photo.trim() : '',
             links: Array.isArray(h.links)
               ? h.links.map((l) => ({
                   label: str(l?.label),
@@ -922,13 +1017,15 @@
           const s = raw.sections || {}
           d.sections.profile = {
             id: str(s.profile?.id) || 'profil',
-            title: str(s.profile?.title) || 'Profil',
+            icon: str(s.profile?.icon) || 'profile',
+            title: str(s.profile?.title) || d.sections.profile.title,
             summary: str(s.profile?.summary),
           }
 
           d.sections.experiences = {
             id: str(s.experiences?.id) || 'experiences',
-            title: str(s.experiences?.title) || 'Expériences professionnelles',
+            icon: str(s.experiences?.icon) || 'experiences',
+            title: str(s.experiences?.title) || d.sections.experiences.title,
             items: Array.isArray(s.experiences?.items)
               ? s.experiences.items.map((it) => ({
                   role: str(it?.role),
@@ -943,7 +1040,8 @@
 
           d.sections.projects = {
             id: str(s.projects?.id) || 'projets',
-            title: str(s.projects?.title) || "Projets d'étude",
+            icon: str(s.projects?.icon) || 'projects',
+            title: str(s.projects?.title) || d.sections.projects.title,
             items: Array.isArray(s.projects?.items)
               ? s.projects.items.map((it) => ({
                   title: str(it?.title),
@@ -956,7 +1054,8 @@
 
           d.sections.engagements = {
             id: str(s.engagements?.id) || 'engagements',
-            title: str(s.engagements?.title) || 'Engagements',
+            icon: str(s.engagements?.icon) || 'engagements',
+            title: str(s.engagements?.title) || d.sections.engagements.title,
             items: Array.isArray(s.engagements?.items)
               ? s.engagements.items.map((it) => ({
                   title: str(it?.title),
@@ -969,7 +1068,8 @@
 
           d.sections.education = {
             id: str(s.education?.id) || 'formation',
-            title: str(s.education?.title) || 'Formation',
+            icon: str(s.education?.icon) || 'education',
+            title: str(s.education?.title) || d.sections.education.title,
             items: Array.isArray(s.education?.items)
               ? s.education.items.map((it) => ({
                   degree: str(it?.degree),
@@ -983,7 +1083,8 @@
 
           d.sections.skills = {
             id: str(s.skills?.id) || 'competences',
-            title: str(s.skills?.title) || 'Compétences',
+            icon: str(s.skills?.icon) || 'skills',
+            title: str(s.skills?.title) || d.sections.skills.title,
             groups: Array.isArray(s.skills?.groups)
               ? s.skills.groups.map((g) => ({
                   category: str(g?.category),
@@ -994,7 +1095,8 @@
 
           d.sections.languages = {
             id: str(s.languages?.id) || 'langues',
-            title: str(s.languages?.title) || 'Langues',
+            icon: str(s.languages?.icon) || 'languages',
+            title: str(s.languages?.title) || d.sections.languages.title,
             items: Array.isArray(s.languages?.items)
               ? s.languages.items.map((it) => ({
                   name: str(it?.name),
@@ -1005,6 +1107,7 @@
 
           d.sections.contact = {
             id: str(s.contact?.id) || 'contact',
+            icon: str(s.contact?.icon) || 'contact',
             title: str(s.contact?.title) || 'Contact',
             intro: str(s.contact?.intro),
             methods: Array.isArray(s.contact?.methods)
@@ -1019,6 +1122,49 @@
           }
 
           return d
+        }
+
+        function createEmptyRoot() {
+          return {
+            defaultLang: 'fr',
+            shared: { photo: '' },
+            locales: {
+              fr: createEmptyLocale('fr'),
+              en: createEmptyLocale('en'),
+            },
+          }
+        }
+
+        function normalizeCvData(raw) {
+          if (!raw || typeof raw !== 'object') {
+            throw new Error('Format JSON invalide.')
+          }
+
+          if (raw.locales && typeof raw.locales === 'object') {
+            const sharedPhoto = sanitizeImageSource(raw.shared?.photo || raw.locales.fr?.header?.photo || '') || ''
+            return {
+              defaultLang: raw.defaultLang === 'en' ? 'en' : 'fr',
+              shared: { photo: sharedPhoto },
+              locales: {
+                fr: normalizeSingleLocale(raw.locales.fr, 'fr'),
+                en: normalizeSingleLocale(raw.locales.en, 'en'),
+              },
+            }
+          }
+
+          const legacyPhoto = sanitizeImageSource(raw.header?.photo || '') || ''
+          return {
+            defaultLang: 'fr',
+            shared: { photo: legacyPhoto },
+            locales: {
+              fr: normalizeSingleLocale(raw, 'fr'),
+              en: createEmptyLocale('en'),
+            },
+          }
+        }
+
+        function currentLocale() {
+          return state.data.locales[state.activeLang]
         }
 
         function extractFromIndexHtml(htmlText) {
@@ -1167,6 +1313,12 @@
           })
         }
 
+        function syncLangButtons() {
+          els.langBtnFr.setAttribute('aria-pressed', String(state.activeLang === 'fr'))
+          els.langBtnEn.setAttribute('aria-pressed', String(state.activeLang === 'en'))
+          els.previewTitle.textContent = `Aperçu en direct (${state.activeLang.toUpperCase()})`
+        }
+
         function renderTabs() {
           els.sectionTabs.replaceChildren()
           for (const tab of SECTION_TABS) {
@@ -1184,24 +1336,27 @@
         }
 
         function renderHeaderForm(container) {
-          const h = state.data.header
-          const meta = state.data.meta
+          const loc = currentLocale()
+          const h = loc.header
+          const meta = loc.meta
+          const shared = state.data.shared
 
           const photoBox = node('div', 'photo-box')
+          const safePhoto = sanitizeImageSource(shared.photo)
           let thumb
-          if (isSafeImageDataUrl(h.photo)) {
+          if (safePhoto) {
             thumb = node('img', 'photo-thumb')
-            thumb.src = h.photo
+            thumb.src = safePhoto
             thumb.alt = h.avatarAlt || h.name
           } else {
             thumb = node('div', 'photo-thumb', h.initials || 'MC')
           }
 
           const photoControls = node('div', 'field')
-          const photoLabel = node('span', 'field-label', 'Photo de profil (réduite automatiquement à 320 px max)')
+          const photoLabel = node('span', 'field-label', 'Photo de profil partagée FR/EN (réduite automatiquement à 320 px max)')
           const photoBtns = node('div', 'item-actions')
 
-          const fileLabel = node('label', 'btn btn-sm', h.photo ? 'Changer la photo' : 'Ajouter une photo')
+          const fileLabel = node('label', 'btn btn-sm', safePhoto ? 'Changer la photo' : 'Ajouter une photo')
           const fileInput = document.createElement('input')
           fileInput.type = 'file'
           fileInput.accept = 'image/*'
@@ -1211,12 +1366,12 @@
             if (!file) return
             try {
               const { dataUrl, width, height } = await resizeImageFile(file)
-              h.photo = dataUrl
+              shared.photo = dataUrl
               saveDraftNow()
               renderForm()
               renderPreview()
               const kb = Math.round((dataUrl.length * 3) / 4 / 1024)
-              showBanner(`Photo réduite (${width}×${height} px, ~${kb} Ko) et intégrée au brouillon.`, 'success')
+              showBanner(`Photo réduite (${width}×${height} px, ~${kb} Ko) et intégrée aux données FR et EN.`, 'success')
             } catch (err) {
               showBanner(err.message, 'error')
             }
@@ -1224,11 +1379,11 @@
           fileLabel.appendChild(fileInput)
           photoBtns.appendChild(fileLabel)
 
-          if (h.photo) {
+          if (shared.photo) {
             const removePhotoBtn = node('button', 'btn btn-sm btn-danger', 'Supprimer la photo')
             removePhotoBtn.type = 'button'
             removePhotoBtn.addEventListener('click', () => {
-              h.photo = ''
+              shared.photo = ''
               saveDraftNow()
               renderForm()
               renderPreview()
@@ -1262,7 +1417,7 @@
             makeInputField('Badge de disponibilité', h.availabilityBadge, (v) => {
               h.availabilityBadge = v
             }),
-            makeInputField('Localisation', h.location, (v) => {
+            makeInputField('Localisation (optionnelle)', h.location, (v) => {
               h.location = v
             })
           )
@@ -1276,7 +1431,7 @@
 
           const rowMeta = node('div', 'field-row')
           rowMeta.append(
-            makeInputField("Texte alternatif de l'avatar / photo", h.avatarAlt, (v) => {
+            makeInputField('Texte alternatif de la photo', h.avatarAlt, (v) => {
               h.avatarAlt = v
             }),
             makeInputField("Titre de l'onglet navigateur", meta.pageTitle, (v) => {
@@ -1333,7 +1488,7 @@
         }
 
         function renderProfileForm(container) {
-          const p = state.data.sections.profile
+          const p = currentLocale().sections.profile
           container.appendChild(
             makeInputField('Titre de la section', p.title, (v) => {
               p.title = v
@@ -1347,7 +1502,7 @@
         }
 
         function renderExperiencesForm(container) {
-          const sec = state.data.sections.experiences
+          const sec = currentLocale().sections.experiences
           container.appendChild(
             makeInputField('Titre de la section', sec.title, (v) => {
               sec.title = v
@@ -1434,7 +1589,7 @@
         }
 
         function renderProjectsForm(container) {
-          const sec = state.data.sections.projects
+          const sec = currentLocale().sections.projects
           container.appendChild(
             makeInputField('Titre de la section', sec.title, (v) => {
               sec.title = v
@@ -1488,7 +1643,7 @@
         }
 
         function renderEngagementsForm(container) {
-          const sec = state.data.sections.engagements
+          const sec = currentLocale().sections.engagements
           container.appendChild(
             makeInputField('Titre de la section', sec.title, (v) => {
               sec.title = v
@@ -1542,7 +1697,7 @@
         }
 
         function renderEducationForm(container) {
-          const sec = state.data.sections.education
+          const sec = currentLocale().sections.education
           container.appendChild(
             makeInputField('Titre de la section', sec.title, (v) => {
               sec.title = v
@@ -1601,7 +1756,7 @@
         }
 
         function renderSkillsForm(container) {
-          const sec = state.data.sections.skills
+          const sec = currentLocale().sections.skills
           container.appendChild(
             makeInputField('Titre de la section', sec.title, (v) => {
               sec.title = v
@@ -1668,7 +1823,7 @@
         }
 
         function renderLanguagesForm(container) {
-          const sec = state.data.sections.languages
+          const sec = currentLocale().sections.languages
           container.appendChild(
             makeInputField('Titre de la section', sec.title, (v) => {
               sec.title = v
@@ -1712,7 +1867,7 @@
         }
 
         function renderContactForm(container) {
-          const sec = state.data.sections.contact
+          const sec = currentLocale().sections.contact
           container.appendChild(
             makeInputField('Titre de la section', sec.title, (v) => {
               sec.title = v
@@ -1747,7 +1902,7 @@
 
             const r1 = node('div', 'field-row')
             r1.append(
-              makeInputField('Libellé (ex : E-mail)', m.label, (v) => {
+              makeInputField('Libellé (ex : Disponibilité)', m.label, (v) => {
                 m.label = v
               }),
               makeInputField('Valeur affichée', m.value, (v) => {
@@ -1794,12 +1949,15 @@
           fn(els.formBody)
         }
 
-        function buildPreviewSection(title) {
+        function buildPreviewSection(title, iconType) {
           const sec = node('section', 'cv-sec')
           const h = node('h3', 'cv-sec-title')
           const bar = node('span', 'cv-sec-bar')
           bar.setAttribute('aria-hidden', 'true')
-          h.append(bar, document.createTextNode(title))
+          const iconChip = node('span', 'cv-sec-icon')
+          iconChip.setAttribute('aria-hidden', 'true')
+          iconChip.appendChild(createSectionIcon(iconType))
+          h.append(bar, iconChip, document.createTextNode(title))
           sec.appendChild(h)
           return sec
         }
@@ -1807,13 +1965,14 @@
         function renderPreview() {
           els.cvPreview.replaceChildren()
           if (!state.data) return
-          const { header, sections } = state.data
+          const { header, sections } = currentLocale()
+          const safePhoto = sanitizeImageSource(state.data.shared.photo)
 
           const hero = node('header', 'cv-hero')
           const top = node('div', 'cv-hero-top')
-          if (isSafeImageDataUrl(header.photo)) {
+          if (safePhoto) {
             const img = node('img', 'cv-avatar-img')
-            img.src = header.photo
+            img.src = safePhoto
             img.alt = header.avatarAlt || header.name
             top.appendChild(img)
           } else {
@@ -1859,13 +2018,13 @@
           }
           els.cvPreview.appendChild(hero)
 
-          const secProf = buildPreviewSection(sections.profile.title)
+          const secProf = buildPreviewSection(sections.profile.title, sections.profile.icon || 'profile')
           const profCard = node('div', 'cv-card')
           profCard.appendChild(node('p', 'cv-text', sections.profile.summary))
           secProf.appendChild(profCard)
           els.cvPreview.appendChild(secProf)
 
-          const secExp = buildPreviewSection(sections.experiences.title)
+          const secExp = buildPreviewSection(sections.experiences.title, sections.experiences.icon || 'experiences')
           const expStack = node('div', 'cv-stack')
           for (const it of sections.experiences.items) {
             const card = node('article', 'cv-card')
@@ -1888,7 +2047,7 @@
           secExp.appendChild(expStack)
           els.cvPreview.appendChild(secExp)
 
-          const secProj = buildPreviewSection(sections.projects.title)
+          const secProj = buildPreviewSection(sections.projects.title, sections.projects.icon || 'projects')
           const projGrid = node('div', 'cv-grid-2')
           for (const pr of sections.projects.items) {
             const card = node('article', 'cv-card')
@@ -1905,7 +2064,7 @@
           secProj.appendChild(projGrid)
           els.cvPreview.appendChild(secProj)
 
-          const secEng = buildPreviewSection(sections.engagements.title)
+          const secEng = buildPreviewSection(sections.engagements.title, sections.engagements.icon || 'engagements')
           const engGrid = node('div', 'cv-grid-2')
           for (const eg of sections.engagements.items) {
             const card = node('article', 'cv-card')
@@ -1922,7 +2081,7 @@
           secEng.appendChild(engGrid)
           els.cvPreview.appendChild(secEng)
 
-          const secEdu = buildPreviewSection(sections.education.title)
+          const secEdu = buildPreviewSection(sections.education.title, sections.education.icon || 'education')
           const eduStack = node('div', 'cv-stack')
           for (const ed of sections.education.items) {
             const card = node('article', 'cv-card')
@@ -1940,7 +2099,7 @@
           secEdu.appendChild(eduStack)
           els.cvPreview.appendChild(secEdu)
 
-          const secSk = buildPreviewSection(sections.skills.title)
+          const secSk = buildPreviewSection(sections.skills.title, sections.skills.icon || 'skills')
           const skGrid = node('div', 'cv-grid-3')
           for (const grp of sections.skills.groups) {
             const card = node('article', 'cv-card')
@@ -1953,7 +2112,7 @@
           secSk.appendChild(skGrid)
           els.cvPreview.appendChild(secSk)
 
-          const secLang = buildPreviewSection(sections.languages.title)
+          const secLang = buildPreviewSection(sections.languages.title, sections.languages.icon || 'languages')
           const langGrid = node('div', 'cv-grid-3')
           for (const lg of sections.languages.items) {
             const card = node('article', 'cv-card')
@@ -1965,7 +2124,7 @@
           secLang.appendChild(langGrid)
           els.cvPreview.appendChild(secLang)
 
-          const secContact = buildPreviewSection(sections.contact.title)
+          const secContact = buildPreviewSection(sections.contact.title, sections.contact.icon || 'contact')
           if (sections.contact.intro) secContact.appendChild(node('p', 'cv-text', sections.contact.intro))
           const cGrid = node('div', 'cv-grid-2')
           for (const m of sections.contact.methods) {
@@ -2037,7 +2196,7 @@
 
           downloadFile('index.html', newHtml, 'text/html;charset=utf-8')
           showBanner(
-            'Fichier index.html généré et téléchargé. Place-le à la racine du projet pour remplacer l’ancien index.html (et lance npm run build si tu déploies le dossier dist/).',
+            'Fichier index.html généré et téléchargé. Place-le à la racine du projet pour remplacer l’ancien index.html (et lance npm run build pour mettre à jour docs/).',
             'success'
           )
         }
@@ -2078,6 +2237,7 @@
             if (overwriteDraft || !state.data) {
               state.data = extracted.data
               saveDraftNow()
+              syncLangButtons()
               renderTabs()
               renderForm()
               renderPreview()
@@ -2092,7 +2252,18 @@
           }
         }
 
+        function setEditorLang(lang) {
+          if (lang !== 'fr' && lang !== 'en') return
+          state.activeLang = lang
+          syncLangButtons()
+          renderForm()
+          renderPreview()
+        }
+
         function bindEvents() {
+          els.langBtnFr.addEventListener('click', () => setEditorLang('fr'))
+          els.langBtnEn.addEventListener('click', () => setEditorLang('en'))
+
           els.mobileTabEdit.addEventListener('click', () => {
             els.editorPanel.classList.remove('panel-hidden')
             els.previewPanel.classList.add('panel-hidden')
@@ -2120,6 +2291,7 @@
               state.templateHtml = extracted.templateHtml
               state.data = extracted.data
               saveDraftNow()
+              syncLangButtons()
               renderTabs()
               renderForm()
               renderPreview()
@@ -2148,6 +2320,7 @@
               const parsed = JSON.parse(await file.text())
               state.data = normalizeCvData(parsed)
               saveDraftNow()
+              syncLangButtons()
               renderTabs()
               renderForm()
               renderPreview()
@@ -2170,10 +2343,11 @@
             state.templateHtml = savedTemplate
           }
 
-          const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY)
+          const savedDraft = localStorage.getItem(STORAGE_DRAFT_KEY) || localStorage.getItem(STORAGE_DRAFT_LEGACY_KEY)
           if (savedDraft) {
             try {
               state.data = normalizeCvData(JSON.parse(savedDraft))
+              syncLangButtons()
               renderTabs()
               renderForm()
               renderPreview()
@@ -2182,7 +2356,6 @@
               resetBtn.type = 'button'
               resetBtn.addEventListener('click', () => reloadFromSource(true))
               showBanner('Un brouillon enregistré localement a été restauré.', 'info', resetBtn)
-              // Rafraîchir silencieusement le modèle HTML en arrière-plan
               await reloadFromSource(false)
               return
             } catch {
@@ -2192,7 +2365,8 @@
 
           const loaded = await reloadFromSource(true)
           if (!loaded) {
-            state.data = createEmptyStructure()
+            state.data = createEmptyRoot()
+            syncLangButtons()
             renderTabs()
             renderForm()
             renderPreview()

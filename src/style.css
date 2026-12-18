@@ -17,11 +17,19 @@
     scroll-behavior: auto;
   }
 
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
   body {
     background-color: #ffffff;
     color: #0f172a;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  }
+
+  img {
+    max-width: 100%;
+    break-inside: avoid;
   }
 
   [data-aos] {

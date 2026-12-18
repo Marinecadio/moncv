@@ -4,17 +4,50 @@ import AOS from 'aos'
 import gsap from 'gsap'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
+const LANG_STORAGE_KEY = 'moncv_lang'
+
+let activeObserver = null
+let aosInitialized = false
+let currentCloseMenu = null
 
 /**
  * Lit et parse les donnees JSON embarquees dans #cv-data.
  * @returns {object}
  */
-function loadCvData() {
+function loadRawCvData() {
   const dataEl = document.getElementById('cv-data')
   if (!dataEl) {
     throw new Error('Missing #cv-data JSON script element.')
   }
   return JSON.parse(dataEl.textContent)
+}
+
+/**
+ * Resout les donnees pour la langue demandee tout en restant compatible avec un JSON monolingue.
+ * @param {object} rawData
+ * @param {string} lang
+ * @returns {{ lang: string, availableLangs: string[], locale: object, shared: object }}
+ */
+function resolveLocaleData(rawData, lang) {
+  if (rawData?.locales && typeof rawData.locales === 'object') {
+    const availableLangs = Object.keys(rawData.locales)
+    const fallbackLang = rawData.defaultLang && rawData.locales[rawData.defaultLang]
+      ? rawData.defaultLang
+      : availableLangs[0]
+    const resolvedLang = rawData.locales[lang] ? lang : fallbackLang
+    return {
+      lang: resolvedLang,
+      availableLangs,
+      locale: rawData.locales[resolvedLang],
+      shared: rawData.shared || {},
+    }
+  }
+  return {
+    lang: 'fr',
+    availableLangs: ['fr'],
+    locale: rawData,
+    shared: {},
+  }
 }
 
 /**
@@ -40,15 +73,21 @@ function sanitizeHref(rawHref) {
 }
 
 /**
- * Verifie qu'une image embarquee est une Data URL image sure.
+ * Verifie qu'une source d'image est une Data URL image sure ou un chemin relatif image local.
  * @param {string} src
- * @returns {boolean}
+ * @returns {string | null}
  */
-function isSafeImageDataUrl(src) {
-  return (
-    typeof src === 'string' &&
-    /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(src.trim())
-  )
+function sanitizeImageSource(src) {
+  if (typeof src !== 'string') return null
+  const trimmed = src.trim()
+  if (!trimmed) return null
+  if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(trimmed)) {
+    return trimmed
+  }
+  if (/^(\.\/|\/)[^\s"'<>]+\.(png|jpe?g|webp|gif|avif|svg)$/i.test(trimmed)) {
+    return trimmed
+  }
+  return null
 }
 
 /**
@@ -66,7 +105,7 @@ function el(tag, className = '', text = '') {
 }
 
 /**
- * Cree une icone SVG decorative accessible (aria-hidden="true").
+ * Cree une icone SVG decorative accessible (aria-hidden="true") avec style homogene.
  * @param {string} type
  * @param {string} [className]
  * @returns {SVGElement}
@@ -107,6 +146,41 @@ function createIcon(type, className = 'h-4 w-4 shrink-0') {
       'M12 11a2 2 0 1 0 0-.01',
     ],
     external: ['M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6', 'M15 3h6v6', 'M10 14L21 3'],
+    profile: ['M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2', 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'],
+    experiences: [
+      'M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z',
+      'M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16',
+    ],
+    projects: [
+      'M12 2L2 7l10 5 10-5-10-5z',
+      'M2 17l10 5 10-5',
+      'M2 12l10 5 10-5',
+    ],
+    engagements: [
+      'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z',
+      'M8.21 13.89L7 23l5-3 5 3-1.21-9.12',
+    ],
+    education: [
+      'M22 10l-10-5-10 5 10 5 10-5z',
+      'M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5',
+    ],
+    skills: [
+      'M4 21v-7',
+      'M4 10V3',
+      'M12 21v-9',
+      'M12 8V3',
+      'M20 21v-5',
+      'M20 12V3',
+      'M2 14h4',
+      'M10 8h4',
+      'M18 16h4',
+    ],
+    languages: [
+      'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
+      'M2 12h20',
+      'M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z',
+    ],
+    contact: ['M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', 'M22 6l-10 7L2 6'],
   }
 
   for (const d of paths[type] || paths.external) {
@@ -119,10 +193,12 @@ function createIcon(type, className = 'h-4 w-4 shrink-0') {
 }
 
 /**
- * Met a jour les balises meta et le titre du document a partir des donnees JSON.
+ * Met a jour la langue du document, le titre et la description meta.
+ * @param {string} lang
  * @param {object} meta
  */
-function applyDocumentMeta(meta) {
+function applyDocumentMeta(lang, meta) {
+  document.documentElement.lang = lang
   if (meta?.pageTitle) {
     document.title = meta.pageTitle
   }
@@ -153,12 +229,53 @@ function buildSkipLink(ui) {
 }
 
 /**
- * Construit la barre de navigation fixe responsive avec bouton Imprimer / PDF.
- * @param {object} data
+ * Construit le selecteur de langue FR / EN dans la barre de navigation.
+ * @param {string} currentLang
+ * @param {string[]} availableLangs
+ * @param {object} ui
+ * @param {(nextLang: string) => void} onSelectLang
+ * @returns {HTMLElement | null}
+ */
+function buildLanguageSwitcher(currentLang, availableLangs, ui, onSelectLang) {
+  if (availableLangs.length < 2) return null
+
+  const group = el(
+    'div',
+    'inline-flex items-center rounded-lg border border-slate-300 bg-slate-50 p-0.5'
+  )
+  group.setAttribute('role', 'group')
+  group.setAttribute('aria-label', ui.langSwitchAriaLabel)
+
+  for (const langCode of availableLangs) {
+    const isActive = langCode === currentLang
+    const btn = el(
+      'button',
+      isActive
+        ? 'cursor-pointer rounded-md bg-slate-900 px-2 py-1 text-xs font-bold uppercase tracking-wide text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700'
+        : 'cursor-pointer rounded-md px-2 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700',
+      langCode.toUpperCase()
+    )
+    btn.type = 'button'
+    btn.setAttribute('aria-pressed', String(isActive))
+    btn.addEventListener('click', () => {
+      if (!isActive) onSelectLang(langCode)
+    })
+    group.appendChild(btn)
+  }
+
+  return group
+}
+
+/**
+ * Construit la barre de navigation fixe responsive avec bascule FR/EN et bouton Imprimer / PDF.
+ * @param {object} locale
+ * @param {string} currentLang
+ * @param {string[]} availableLangs
+ * @param {(nextLang: string) => void} onSelectLang
  * @returns {{ nav: HTMLElement, closeMobileMenu: (restoreFocus?: boolean) => void, navLinks: HTMLAnchorElement[] }}
  */
-function buildNavbar(data) {
-  const { navigation, header, ui } = data
+function buildNavbar(locale, currentLang, availableLangs, onSelectLang) {
+  const { navigation, header, ui } = locale
   const navLinks = []
 
   const nav = el(
@@ -167,7 +284,7 @@ function buildNavbar(data) {
   )
   nav.setAttribute('aria-label', ui.navAriaLabel)
 
-  const container = el('div', 'mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8')
+  const container = el('div', 'mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 lg:px-8')
 
   const brandLink = el(
     'a',
@@ -182,7 +299,7 @@ function buildNavbar(data) {
     header.initials
   )
   monogram.setAttribute('aria-hidden', 'true')
-  const brandName = el('span', 'whitespace-nowrap', header.name)
+  const brandName = el('span', 'hidden whitespace-nowrap sm:inline', header.name)
   brandLink.append(monogram, brandName)
 
   const desktopList = el('ul', 'hidden lg:flex lg:items-center lg:gap-0.5')
@@ -202,6 +319,11 @@ function buildNavbar(data) {
 
   const actions = el('div', 'flex shrink-0 items-center gap-2')
 
+  const langSwitcher = buildLanguageSwitcher(currentLang, availableLangs, ui, onSelectLang)
+  if (langSwitcher) {
+    actions.appendChild(langSwitcher)
+  }
+
   const printBtn = el(
     'button',
     'inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-3 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 sm:text-sm'
@@ -215,7 +337,7 @@ function buildNavbar(data) {
 
   const menuBtn = el(
     'button',
-    'inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 lg:hidden'
+    'inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700 lg:hidden'
   )
   menuBtn.type = 'button'
   menuBtn.setAttribute('aria-expanded', 'false')
@@ -283,31 +405,45 @@ function buildNavbar(data) {
 }
 
 /**
- * Construit un titre de section harmonise.
+ * Construit un titre de section harmonise avec barre d'accent et icone SVG sobre.
  * @param {string} title
  * @param {string} headingId
+ * @param {string} [iconType]
  * @returns {HTMLHeadingElement}
  */
-function buildSectionTitle(title, headingId) {
+function buildSectionTitle(title, headingId, iconType) {
   const heading = el(
     'h2',
-    'mb-5 flex items-center gap-3 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl print:mb-3 print:text-lg',
-    title
+    'mb-5 flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl print:mb-3 print:text-lg'
   )
   heading.id = headingId
-  const bar = el('span', 'h-5 w-1 rounded-full bg-indigo-700 print:bg-slate-900')
+
+  const bar = el('span', 'h-5 w-1 shrink-0 rounded-full bg-indigo-700 print:bg-slate-900')
   bar.setAttribute('aria-hidden', 'true')
-  heading.prepend(bar)
+  heading.appendChild(bar)
+
+  if (iconType) {
+    const iconBadge = el(
+      'span',
+      'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-indigo-200/80 bg-indigo-50 text-indigo-800 print:h-6 print:w-6 print:border-slate-300 print:bg-slate-100 print:text-slate-900'
+    )
+    iconBadge.setAttribute('aria-hidden', 'true')
+    iconBadge.appendChild(createIcon(iconType, 'h-4 w-4 print:h-3.5 print:w-3.5'))
+    heading.appendChild(iconBadge)
+  }
+
+  heading.appendChild(el('span', '', title))
   return heading
 }
 
 /**
- * Cree un conteneur <section> avec attributs d'accessibilite et AOS.
+ * Cree un conteneur <section> avec attributs d'accessibilite, icone et AOS.
  * @param {string} id
  * @param {string} title
+ * @param {string} [iconType]
  * @returns {HTMLElement}
  */
-function createSection(id, title) {
+function createSection(id, title, iconType) {
   const section = el(
     'section',
     'mt-8 scroll-mt-20 border-t border-slate-200 pt-8 print:mt-5 print:border-slate-300 print:pt-4'
@@ -318,42 +454,60 @@ function createSection(id, title) {
   section.setAttribute('data-aos', 'fade-up')
   section.setAttribute('data-aos-duration', '500')
   section.setAttribute('data-aos-once', 'true')
-  section.appendChild(buildSectionTitle(title, headingId))
+  section.appendChild(buildSectionTitle(title, headingId, iconType))
   return section
 }
 
 /**
- * Construit l'en-tete du CV (nom, titre vise, disponibilite, localisation, liens).
+ * Construit le monogramme de repli dans l'en-tete.
+ * @param {object} header
+ * @returns {HTMLDivElement}
+ */
+function buildMonogramAvatar(header) {
+  const avatar = el(
+    'div',
+    'flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-900 text-xl font-bold tracking-wider text-white shadow-xs sm:h-24 sm:w-24 sm:text-2xl print:h-16 print:w-16 print:text-base print:shadow-none',
+    header.initials
+  )
+  avatar.setAttribute('role', 'img')
+  avatar.setAttribute('aria-label', header.monogramAlt || header.avatarAlt || header.name)
+  return avatar
+}
+
+/**
+ * Construit l'en-tete du CV (photo avec repli monogramme, nom, titre, disponibilite, liens).
  * @param {object} header
  * @param {object} ui
+ * @param {object} shared
  * @returns {HTMLElement}
  */
-function buildHeader(header, ui) {
+function buildHeader(header, ui, shared) {
   const headerEl = el(
     'header',
     'scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 print:rounded-none print:border-0 print:border-b print:border-slate-300 print:p-0 print:pb-4 print:shadow-none'
   )
   headerEl.id = header.id
 
-  const identityBlock = el('div', 'flex items-start gap-4 sm:gap-5')
-  let avatar
-  if (isSafeImageDataUrl(header.photo)) {
-    avatar = el(
+  const identityBlock = el('div', 'flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6 print:flex-row print:items-center')
+  const safePhoto = sanitizeImageSource(header.photo || shared?.photo)
+
+  let avatarNode
+  if (safePhoto) {
+    const img = el(
       'img',
-      'h-16 w-16 shrink-0 rounded-xl border border-slate-200 object-cover sm:h-20 sm:w-20 print:h-14 print:w-14'
+      'h-20 w-20 shrink-0 rounded-full border-2 border-slate-200 bg-slate-100 object-cover shadow-xs sm:h-24 sm:w-24 print:h-16 print:w-16 print:shadow-none'
     )
-    avatar.src = header.photo.trim()
-    avatar.alt = header.avatarAlt || header.name
+    img.src = safePhoto
+    img.alt = header.avatarAlt || header.name
+    img.addEventListener('error', () => {
+      const fallback = buildMonogramAvatar(header)
+      img.replaceWith(fallback)
+    })
+    avatarNode = img
   } else {
-    avatar = el(
-      'div',
-      'flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-lg font-bold tracking-wider text-white sm:h-16 sm:w-16 sm:text-xl print:h-12 print:w-12 print:text-base',
-      header.initials
-    )
-    avatar.setAttribute('role', 'img')
-    avatar.setAttribute('aria-label', header.avatarAlt || header.name)
+    avatarNode = buildMonogramAvatar(header)
   }
-  avatar.setAttribute('data-hero-animate', 'true')
+  avatarNode.setAttribute('data-hero-animate', 'true')
 
   const titleGroup = el('div', 'min-w-0 flex-1')
   const metaRow = el('div', 'mb-2 flex flex-wrap items-center gap-2.5')
@@ -389,7 +543,7 @@ function buildHeader(header, ui) {
   targetTitle.setAttribute('data-hero-animate', 'true')
 
   titleGroup.append(metaRow, h1, targetTitle)
-  identityBlock.append(avatar, titleGroup)
+  identityBlock.append(avatarNode, titleGroup)
   headerEl.appendChild(identityBlock)
 
   if (header.tagline) {
@@ -428,7 +582,9 @@ function buildHeader(header, ui) {
       linksList.appendChild(li)
     }
 
-    headerEl.appendChild(linksList)
+    if (linksList.childElementCount > 0) {
+      headerEl.appendChild(linksList)
+    }
   }
 
   return headerEl
@@ -440,7 +596,7 @@ function buildHeader(header, ui) {
  * @returns {HTMLElement}
  */
 function buildProfileSection(profile) {
-  const section = createSection(profile.id, profile.title)
+  const section = createSection(profile.id, profile.title, profile.icon || 'profile')
   const card = el(
     'div',
     'rounded-xl border border-slate-200 bg-white p-5 shadow-2xs print:rounded-lg print:p-3.5 print:shadow-none'
@@ -457,7 +613,7 @@ function buildProfileSection(profile) {
  * @returns {HTMLElement}
  */
 function buildExperiencesSection(experiences) {
-  const section = createSection(experiences.id, experiences.title)
+  const section = createSection(experiences.id, experiences.title, experiences.icon || 'experiences')
   const list = el('div', 'space-y-4 print:space-y-2.5')
 
   for (const item of experiences.items) {
@@ -509,7 +665,7 @@ function buildExperiencesSection(experiences) {
  * @returns {HTMLElement}
  */
 function buildProjectsSection(projects) {
-  const section = createSection(projects.id, projects.title)
+  const section = createSection(projects.id, projects.title, projects.icon || 'projects')
   const grid = el('div', 'grid grid-cols-1 gap-4 md:grid-cols-2 print:grid-cols-2 print:gap-2.5')
 
   for (const project of projects.items) {
@@ -545,7 +701,7 @@ function buildProjectsSection(projects) {
  * @returns {HTMLElement}
  */
 function buildEngagementsSection(engagements) {
-  const section = createSection(engagements.id, engagements.title)
+  const section = createSection(engagements.id, engagements.title, engagements.icon || 'engagements')
   const grid = el('div', 'grid grid-cols-1 gap-4 sm:grid-cols-2 print:grid-cols-2 print:gap-2.5')
 
   for (const item of engagements.items) {
@@ -593,7 +749,7 @@ function buildEngagementsSection(engagements) {
  * @returns {HTMLElement}
  */
 function buildEducationSection(education) {
-  const section = createSection(education.id, education.title)
+  const section = createSection(education.id, education.title, education.icon || 'education')
   const list = el('div', 'space-y-4 print:space-y-2.5')
 
   for (const item of education.items) {
@@ -637,7 +793,7 @@ function buildEducationSection(education) {
  * @returns {HTMLElement}
  */
 function buildSkillsSection(skills) {
-  const section = createSection(skills.id, skills.title)
+  const section = createSection(skills.id, skills.title, skills.icon || 'skills')
   const grid = el('div', 'grid grid-cols-1 gap-4 md:grid-cols-3 print:grid-cols-3 print:gap-2.5')
 
   for (const group of skills.groups) {
@@ -672,7 +828,7 @@ function buildSkillsSection(skills) {
  * @returns {HTMLElement}
  */
 function buildLanguagesSection(languages) {
-  const section = createSection(languages.id, languages.title)
+  const section = createSection(languages.id, languages.title, languages.icon || 'languages')
   const grid = el('div', 'grid grid-cols-1 gap-4 sm:grid-cols-3 print:grid-cols-3 print:gap-2.5')
 
   for (const lang of languages.items) {
@@ -700,7 +856,7 @@ function buildLanguagesSection(languages) {
  * @returns {HTMLElement}
  */
 function buildContactSection(contact) {
-  const section = createSection(contact.id, contact.title)
+  const section = createSection(contact.id, contact.title, contact.icon || 'contact')
 
   if (contact.intro) {
     section.appendChild(el('p', 'mb-4 text-sm leading-relaxed text-slate-700 sm:text-base print:mb-2 print:text-xs', contact.intro))
@@ -746,6 +902,11 @@ function buildContactSection(contact) {
  * @param {HTMLAnchorElement[]} navLinks
  */
 function setupActiveSectionObserver(navLinks) {
+  if (activeObserver) {
+    activeObserver.disconnect()
+    activeObserver = null
+  }
+
   const sections = document.querySelectorAll('main section[id]')
   if (!('IntersectionObserver' in window) || sections.length === 0) return
 
@@ -762,7 +923,7 @@ function setupActiveSectionObserver(navLinks) {
     }
   }
 
-  const observer = new IntersectionObserver(
+  activeObserver = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) {
@@ -773,24 +934,30 @@ function setupActiveSectionObserver(navLinks) {
     { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
   )
 
-  sections.forEach((section) => observer.observe(section))
+  sections.forEach((section) => activeObserver.observe(section))
 }
 
 /**
- * Initialise AOS et les animations GSAP legeres en respectant prefers-reduced-motion.
+ * Initialise ou rafraichit AOS et les animations GSAP legeres en respectant prefers-reduced-motion.
+ * @param {boolean} animateHero
  */
-function setupAnimations() {
+function setupAnimations(animateHero) {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  AOS.init({
-    duration: 500,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 36,
-    disable: () => prefersReducedMotion,
-  })
+  if (!aosInitialized) {
+    AOS.init({
+      duration: 500,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 36,
+      disable: () => prefersReducedMotion,
+    })
+    aosInitialized = true
+  } else {
+    AOS.refreshHard()
+  }
 
-  if (prefersReducedMotion) return
+  if (prefersReducedMotion || !animateHero) return
 
   gsap.from('[data-hero-animate]', {
     y: 12,
@@ -803,16 +970,29 @@ function setupAnimations() {
 }
 
 /**
- * Point d'entree : assemble la page complete a partir de #cv-data.
+ * Affiche le CV dans la langue selectionnee.
+ * @param {object} rawData
+ * @param {string} requestedLang
+ * @param {boolean} isInitialRender
  */
-function initCvApp() {
-  const data = loadCvData()
-  applyDocumentMeta(data.meta)
+function renderCv(rawData, requestedLang, isInitialRender) {
+  const { lang, availableLangs, locale, shared } = resolveLocaleData(rawData, requestedLang)
+  applyDocumentMeta(lang, locale.meta)
 
   const app = document.getElementById('app')
   if (!app) return
 
-  const { nav, closeMobileMenu, navLinks } = buildNavbar(data)
+  const onSelectLang = (nextLang) => {
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, nextLang)
+    } catch {
+      // Stockage local indisponible : on bascule tout de meme en memoire
+    }
+    renderCv(rawData, nextLang, false)
+  }
+
+  const { nav, closeMobileMenu, navLinks } = buildNavbar(locale, lang, availableLangs, onSelectLang)
+  currentCloseMenu = closeMobileMenu
 
   const main = el(
     'main',
@@ -822,38 +1002,57 @@ function initCvApp() {
   main.tabIndex = -1
 
   main.append(
-    buildHeader(data.header, data.ui),
-    buildProfileSection(data.sections.profile),
-    buildExperiencesSection(data.sections.experiences),
-    buildProjectsSection(data.sections.projects),
-    buildEngagementsSection(data.sections.engagements),
-    buildEducationSection(data.sections.education),
-    buildSkillsSection(data.sections.skills),
-    buildLanguagesSection(data.sections.languages),
-    buildContactSection(data.sections.contact)
+    buildHeader(locale.header, locale.ui, shared),
+    buildProfileSection(locale.sections.profile),
+    buildExperiencesSection(locale.sections.experiences),
+    buildProjectsSection(locale.sections.projects),
+    buildEngagementsSection(locale.sections.engagements),
+    buildEducationSection(locale.sections.education),
+    buildSkillsSection(locale.sections.skills),
+    buildLanguagesSection(locale.sections.languages),
+    buildContactSection(locale.sections.contact)
   )
 
   const footer = el(
     'footer',
     'mx-auto flex max-w-4xl flex-col items-center justify-between gap-2 border-t border-slate-200 px-4 py-6 text-center text-xs text-slate-600 sm:flex-row sm:px-6 lg:px-8 print:hidden'
   )
-  footer.appendChild(el('span', '', data.ui.footerNote))
-  const safeLegalHref = sanitizeHref(data.ui.footerLegalHref)
-  if (data.ui.footerLegalLabel && safeLegalHref) {
+  footer.appendChild(el('span', '', locale.ui.footerNote))
+  const safeLegalHref = sanitizeHref(locale.ui.footerLegalHref)
+  if (locale.ui.footerLegalLabel && safeLegalHref) {
     const legalLink = el(
       'a',
       'font-medium text-indigo-800 underline decoration-indigo-300 underline-offset-4 transition-colors hover:text-indigo-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700',
-      data.ui.footerLegalLabel
+      locale.ui.footerLegalLabel
     )
     legalLink.href = safeLegalHref
     footer.appendChild(legalLink)
   }
 
-  app.replaceChildren(buildSkipLink(data.ui), nav, main, footer)
+  app.replaceChildren(buildSkipLink(locale.ui), nav, main, footer)
 
-  window.addEventListener('beforeprint', () => closeMobileMenu(false))
   setupActiveSectionObserver(navLinks)
-  setupAnimations()
+  setupAnimations(isInitialRender)
+}
+
+/**
+ * Point d'entree : lit #cv-data et lance le rendu initial.
+ */
+function initCvApp() {
+  const rawData = loadRawCvData()
+  let initialLang = rawData.defaultLang || 'fr'
+  try {
+    const savedLang = localStorage.getItem(LANG_STORAGE_KEY)
+    if (savedLang) initialLang = savedLang
+  } catch {
+    // Ignorer si localStorage est bloque
+  }
+
+  window.addEventListener('beforeprint', () => {
+    if (currentCloseMenu) currentCloseMenu(false)
+  })
+
+  renderCv(rawData, initialLang, true)
 }
 
 initCvApp()
