@@ -1,495 +1,194 @@
-<!doctype html>
-<html lang="fr" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CV</title>
-  </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-slate-900 selection:text-white print:bg-white">
-    <div id="app"></div>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Dev — Marine Cadio · Conseil IT, IA &amp; Transformation Digitale</title>
+  <meta name="description" content="CV éditorial de Marine Cadio, étudiante en Master Stratégie & Management International (Université Paris-Saclay), à la recherche d'un stage en conseil transformation IT & IA." />
 
-    <script type="application/json" id="cv-data">
-      {
-        "defaultLang": "fr",
-        "shared": {
-          "photo": "./photo.jpg"
-        },
-        "locales": {
-          "fr": {
-            "meta": {
-              "pageTitle": "Marine CADIO — CV | Conseil stratégie IT, IA & transformation digitale",
-              "description": "CV de Marine CADIO — Stage Conseil en Stratégie IT, IA & Transformation Digitale. Disponible à partir du 15 février 2027."
-            },
-            "ui": {
-              "skipToContent": "Aller au contenu principal",
-              "navAriaLabel": "Navigation principale du CV",
-              "topLinkAriaLabel": "Revenir en haut de la page",
-              "menuToggleLabel": "Ouvrir ou fermer le menu de navigation",
-              "printButtonLabel": "Imprimer / PDF",
-              "printButtonAriaLabel": "Imprimer le CV ou l'enregistrer au format PDF",
-              "langSwitchAriaLabel": "Changer la langue du CV",
-              "headerLinksAriaLabel": "Coordonnées principales",
-              "footerNote": "Marine CADIO — Disponible à partir du 15 février 2027",
-              "footerLegalLabel": "Mentions légales",
-              "footerLegalHref": "./mentions-legales.html"
-            },
-            "navigation": [
-              { "id": "profil", "label": "Profil" },
-              { "id": "experiences", "label": "Expériences" },
-              { "id": "projets", "label": "Projets d'étude" },
-              { "id": "engagements", "label": "Engagements" },
-              { "id": "formation", "label": "Formation" },
-              { "id": "competences", "label": "Compétences" },
-              { "id": "langues", "label": "Langues" },
-              { "id": "contact", "label": "Contact" }
-            ],
-            "header": {
-              "id": "entete",
-              "name": "Marine CADIO",
-              "initials": "MC",
-              "avatarAlt": "Photo de profil de Marine CADIO",
-              "monogramAlt": "Monogramme de Marine CADIO",
-              "availabilityBadge": "Disponible à partir du 15 février 2027",
-              "targetTitle": "Stage Conseil en Stratégie IT, IA & Transformation Digitale",
-             "location": "Paris — Mobile (France & International)",
-              "links": []
-            },
-            "sections": {
-              "profile": {
-                "id": "profil",
-                "icon": "profile",
-                "title": "Profil",
-                "summary": "Étudiante en Master Stratégie & Management International (Université Paris-Saclay), je vise le conseil en transformation IT et IA. J'ai conçu un MVP d'IA anti-rupture de stock sur données ERP, de l'analyse métier au prototype itératif. Mon parcours inclut une mission conseil pour la start-up CURE51 et une au Conseil régional d'Île-de-France. À l'international (Vietnam, Espagne), j'ai analysé des flux, suivi des KPI et échangé avec différents interlocuteurs en anglais. Analytique et orientée résultats, j'apprends vite sur les enjeux technologiques."
-              },
-              "experiences": {
-                "id": "experiences",
-                "icon": "experiences",
-                "title": "Expériences professionnelles",
-                "items": [
-                  {
-                    "role": "Stage Management de projet import/export",
-                    "organization": "Delta International JSC (siège)",
-                    "location": "Hanoi, Vietnam",
-                    "period": "03/2026 - 06/2026",
-                    "achievements": [
-                      "Analyse et pilotage de flux import/export : suivi des données, identification de points de blocage et pistes d'amélioration des processus",
-                      "Coordination d'interlocuteurs multiples, en anglais ; respect des délais et suivi de la conformité"
-                    ]
-                  },
-                  {
-                    "role": "Stage Assistante Marketing et Import/export",
-                    "organization": "Vins Nadal",
-                    "location": "Îles Baléares, Espagne",
-                    "period": "04/2025 - 06/2025",
-                    "achievements": [
-                      "Prospection B2B internationale : identification de prospects, prise de contact, relances, appui à l'équipe commerciale",
-                      "Suivi des KPI et du référencement (SEO) ; reporting ; création de contenus print et digitaux"
-                    ]
-                  },
-                  {
-                    "role": "Vente et relation client",
-                    "organization": "COS (CDI temps partiel, 11/2024 - 03/2025), Citadium, Groupe Printemps (stage, 12/2023 - 01/2024), Zara, Inditex (étés 2023, 2024, 2025)",
-                    "location": "",
-                    "period": "",
-                    "achievements": [
-                      "Accueil, écoute des besoins, conseil et fidélisation du client à chaque étape de son parcours ; suivi des objectifs"
-                    ]
-                  }
-                ]
-              },
-              "projects": {
-                "id": "projets",
-                "icon": "projects",
-                "title": "Projets d'étude",
-                "items": [
-                  {
-                    "title": "Conseil en stratégie pour CURE51, start-up française",
-                    "context": "Cursus Master, Paris-Saclay",
-                    "period": "",
-                    "description": "Mission de conseil en stratégie réalisée dans le cadre de mon cursus pour la start-up CURE51"
-                  },
-                  {
-                    "title": "Conseil régional d'Île-de-France (siège)",
-                    "context": "Cours de management des organisations",
-                    "period": "",
-                    "description": "Immersion de trois jours : analyse du phénomène émergent du conscious unbossing et proposition d'une stratégie pour y répondre au sein de l'organisation ; restitution animée"
-                  },
-                  {
-                    "title": "MVP d'IA de prévention des ruptures de stock",
-                    "context": "Master Paris-Saclay",
-                    "period": "09/2026",
-                    "description": "Aide à la décision du directeur supply chain, s'appuyant sur les données de l'ERP ; analyse des risques (demande, instabilité politique) ; prototype testé par itérations"
-                  }
-                ]
-              },
-              "engagements": {
-                "id": "engagements",
-                "icon": "engagements",
-                "title": "Engagements",
-                "items": [
-                  {
-                    "title": "Organisation d'un gala de 800 personnes",
-                    "organization": "",
-                    "period": "",
-                    "description": "Recherche de partenaires, planification et coordination de l'événement et des équipes"
-                  },
-                  {
-                    "title": "Secouriste bénévole (PSC1, PSE1, PSE2)",
-                    "organization": "AFFSU Médical, Quimperlé",
-                    "period": "09/2021 - 02/2025",
-                    "description": ""
-                  }
-                ]
-              },
-              "education": {
-                "id": "formation",
-                "icon": "education",
-                "title": "Formation",
-                "items": [
-                  {
-                    "degree": "Master Stratégie et Management International",
-                    "institution": "Université Paris-Saclay",
-                    "location": "",
-                    "period": "09/2026 - 06/2027",
-                    "details": "Gestion de projet, management des stratégies, analyse de données, IA et outils de gestion (LLM, automatisation), entrepreneuriat (MVP)"
-                  },
-                  {
-                    "degree": "Semestre Erasmus+",
-                    "institution": "Université EKA",
-                    "location": "Riga (Lettonie)",
-                    "period": "09/2025 - 01/2026",
-                    "details": "Management de l'innovation, économie internationale, droit (enseignements en anglais)"
-                  },
-                  {
-                    "degree": "BUT TC Business International",
-                    "institution": "Univ. Polytechnique Hauts-de-France",
-                    "location": "",
-                    "period": "09/2023 - 06/2026",
-                    "details": "Marketing, négociation, data et pilotage de la performance, supply chain, import-export"
-                  }
-                ]
-              },
-              "skills": {
-                "id": "competences",
-                "icon": "skills",
-                "title": "Compétences",
-                "groups": [
-                  {
-                    "category": "Conseil et projet",
-                    "items": [
-                      "analyse",
-                      "synthèse",
-                      "rédaction",
-                      "coordination d'acteurs",
-                      "veille",
-                      "curiosité",
-                      "écoute"
-                    ]
-                  },
-                  {
-                    "category": "Transformation IT et IA",
-                    "items": [
-                      "LLM",
-                      "ChatGPT",
-                      "Claude",
-                      "Gemini",
-                      "Perplexity",
-                      "prototypage",
-                      "notions ERP",
-                      "Make",
-                      "Notion",
-                      "Visual Studio Code",
-                      "GitHub Copilot"
-                    ]
-                  },
-                  {
-                    "category": "Outils et client",
-                    "items": [
-                      "Excel (TCD)",
-                      "PowerPoint",
-                      "Power BI",
-                      "KPI",
-                      "relation client",
-                      "sens du service"
-                    ]
-                  }
-                ]
-              },
-              "languages": {
-                "id": "langues",
-                "icon": "languages",
-                "title": "Langues",
-                "items": [
-                  {
-                    "name": "Français",
-                    "level": "natif"
-                  },
-                  {
-                    "name": "Anglais",
-                    "level": "B2"
-                  },
-                  {
-                    "name": "Espagnol",
-                    "level": "B2"
-                  }
-                ]
-              },
-              "contact": {
-                "id": "contact",
-                "icon": "contact",
-                "title": "Contact",
-                "methods": [
-                  {
-                    "label": "Disponibilité",
-                    "value": "Disponible à partir du 15 février 2027",
-                    "href": null,
-                    "external": false,
-                    "ariaLabel": null
-                  }
-                ]
-              }
-            }
-          },
-          "en": {
-            "meta": {
-              "pageTitle": "Marine CADIO — Resume | IT Strategy, AI & Digital Transformation Consulting",
-              "description": "Resume of Marine CADIO — IT Strategy, AI & Digital Transformation Consulting Internship. Available from February 15, 2027."
-            },
-            "ui": {
-              "skipToContent": "Skip to main content",
-              "navAriaLabel": "Main resume navigation",
-              "topLinkAriaLabel": "Back to top",
-              "menuToggleLabel": "Open or close navigation menu",
-              "printButtonLabel": "Print / PDF",
-              "printButtonAriaLabel": "Print resume or save as PDF",
-              "langSwitchAriaLabel": "Switch resume language",
-              "headerLinksAriaLabel": "Key contact links",
-              "footerNote": "Marine CADIO — Available from February 15, 2027",
-              "footerLegalLabel": "Legal notice",
-              "footerLegalHref": "./mentions-legales.html"
-            },
-            "navigation": [
-              { "id": "profil", "label": "Profile" },
-              { "id": "experiences", "label": "Experience" },
-              { "id": "projets", "label": "Projects" },
-              { "id": "engagements", "label": "Involvement" },
-              { "id": "formation", "label": "Education" },
-              { "id": "competences", "label": "Skills" },
-              { "id": "langues", "label": "Languages" },
-              { "id": "contact", "label": "Contact" }
-            ],
-            "header": {
-              "id": "entete",
-              "name": "Marine CADIO",
-              "initials": "MC",
-              "avatarAlt": "Profile photo of Marine CADIO",
-              "monogramAlt": "Monogram of Marine CADIO",
-              "availabilityBadge": "Available from February 15, 2027",
-              "targetTitle": "IT Strategy, AI & Digital Transformation Consulting Internship",
-              "location": "Paris — Mobile (France & International)",
-              "links": []
-            },
-            "sections": {
-              "profile": {
-                "id": "profil",
-                "icon": "profile",
-                "title": "Profile",
-                "summary": "Master's student in Strategy & International Management (Paris-Saclay University), focused on IT transformation and AI consulting. Designed an AI MVP to prevent stockouts using ERP data, from business analysis through iterative prototyping. Completed a strategy consulting engagement for start-up CURE51 and an immersion project at the Île-de-France Regional Council. Interned internationally (Vietnam, Spain), analyzing flows, tracking KPIs, and collaborating with diverse stakeholders in English. Analytical and results-driven, I ramp up quickly on new technology topics."
-              },
-              "experiences": {
-                "id": "experiences",
-                "icon": "experiences",
-                "title": "Work Experience",
-                "items": [
-                  {
-                    "role": "Import/Export Project Management Intern",
-                    "organization": "Delta International JSC (Headquarters)",
-                    "location": "Hanoi, Vietnam",
-                    "period": "03/2026 - 06/2026",
-                    "achievements": [
-                      "Analyzed and steered import/export flows: tracked operational data, identified bottlenecks, and proposed process improvements",
-                      "Coordinated multiple stakeholders in English; ensured on-time delivery and regulatory compliance"
-                    ]
-                  },
-                  {
-                    "role": "Marketing & Import/Export Assistant Intern",
-                    "organization": "Vins Nadal",
-                    "location": "Balearic Islands, Spain",
-                    "period": "04/2025 - 06/2025",
-                    "achievements": [
-                      "International B2B prospecting: identified leads, initiated outreach, conducted follow-ups, and supported the sales team",
-                      "Tracked KPIs and SEO performance; produced reporting and created print and digital content"
-                    ]
-                  },
-                  {
-                    "role": "Retail Sales & Customer Relations",
-                    "organization": "COS (part-time permanent contract, 11/2024 - 03/2025), Citadium, Groupe Printemps (internship, 12/2023 - 01/2024), Zara, Inditex (summers 2023, 2024, 2025)",
-                    "location": "",
-                    "period": "",
-                    "achievements": [
-                      "Welcomed customers, assessed needs, provided tailored advice, built loyalty across the customer journey, and tracked sales targets"
-                    ]
-                  }
-                ]
-              },
-              "projects": {
-                "id": "projets",
-                "icon": "projects",
-                "title": "Academic Projects",
-                "items": [
-                  {
-                    "title": "Strategy Consulting for CURE51 (French Start-up)",
-                    "context": "Master's Program, Paris-Saclay",
-                    "period": "",
-                    "description": "Strategy consulting assignment carried out as part of the Master's program for the start-up CURE51"
-                  },
-                  {
-                    "title": "Île-de-France Regional Council (Headquarters)",
-                    "context": "Organizational Management Course",
-                    "period": "",
-                    "description": "Three-day immersion: analyzed the emerging phenomenon of conscious unbossing and proposed an organizational response strategy; delivered an interactive presentation"
-                  },
-                  {
-                    "title": "AI MVP for Stockout Prevention",
-                    "context": "Master's Program, Paris-Saclay",
-                    "period": "09/2026",
-                    "description": "Decision-support tool for a Supply Chain Director leveraging ERP data; risk analysis (demand, political instability); prototype validated through iterations"
-                  }
-                ]
-              },
-              "engagements": {
-                "id": "engagements",
-                "icon": "engagements",
-                "title": "Extracurricular Involvement",
-                "items": [
-                  {
-                    "title": "Organization of an 800-Guest Gala",
-                    "organization": "",
-                    "period": "",
-                    "description": "Partner outreach, event planning, and coordination of logistics and teams"
-                  },
-                  {
-                    "title": "Volunteer First Responder (PSC1, PSE1, PSE2)",
-                    "organization": "AFFSU Médical, Quimperlé",
-                    "period": "09/2021 - 02/2025",
-                    "description": ""
-                  }
-                ]
-              },
-              "education": {
-                "id": "formation",
-                "icon": "education",
-                "title": "Education",
-                "items": [
-                  {
-                    "degree": "Master in Strategy & International Management",
-                    "institution": "Paris-Saclay University",
-                    "location": "",
-                    "period": "09/2026 - 06/2027",
-                    "details": "Project management, strategic management, data analysis, AI and management tools (LLMs, automation), entrepreneurship (MVP)"
-                  },
-                  {
-                    "degree": "Erasmus+ Exchange Semester",
-                    "institution": "EKA University of Applied Sciences",
-                    "location": "Riga, Latvia",
-                    "period": "09/2025 - 01/2026",
-                    "details": "Innovation management, international economics, law (courses taught in English)"
-                  },
-                  {
-                    "degree": "Bachelor (BUT TC) in International Business",
-                    "institution": "Université Polytechnique Hauts-de-France",
-                    "location": "",
-                    "period": "09/2023 - 06/2026",
-                    "details": "Marketing, negotiation, data and performance management, supply chain, import-export"
-                  }
-                ]
-              },
-              "skills": {
-                "id": "competences",
-                "icon": "skills",
-                "title": "Skills",
-                "groups": [
-                  {
-                    "category": "Consulting & Project",
-                    "items": [
-                      "analysis",
-                      "synthesis",
-                      "writing",
-                      "stakeholder coordination",
-                      "market watch",
-                      "curiosity",
-                      "active listening"
-                    ]
-                  },
-                  {
-                    "category": "IT Transformation & AI",
-                    "items": [
-                      "LLMs",
-                      "ChatGPT",
-                      "Claude",
-                      "Gemini",
-                      "Perplexity",
-                      "prototyping",
-                      "ERP fundamentals",
-                      "Make",
-                      "Notion",
-                      "Visual Studio Code",
-                      "GitHub Copilot"
-                    ]
-                  },
-                  {
-                    "category": "Tools & Client Focus",
-                    "items": [
-                      "Excel (Pivot Tables)",
-                      "PowerPoint",
-                      "Power BI",
-                      "KPIs",
-                      "customer relations",
-                      "service mindset"
-                    ]
-                  }
-                ]
-              },
-              "languages": {
-                "id": "langues",
-                "icon": "languages",
-                "title": "Languages",
-                "items": [
-                  {
-                    "name": "French",
-                    "level": "Native"
-                  },
-                  {
-                    "name": "English",
-                    "level": "B2"
-                  },
-                  {
-                    "name": "Spanish",
-                    "level": "B2"
-                  }
-                ]
-              },
-              "contact": {
-                "id": "contact",
-                "icon": "contact",
-                "title": "Contact",
-                "methods": [
-                  {
-                    "label": "Availability",
-                    "value": "Available from February 15, 2027",
-                    "href": null,
-                    "external": false,
-                    "ariaLabel": null
-                  }
-                ]
-              }
-            }
-          }
-        }
-      }
-    </script>
+  <!-- Polices Google Fonts : Playfair Display, Source Serif 4, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
 
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barre de progression de lecture (2px accent) -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Lien d'évitement accessibilité -->
+  <a href="#une" class="skip-link">Aller directement au contenu</a>
+
+  <!-- a) Barre d'infos du haut -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__meta">
+        <span id="today-date">Vendredi 18 décembre 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="issue-number">N° 2026</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="meta-city">Paris</span>
+        <span class="sep hide-sm" aria-hidden="true">·</span>
+        <span id="meta-weather" class="hide-sm">Météo : ciel dégagé pour les recrutements</span>
+      </div>
+      <div class="topbar__actions">
+        <button type="button" id="theme-toggle" class="topbar__btn" aria-pressed="false" aria-label="Activer le mode Édition de nuit">
+          <span class="theme-label">Édition de nuit</span>
+        </button>
+        <a id="cv-pdf-link" href="#" class="topbar__link" download>Télécharger le CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- b) Masthead -->
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead__brand">
+        <p class="masthead__kicker meta-label">Quotidien indépendant de stratégie, tech &amp; IA</p>
+        <h1 class="masthead__title">The Daily Dev</h1>
+        <p id="masthead-subtitle" class="masthead__subtitle"></p>
+      </div>
+
+      <!-- Navigation principale -->
+      <nav class="main-nav" aria-label="Rubriques du journal">
+        <button type="button" id="burger-btn" class="burger" aria-expanded="false" aria-controls="nav-list" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul id="nav-list" class="nav-list">
+          <li><a href="#une">Une</a></li>
+          <li><a href="#dossier">Projets</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#archives">Parcours</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- c) Bandeau d'actualités (ticker) — sticky -->
+  <div class="ticker-wrap" role="region" aria-label="Dernières nouvelles">
+    <div class="ticker-badge">DERNIÈRES NOUVELLES</div>
+    <div class="ticker-viewport" id="ticker-viewport">
+      <div class="ticker-track" id="ticker-track" tabindex="0" aria-live="off"></div>
+    </div>
+    <button type="button" id="ticker-toggle" class="ticker-toggle" aria-pressed="false" aria-label="Mettre en pause le bandeau d'actualités">
+      Pause
+    </button>
+  </div>
+
+  <main>
+    <!-- d) La Une (Hero) -->
+    <section id="une" class="hero reveal">
+      <div class="container hero__grid">
+        <!-- Colonne principale (2/3) -->
+        <article class="hero__main">
+          <p id="hero-kicker" class="kicker"></p>
+          <h2 id="hero-headline" class="hero__headline"></h2>
+          <p id="hero-chapeau" class="hero__chapeau"></p>
+          <div id="hero-editorial" class="hero__editorial drop-cap"></div>
+
+          <div class="hero__cta">
+            <a href="#dossier" class="btn btn--primary">Lire mes projets</a>
+            <a href="#contact" class="btn btn--outline">Me contacter</a>
+          </div>
+
+          <div class="hero__counter">
+            <span class="meta-label">Projets &amp; missions livrés en 2026 :</span>
+            <strong id="project-counter" data-target="0">0</strong>
+          </div>
+        </article>
+
+        <!-- Colonne latérale (1/3) -->
+        <aside class="hero__aside" aria-label="Portrait et en bref">
+          <figure class="press-photo">
+            <div class="press-photo__frame" id="portrait-frame">
+              <img id="hero-portrait" src="./photo.jpg" alt="Portrait" loading="lazy" />
+            </div>
+            <figcaption id="hero-caption" class="press-photo__caption"></figcaption>
+          </figure>
+
+          <div class="brief-box">
+            <h3 class="brief-box__title meta-label">En bref</h3>
+            <dl id="brief-list" class="brief-list"></dl>
+          </div>
+
+          <!-- Encart original : Ce mois-ci -->
+          <div class="brief-box this-month">
+            <h3 class="brief-box__title meta-label">Ce mois-ci</h3>
+            <ul id="this-month-list" class="this-month__list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- e) Rubrique « Dossier 2026 » (Projets) -->
+    <section id="dossier" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num meta-label">Rubrique 02 · Dossier spécial</span>
+            <h2 class="section-title">Dossier 2026</h2>
+          </div>
+          <div id="project-filters" class="filters" role="group" aria-label="Filtrer les projets par catégorie"></div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- f) Rubrique « Cote des compétences » -->
+    <section id="competences" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num meta-label">Rubrique 03 · Page Bourse</span>
+            <h2 class="section-title">Cote des compétences</h2>
+          </div>
+          <p class="section-note meta-label">Valeurs en hausse · Indice 2026</p>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- g) Rubrique « Archives » (Parcours) -->
+    <section id="archives" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num meta-label">Rubrique 04 · Parcours</span>
+            <h2 class="section-title">Archives</h2>
+          </div>
+          <p class="section-note meta-label">Expériences &amp; Formations</p>
+        </div>
+
+        <div id="archives-grid" class="archives-grid"></div>
+
+        <blockquote class="pull-quote">
+          <p id="pull-quote-text"></p>
+          <footer id="pull-quote-author" class="meta-label"></footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- h) Rubrique « Petites annonces » (Contact) -->
+    <section id="contact" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num meta-label">Rubrique 05 · Annonces classées</span>
+            <h2 class="section-title">Petites annonces</h2>
+          </div>
+        </div>
+
+        <div class="classifieds">
+          <div class="classifieds__ad">
+            <h3 class="classifieds__title">À pourvoir immédiatement</h3>
+            <dl id="classifieds-info" class="classifieds__dl"></dl>
+          </div>
+
+          <div class="classifieds__form-wrap">
+            <h3 class="classifieds__form-title">Envoyer un télégramme</h3>
+            <!-- Pour brancher à Formspree : ajoute action="https://formspree.io/f/TON_ID" method="POST" -->
+            <form id="contact-form" class="contact-

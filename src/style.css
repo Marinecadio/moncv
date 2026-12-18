@@ -1,140 +1,496 @@
-@import "tailwindcss";
+/* ==========================================================================
+   THE DAILY DEV — Feuille de style éditoriale
+   ========================================================================== */
 
 :root {
-  --bg-page: #f7f7f5;       /* Fond éditorial clair et doux */
-  --bg-soft: #efefef;       /* Gris léger pour les blocs alternés */
-  --bg-accent: #e5ecef;     /* Touche gris-bleu pâle comme ta réf. de gauche */
-  --bg-card: #ffffff;
-  --ink: #1a1a1a;           /* Noir charbon mat (moins agressif que #000) */
-  --ink-muted: #666666;
-  --line: #e2e2df;          /* Lignes très fines et discrètes */
+  /* Palette imposée */
+  --paper: #F6F4EF;
+  --ink: #1A1A1A;
+  --gray-700: #4A4A47;
+  --gray-400: #9A978F;
+  --gray-200: #D9D6CF;
+  --gray-100: #ECE9E2;
+  --accent: #B4432F;
+
+  /* Typographies */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-meta: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --container-max: 1220px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --ticker-h: 36px;
+}
+
+/* Mode "Édition de nuit" */
+html.night {
+  --paper: #141414;
+  --ink: #F1EFEA;
+  --gray-700: #C2BEB5;
+  --gray-400: #87837A;
+  --gray-200: #2F2F2C;
+  --gray-100: #1E1E1C;
+  --accent: #B4432F;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
-  background-color: var(--bg-page) !important;
-  color: var(--ink) !important;
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  /* Légère texture papier en CSS pur */
+  background-image:
+    radial-gradient(rgba(26, 26, 26, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(26, 26, 26, 0.02) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* --- Header ultra sobre, sans barre noire lourde --- */
-header {
-  background-color: rgba(247, 247, 245, 0.9) !important;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line) !important;
+html.night body {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0);
 }
 
-main {
-  max-width: 1080px !important;
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.75rem 1rem;
+  z-index: 999;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container-max));
   margin-inline: auto;
-  padding-inline: 1.5rem;
 }
 
-/* --- Hero épuré : fond clair, grande photo droite, zéro gadget "IA" --- */
-#entete {
-  background-color: transparent !important;
-  color: var(--ink) !important;
-  border: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 2.5rem 0 3rem 0 !important;
-  border-bottom: 1px solid var(--line) !important;
+/* Barre de progression de lecture (2px accent) */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: var(--accent);
+  z-index: 200;
+  transition: width 0.08s linear;
 }
 
-/* On retire le texte "EDITION 2027" */
-#entete::before {
-  display: none !important;
+/* Métadonnées / petites capitales */
+.meta-label {
+  font-family: var(--font-meta);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gray-700);
 }
 
-#entete h1 {
-  font-size: clamp(2.2rem, 4.5vw, 3.4rem) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.03em !important;
-  line-height: 1.08 !important;
-  color: var(--ink) !important;
+.kicker {
+  font-family: var(--font-meta);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
 }
 
-#entete p,
-#entete span {
-  color: var(--ink-muted) !important;
+/* Boutons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-meta);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn--primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+}
+.btn--outline:hover {
+  background: var(--gray-100);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
-/* Badge disponibilité sobre (texte simple souligné/discret) */
-#entete .rounded-full {
-  background-color: transparent !important;
-  border: none !important;
-  padding: 0 !important;
-  color: var(--ink-muted) !important;
-  font-size: 0.85rem !important;
-  font-weight: 500 !important;
-  letter-spacing: 0.01em;
-  text-transform: none !important;
+/* ==========================================================================
+   a) Barre d'infos du haut
+   ========================================================================== */
+.topbar {
+  border-bottom: 1px solid var(--gray-200);
+  font-family: var(--font-meta);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--gray-700);
 }
-
-/* Photo rectangulaire propre, style portrait éditorial */
-#entete img {
-  border-radius: 2px !important;
-  border: none !important;
-  width: 180px !important;
-  height: 225px !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.55rem 0;
 }
-
-/* --- Sections : beaucoup d'air, pas de majuscules criardes --- */
-main section {
-  background-color: transparent !important;
-  border: none !important;
-  border-top: none !important;
-  border-bottom: 1px solid var(--line) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 2.5rem 0 !important;
-  margin-top: 0 !important;
+.topbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
 }
-
-main section h2 {
-  font-size: 1.25rem !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.015em !important;
-  text-transform: none !important; /* Fin des majuscules forcées */
-  color: var(--ink) !important;
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
-
-/* Blocs de contenu façon magazine minimaliste (sans grosses ombres ni bordures noires) */
-main article,
-main section > div.bg-white,
-main section .rounded-2xl,
-main section .rounded-xl {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 2px !important;
-  box-shadow: none !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+.topbar__btn {
+  background: none;
+  border: 1px solid var(--gray-200);
+  color: var(--ink);
+  font-family: var(--font-meta);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  cursor: pointer;
 }
-
-main article:nth-child(even) {
-  background-color: var(--bg-soft) !important;
+.topbar__btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
-
-main article:hover {
-  background-color: var(--bg-accent) !important;
-  border-color: #cbd5e1 !important;
+.topbar__link {
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 1px;
 }
-
-/* Boutons propres et sobres */
-button,
-a.rounded-full,
-a.rounded-lg {
-  border-radius: 4px !important;
+.topbar__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
-
-@media print {
-  body {
-    background: #ffffff !important;
+.hide-sm {
+  display: none;
+}
+@media (min-width: 768px) {
+  .hide-sm {
+    display: inline;
   }
 }
+
+/* ==========================================================================
+   b) Masthead & Navigation
+   ========================================================================== */
+.masthead {
+  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  text-align: center;
+  border-bottom: 4px double var(--ink);
+}
+.masthead__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0.35rem 0;
+}
+.masthead__subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  color: var(--gray-700);
+  margin: 0 0 1.25rem;
+}
+
+.main-nav {
+  border-top: 1px solid var(--gray-200);
+  padding: 0.65rem 0;
+  position: relative;
+}
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.nav-list.is-open {
+  display: flex;
+  padding: 0.75rem 0;
+}
+.nav-list a {
+  font-family: var(--font-meta);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 3px;
+}
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--accent);
+  transition: width 0.25s ease;
+}
+.nav-list a:hover {
+  color: var(--accent);
+}
+.nav-list a:hover::after {
+  width: 100%;
+}
+
+.burger {
+  background: none;
+  border: 1px solid var(--gray-200);
+  width: 40px;
+  height: 36px;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.burger span {
+  display: block;
+  width: 20px;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+@media (min-width: 720px) {
+  .burger {
+    display: none;
+  }
+  .nav-list {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+  }
+}
+
+/* ==========================================================================
+   c) Bandeau d'actualités (Ticker) — sticky
+   ========================================================================== */
+.ticker-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--ticker-h);
+  background: #1A1A1A;
+  color: #F6F4EF;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gray-200);
+}
+.ticker-badge {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-family: var(--font-meta);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  height: 100%;
+  padding: 0 0.9rem;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ticker-viewport {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+.ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  white-space: nowrap;
+  animation: ticker-scroll 34s linear infinite;
+}
+.ticker-wrap:hover .ticker-track,
+.ticker-track:focus-within,
+.ticker-track.is-paused {
+  animation-play-state: paused;
+}
+.ticker-item {
+  font-family: var(--font-meta);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #F6F4EF;
+  padding: 0 0.65rem;
+  cursor: pointer;
+}
+.ticker-item:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+.ticker-sep {
+  color: var(--accent);
+  font-size: 10px;
+  padding: 0 0.35rem;
+}
+.ticker-toggle {
+  background: #1A1A1A;
+  color: #F6F4EF;
+  border: none;
+  border-left: 1px solid #3A3A38;
+  height: 100%;
+  padding: 0 0.85rem;
+  font-family: var(--font-meta);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ticker-toggle:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   d) La Une (Hero)
+   ========================================================================== */
+.hero {
+  padding: clamp(2rem, 4vw, 3.5rem) 0;
+  border-bottom: 4px double var(--ink);
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+}
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+  }
+  .hero__main {
+    padding-right: 2.5rem;
+    border-right: 1px solid var(--gray-200);
+  }
+}
+.hero__headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0.25rem 0 0.9rem;
+}
+.hero__chapeau {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: var(--gray-700);
+  line-height: 1.45;
+  margin: 0 0 1.4rem;
+}
+.hero__editorial {
+  font-size: 1.05rem;
+  hyphens: auto;
+  text-align: justify;
+  margin-bottom: 1.75rem;
+}
+@media (min-width: 720px) {
+  .hero__editorial {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--gray-200);
+  }
+}
+.hero__editorial p {
+  margin: 0 0 0.9rem;
+}
+/* Lettrine accent */
+.drop-cap p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 3.4rem;
+  line-height: 0.85;
+  float: left;
+  padding-right: 0.45rem;
+  padding-top: 0.15rem;
+  color: var(--accent);
+}
+
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.hero__counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--
