@@ -24,9 +24,9 @@ const I18N = {
     kicker: "ÉDITION SPÉCIALE · STAGE 6 MOIS DÈS LE 15 FÉVRIER 2027",
     headline: "Marine Cadio : stratégie métier, transformation IT, IA & pilotage international",
     chapeau:
-      "Étudiante en Master Stratégie & Management International (Université Paris-Saclay), orientée conseil IT & IA, analyse de flux ERP, suivi de KPI et relation client internationale.",
+      "Orientée conseil IT & IA, analyse de flux ERP, suivi de KPI et relation client internationale.",
     editorial: [
-      "Étudiante en Master Stratégie & Management International à l'Université Paris-Saclay, je prépare un stage en conseil en transformation IT et IA à partir du 15 février 2027. J'ai conçu un MVP d'IA anti-rupture de stock sur données ERP, de l'analyse métier au prototypage itératif, et mené des missions conseil pour la start-up CURE51 ainsi que pour le Conseil régional d'Île-de-France.",
+      "J'ai conçu un MVP d'IA anti-rupture de stock sur données ERP, de l'analyse métier au prototypage itératif, et mené des missions conseil pour la start-up CURE51 ainsi que pour le Conseil régional d'Île-de-France.",
       "Mon parcours combine rigueur analytique et terrain international : gestion de projet import/export chez Delta International JSC (Hanoï, Vietnam), marketing et prospection B2B chez Vins Nadal (Îles Baléares, Espagne), et relation client exigeante (COS, Citadium, Groupe Printemps, Zara / Inditex). Mobile depuis Paris en France comme à l'international."
     ],
     ctaProjects: "Lire mes projets",
@@ -38,7 +38,7 @@ const I18N = {
       { label: "Localisation", value: "Paris — Mobile (France & International)" },
       { label: "Disponibilité", value: "Stage 6 mois dès le 15 février 2027" },
       { label: "Formation", value: "Master Stratégie & Management Int. (Paris-Saclay)" },
-      { label: "Langues", value: "Français (natif) · Anglais (professionnel)" }
+      { label: "Langues", value: "Français (natif) · Anglais (B1) · Espagnol (B2)" }
     ],
     thisMonthTitle: "Ce mois-ci",
     ceMoisCi: [
@@ -82,12 +82,7 @@ const I18N = {
     citationAuthor: "Marine Cadio — Édition 2026",
     filterAll: "Tous",
     ticker: [
-      { date: "FÉV 2027", texte: "Disponible pour un stage Conseil IT, IA & Transformation Digitale", lien: "contact" },
-      { date: "2026", texte: "MVP d'IA anti-rupture de stock sur données ERP", lien: "projet-erp" },
-      { date: "2026", texte: "Mission conseil stratégique — CURE51", lien: "projet-cure51" },
-      { date: "2026", texte: "Mission conseil — Conseil régional d'Île-de-France", lien: "projet-idf" },
-      { date: "03/2026", texte: "Stage Management de projet import/export — Delta International JSC (Vietnam)", lien: "projet-vietnam" },
-      { date: "04/2025", texte: "Stage Marketing & Import/export — Vins Nadal (Espagne)", lien: "projet-espagne" }
+      { date: "FLASH", texte: "Recherche de stage 6 mois master en transformation IT, IA", lien: "contact" }
     ],
     projets: [
       {
@@ -160,50 +155,51 @@ const I18N = {
       {
         groupe: "Stratégie, ERP & Conseil",
         items: [
-          { nom: "Conseil en stratégie & analyse métier", niveau: 90, label: "Avancé" },
-          { nom: "Analyse de données & KPI", niveau: 92, label: "Avancé" },
-          { nom: "Structuration de recommandations", niveau: 86, label: "Solide" }
+          "Conseil en stratégie & analyse métier",
+          "Analyse de données & KPI",
+          "Structuration de recommandations"
         ]
       },
       {
         groupe: "IA & Logiciels",
         items: [
-          { nom: "LLM & prototypage MVP IA", niveau: 84, label: "Solide" },
-          { nom: "Make (automatisation)", niveau: 76, label: "Opérationnel" },
-          { nom: "VS Code & GitHub", niveau: 72, label: "En progression" }
+          "LLM & prototypage MVP IA",
+          "Make (automatisation)",
+          "VS Code & GitHub"
         ]
       },
       {
         groupe: "Soft skills",
         items: [
-          { nom: "Esprit analytique & synthèse", niveau: 94, label: "Fort" },
-          { nom: "Orientation résultats & adaptabilité", niveau: 92, label: "Fort" },
-          { nom: "Relation client & négociation", niveau: 90, label: "Fort" }
+          "Esprit analytique & synthèse",
+          "Orientation résultats & adaptabilité",
+          "Relation client & négociation"
         ]
       },
       {
         groupe: "Langues",
         items: [
-          { nom: "Français", niveau: 100, label: "Natif" },
-          { nom: "Anglais", niveau: 88, label: "Professionnel" }
+          "Français — natif",
+          "Anglais — B1",
+          "Espagnol — B2"
         ]
       }
     ],
     parcours: {
       experiences: [
         {
-          dates: "03/2026",
-          titre: "Stage Management de projet import/export",
-          org: "Delta International JSC (siège)",
-          lieu: "Hanoï, Vietnam",
-          description: "Analyse et pilotage de flux import/export, suivi des données, identification de points de blocage et coordination en anglais."
-        },
-        {
           dates: "2026",
           titre: "Missions conseil stratégique & secteur public",
           org: "CURE51 & Conseil régional d'Île-de-France",
           lieu: "Paris / Île-de-France",
           description: "Diagnostic stratégique, benchmark, analyse d'enjeux et production de recommandations opérationnelles."
+        },
+        {
+          dates: "03/2026",
+          titre: "Stage Management de projet import/export",
+          org: "Delta International JSC (siège)",
+          lieu: "Hanoï, Vietnam",
+          description: "Analyse et pilotage de flux import/export, suivi des données, identification de points de blocage et coordination en anglais."
         },
         {
           dates: "04/2025",
@@ -227,6 +223,20 @@ const I18N = {
           org: "Université Paris-Saclay",
           lieu: "Paris-Saclay, France",
           description: "Spécialisation en stratégie d'entreprise, management international et transformation IT / IA."
+        },
+        {
+          dates: "Semestre Erasmus+",
+          titre: "Innovation Management & Économie Internationale",
+          org: "Mobilité Erasmus+",
+          lieu: "Riga, Lettonie",
+          description: "Semestre d'études à l'international axé sur l'innovation, le management et l'économie internationale."
+        },
+        {
+          dates: "Diplôme",
+          titre: "BUT Techniques de Commercialisation — Business International",
+          org: "IUT",
+          lieu: "France",
+          description: "Formation commerciale et internationale : négociation, import/export, marketing et pilotage client."
         }
       ]
     }
@@ -250,9 +260,9 @@ const I18N = {
     kicker: "SPECIAL EDITION · 6-MONTH INTERNSHIP FROM FEBRUARY 15, 2027",
     headline: "Marine Cadio: business strategy, IT transformation, AI & international operations",
     chapeau:
-      "Master's student in Strategy & International Management (Paris-Saclay University), focused on IT & AI consulting, ERP data analysis, KPI tracking and international stakeholder management.",
+      "Focused on IT & AI consulting, ERP data analysis, KPI tracking and international stakeholder management.",
     editorial: [
-      "Currently pursuing a Master's in Strategy & International Management at Paris-Saclay University, I am seeking a 6-month internship in IT transformation and AI consulting starting February 15, 2027. I designed an AI MVP to prevent stockouts using ERP data, from business analysis to iterative prototyping, and delivered consulting engagements for start-up CURE51 and the Île-de-France Regional Council.",
+      "I designed an AI MVP to prevent stockouts using ERP data, from business analysis to iterative prototyping, and delivered consulting engagements for start-up CURE51 and the Île-de-France Regional Council.",
       "My background combines analytical rigor with international field experience: import/export project management at Delta International JSC (Hanoi, Vietnam), B2B marketing at Vins Nadal (Balearic Islands, Spain), and high-standard retail (COS, Citadium, Groupe Printemps, Zara / Inditex). Based in Paris and mobile nationwide and internationally."
     ],
     ctaProjects: "Read projects",
@@ -264,7 +274,7 @@ const I18N = {
       { label: "Location", value: "Paris — Mobile (France & International)" },
       { label: "Availability", value: "6-month internship from Feb 15, 2027" },
       { label: "Education", value: "Master Strategy & Int. Mgmt (Paris-Saclay)" },
-      { label: "Languages", value: "French (native) · English (professional)" }
+      { label: "Languages", value: "French (native) · English (B1) · Spanish (B2)" }
     ],
     thisMonthTitle: "This month",
     ceMoisCi: [
@@ -308,12 +318,7 @@ const I18N = {
     citationAuthor: "Marine Cadio — 2026 Edition",
     filterAll: "All",
     ticker: [
-      { date: "FEB 2027", texte: "Available for an IT, AI & Digital Transformation Consulting internship", lien: "contact" },
-      { date: "2026", texte: "AI stockout-prevention MVP built on ERP data", lien: "projet-erp" },
-      { date: "2026", texte: "Strategy consulting engagement — CURE51", lien: "projet-cure51" },
-      { date: "2026", texte: "Public-sector immersion — Île-de-France Regional Council", lien: "projet-idf" },
-      { date: "03/2026", texte: "Import/Export Project Management — Delta International JSC (Vietnam)", lien: "projet-vietnam" },
-      { date: "04/2025", texte: "Marketing & Import/Export — Vins Nadal (Spain)", lien: "projet-espagne" }
+      { date: "FLASH", texte: "Recherche de stage 6 mois master en transformation IT, IA", lien: "contact" }
     ],
     projets: [
       {
@@ -386,50 +391,51 @@ const I18N = {
       {
         groupe: "Strategy, ERP & Consulting",
         items: [
-          { nom: "Strategy consulting & business analysis", niveau: 90, label: "Advanced" },
-          { nom: "Data analysis & KPI tracking", niveau: 92, label: "Advanced" },
-          { nom: "Structured recommendations", niveau: 86, label: "Strong" }
+          "Strategy consulting & business analysis",
+          "Data analysis & KPI tracking",
+          "Structured recommendations"
         ]
       },
       {
         groupe: "AI & Software",
         items: [
-          { nom: "LLMs & AI MVP prototyping", niveau: 84, label: "Strong" },
-          { nom: "Make (automation)", niveau: 76, label: "Operational" },
-          { nom: "VS Code & GitHub", niveau: 72, label: "Growing" }
+          "LLMs & AI MVP prototyping",
+          "Make (automation)",
+          "VS Code & GitHub"
         ]
       },
       {
         groupe: "Soft skills",
         items: [
-          { nom: "Analytical mindset & synthesis", niveau: 94, label: "Strong" },
-          { nom: "Results-driven & adaptable", niveau: 92, label: "Strong" },
-          { nom: "Client relations & negotiation", niveau: 90, label: "Strong" }
+          "Analytical mindset & synthesis",
+          "Results-driven & adaptable",
+          "Client relations & negotiation"
         ]
       },
       {
         groupe: "Languages",
         items: [
-          { nom: "French", niveau: 100, label: "Native" },
-          { nom: "English", niveau: 88, label: "Professional" }
+          "French — native",
+          "English — B1",
+          "Spanish — B2"
         ]
       }
     ],
     parcours: {
       experiences: [
         {
-          dates: "03/2026",
-          titre: "Import/Export Project Management Intern",
-          org: "Delta International JSC (HQ)",
-          lieu: "Hanoi, Vietnam",
-          description: "Analyzed import/export flows, tracked data, identified bottlenecks and coordinated stakeholders in English."
-        },
-        {
           dates: "2026",
           titre: "Strategy & Public-Sector Consulting Engagements",
           org: "CURE51 & Île-de-France Regional Council",
           lieu: "Paris / Île-de-France",
           description: "Strategic diagnosis, benchmarking, issue analysis and actionable recommendations."
+        },
+        {
+          dates: "03/2026",
+          titre: "Import/Export Project Management Intern",
+          org: "Delta International JSC (HQ)",
+          lieu: "Hanoi, Vietnam",
+          description: "Analyzed import/export flows, tracked data, identified bottlenecks and coordinated stakeholders in English."
         },
         {
           dates: "04/2025",
@@ -453,6 +459,20 @@ const I18N = {
           org: "Paris-Saclay University",
           lieu: "Paris-Saclay, France",
           description: "Focus on corporate strategy, international management and IT / AI transformation."
+        },
+        {
+          dates: "Erasmus+ Semester",
+          titre: "Innovation Management & International Economics",
+          org: "Erasmus+ Exchange",
+          lieu: "Riga, Latvia",
+          description: "International exchange semester focused on innovation, management and global economics."
+        },
+        {
+          dates: "Degree",
+          titre: "BUT Techniques de Commercialisation — International Business",
+          org: "IUT",
+          lieu: "France",
+          description: "Commercial and international degree covering negotiation, import/export, marketing and client management."
         }
       ]
     }
@@ -460,7 +480,11 @@ const I18N = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderAll();
+  try {
+    renderAll();
+  } catch (err) {
+    console.error("Erreur rendu CV:", err);
+  }
   initNavigation();
   initLanguageSwitch();
   initPrintButton();
@@ -469,6 +493,16 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactForm();
   initEasterEgg();
 });
+
+function setText(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
+}
+
+function setHtml(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.innerHTML = value;
+}
 
 function renderAll() {
   const t = I18N[currentLang];
@@ -480,72 +514,77 @@ function renderAll() {
     month: "long",
     year: "numeric"
   }).format(new Date());
-  document.getElementById("today-date").textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
-  document.getElementById("print-cv-btn").textContent = t.printBtn;
-  document.getElementById("masthead-kicker").textContent = t.mastheadKicker;
-  document.getElementById("masthead-subtitle").textContent = t.subtitle;
-  document.getElementById("ticker-badge").textContent = t.tickerBadge;
+  setText("today-date", formatted.charAt(0).toUpperCase() + formatted.slice(1));
+  setText("print-cv-btn", t.printBtn);
+  setText("masthead-kicker", t.mastheadKicker);
+  setText("masthead-subtitle", t.subtitle);
+  setText("ticker-badge", t.tickerBadge);
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
     if (t.nav[key]) el.textContent = t.nav[key];
   });
 
-  // Ticker
   const track = document.getElementById("ticker-track");
-  const itemsHtml = t.ticker
-    .map((item) => `<a href="#${item.lien}" class="ticker-item"><strong>${item.date}</strong> · ${item.texte}</a><span class="ticker-sep" aria-hidden="true">◆</span>`)
-    .join("");
-  track.innerHTML = itemsHtml + itemsHtml;
+  if (track) {
+    const itemsHtml = t.ticker
+      .map((item) => `<a href="#${item.lien}" class="ticker-item"><strong>${item.date}</strong> · ${item.texte}</a><span class="ticker-sep" aria-hidden="true">◆</span>`)
+      .join("");
+    track.innerHTML = (itemsHtml + itemsHtml).repeat(3);
+  }
   const toggleBtn = document.getElementById("ticker-toggle");
-  toggleBtn.textContent = track.classList.contains("is-paused") ? t.play : t.pause;
+  if (toggleBtn && track) {
+    toggleBtn.textContent = track.classList.contains("is-paused") ? t.play : t.pause;
+  }
 
-  // Hero
-  document.getElementById("hero-kicker").textContent = t.kicker;
-  document.getElementById("hero-headline").textContent = t.headline;
-  document.getElementById("hero-chapeau").textContent = t.chapeau;
-  document.getElementById("hero-editorial").innerHTML = t.editorial.map((p) => `<p>${p}</p>`).join("");
-  document.getElementById("cta-projects").textContent = t.ctaProjects;
-  document.getElementById("cta-contact").textContent = t.ctaContact;
-  document.getElementById("counter-label").textContent = t.counterLabel;
-  document.getElementById("project-counter").textContent = String(t.projets.length);
+  setText("hero-kicker", t.kicker);
+  setText("hero-headline", t.headline);
+  setText("hero-chapeau", t.chapeau);
+  setHtml("hero-editorial", t.editorial.map((p) => `<p>${p}</p>`).join(""));
+  setText("cta-projects", t.ctaProjects);
+  setText("cta-contact", t.ctaContact);
+  setText("counter-label", t.counterLabel);
+  setText("project-counter", String(t.projets.length));
 
   const portraitImg = document.getElementById("hero-portrait");
-  portraitImg.onerror = () => {
-    portraitImg.remove();
-    const fallback = document.createElement("span");
-    fallback.className = "press-photo__fallback";
-    fallback.textContent = "MC";
-    document.getElementById("portrait-frame").appendChild(fallback);
-  };
-  document.getElementById("hero-caption").textContent = t.portraitCaption;
-  document.getElementById("brief-title").textContent = t.briefTitle;
-  document.getElementById("brief-list").innerHTML = t.enBref.map((b) => `<dt>${b.label}</dt><dd>${b.value}</dd>`).join("");
-  document.getElementById("this-month-title").textContent = t.thisMonthTitle;
-  document.getElementById("this-month-list").innerHTML = t.ceMoisCi.map((i) => `<li>${i}</li>`).join("");
+  if (portraitImg) {
+    portraitImg.onerror = () => {
+      portraitImg.remove();
+      const frame = document.getElementById("portrait-frame");
+      if (frame && !frame.querySelector(".press-photo__fallback")) {
+        const fallback = document.createElement("span");
+        fallback.className = "press-photo__fallback";
+        fallback.textContent = "MC";
+        frame.appendChild(fallback);
+      }
+    };
+  }
+  setText("hero-caption", t.portraitCaption);
+  setText("brief-title", t.briefTitle);
+  setHtml("brief-list", t.enBref.map((b) => `<dt>${b.label}</dt><dd>${b.value}</dd>`).join(""));
+  setText("this-month-title", t.thisMonthTitle);
+  setHtml("this-month-list", t.ceMoisCi.map((i) => `<li>${i}</li>`).join(""));
 
-  // Sections headers
-  document.getElementById("sec2-kicker").textContent = t.sec2Kicker;
-  document.getElementById("sec2-title").textContent = t.sec2Title;
-  document.getElementById("sec3-kicker").textContent = t.sec3Kicker;
-  document.getElementById("sec3-title").textContent = t.sec3Title;
-  document.getElementById("sec3-note").textContent = t.sec3Note;
-  document.getElementById("sec4-kicker").textContent = t.sec4Kicker;
-  document.getElementById("sec4-title").textContent = t.sec4Title;
-  document.getElementById("sec4-note").textContent = t.sec4Note;
-  document.getElementById("sec5-kicker").textContent = t.sec5Kicker;
-  document.getElementById("sec5-title").textContent = t.sec5Title;
-  document.getElementById("sec6-kicker").textContent = t.sec6Kicker;
-  document.getElementById("sec6-title").textContent = t.sec6Title;
+  setText("sec2-kicker", t.sec2Kicker);
+  setText("sec2-title", t.sec2Title);
+  setText("sec3-kicker", t.sec3Kicker);
+  setText("sec3-title", t.sec3Title);
+  setText("sec3-note", t.sec3Note);
+  setText("sec4-kicker", t.sec4Kicker);
+  setText("sec4-title", t.sec4Title);
+  setText("sec4-note", t.sec4Note);
+  setText("sec5-kicker", t.sec5Kicker);
+  setText("sec5-title", t.sec5Title);
+  setText("sec6-kicker", t.sec6Kicker);
+  setText("sec6-title", t.sec6Title);
 
   renderFilters();
   renderProjects("Tous");
   renderSkills();
   renderParcours();
 
-  // Contact
-  document.getElementById("classifieds-heading").textContent = t.classifiedsHeading;
-  document.getElementById("classifieds-info").innerHTML = `
+  setText("classifieds-heading", t.classifiedsHeading);
+  setHtml("classifieds-info", `
     <div><dt>${t.labelRecherche}</dt><dd>${t.recherche}</dd></div>
     <div><dt>${t.labelPropose}</dt><dd>${t.propose}</dd></div>
     <div>
@@ -555,26 +594,26 @@ function renderAll() {
         <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
         <a href="https://github.com/Marinecadio/moncv" target="_blank" rel="noopener noreferrer">GitHub</a>
       </dd>
-    </div>`;
-  document.getElementById("form-heading").textContent = t.formHeading;
-  document.getElementById("label-name").textContent = t.labelName;
-  document.getElementById("label-email").textContent = t.labelEmail;
-  document.getElementById("label-message").textContent = t.labelMessage;
-  document.getElementById("submit-btn").textContent = t.submitBtn;
+    </div>`);
+  setText("form-heading", t.formHeading);
+  setText("label-name", t.labelName);
+  setText("label-email", t.labelEmail);
+  setText("label-message", t.labelMessage);
+  setText("submit-btn", t.submitBtn);
 
-  // Legal & Colophon
-  document.getElementById("legal1-title").textContent = t.legal1Title;
-  document.getElementById("legal1-body").innerHTML = t.legal1Body;
-  document.getElementById("legal2-title").textContent = t.legal2Title;
-  document.getElementById("legal2-body").textContent = t.legal2Body;
-  document.getElementById("colophon-text").textContent = t.colophon;
-  document.getElementById("back-to-top").textContent = t.backToTop;
+  setText("legal1-title", t.legal1Title);
+  setHtml("legal1-body", t.legal1Body);
+  setText("legal2-title", t.legal2Title);
+  setText("legal2-body", t.legal2Body);
+  setText("colophon-text", t.colophon);
+  setText("back-to-top", t.backToTop);
 }
 
 function renderFilters() {
   const t = I18N[currentLang];
   const categories = ["Tous", "Web", "Data", "Autre"];
   const wrap = document.getElementById("project-filters");
+  if (!wrap) return;
   wrap.innerHTML = categories
     .map((cat) => `<button type="button" class="filter-btn ${cat === "Tous" ? "is-active" : ""}" data-cat="${cat}">${cat === "Tous" ? t.filterAll : cat}</button>`)
     .join("");
@@ -591,6 +630,7 @@ function renderFilters() {
 function renderProjects(filterCat) {
   const t = I18N[currentLang];
   const grid = document.getElementById("projects-grid");
+  if (!grid) return;
   const list = filterCat === "Tous" ? t.projets : t.projets.filter((p) => p.categorie === filterCat);
 
   grid.innerHTML = list
@@ -630,43 +670,36 @@ function renderProjects(filterCat) {
 
 function openProjectModal(id) {
   const p = I18N[currentLang].projets.find((item) => item.id === id);
-  if (!p) return;
   const modal = document.getElementById("project-modal");
-  document.getElementById("modal-category").textContent = p.categorie;
-  document.getElementById("modal-title").textContent = p.titre;
-  document.getElementById("modal-date").textContent = p.date;
+  if (!p || !modal) return;
+  setText("modal-category", p.categorie);
+  setText("modal-title", p.titre);
+  setText("modal-date", p.date);
   const img = document.getElementById("modal-image");
-  img.src = p.image;
-  img.alt = p.titre;
-  document.getElementById("modal-body").textContent = p.descriptionLongue;
-  document.getElementById("modal-stack").textContent = p.stack.join(" · ");
-  document.getElementById("modal-repo").href = p.repoUrl;
+  if (img) {
+    img.src = p.image;
+    img.alt = p.titre;
+  }
+  setText("modal-body", p.descriptionLongue);
+  setText("modal-stack", p.stack.join(" · "));
+  const repo = document.getElementById("modal-repo");
+  if (repo) repo.href = p.repoUrl;
   modal.showModal();
 }
 
-document.getElementById("modal-close").addEventListener("click", () => document.getElementById("project-modal").close());
-document.getElementById("modal-demo").addEventListener("click", () => document.getElementById("project-modal").close());
+document.getElementById("modal-close")?.addEventListener("click", () => document.getElementById("project-modal")?.close());
+document.getElementById("modal-demo")?.addEventListener("click", () => document.getElementById("project-modal")?.close());
 
 function renderSkills() {
   const grid = document.getElementById("skills-grid");
+  if (!grid) return;
   grid.innerHTML = I18N[currentLang].competences
     .map(
       (group) => `
       <div class="skill-group">
         <h3 class="skill-group__title">${group.groupe}</h3>
         <ul class="skill-list">
-          ${group.items
-            .map(
-              (item) => `
-            <li class="skill-row">
-              <div class="skill-row__head">
-                <span class="skill-name">${item.nom}</span>
-                <span class="skill-level-label">${item.label}</span>
-              </div>
-              <div class="skill-bar"><span class="skill-bar__fill" data-level="${item.niveau}" style="width:${item.niveau}%"></span></div>
-            </li>`
-            )
-            .join("")}
+          ${group.items.map((item) => `<li class="skill-name">${item}</li>`).join("")}
         </ul>
       </div>`
     )
@@ -676,6 +709,8 @@ function renderSkills() {
 function renderParcours() {
   const t = I18N[currentLang];
   const grid = document.getElementById("parcours-grid");
+  if (!grid) return;
+
   const exps = t.parcours.experiences
     .map(
       (e) => `
@@ -716,16 +751,17 @@ function renderParcours() {
         <h3 class="parcours-col__title">${t.eduTitle}</h3>
         <span class="parcours-col__count">${t.parcours.formations.length}</span>
       </div>
-      ${edus}
+      <div class="timeline">${edus}</div>
     </div>`;
 
-  document.getElementById("pull-quote-text").textContent = `« ${t.citation} »`;
-  document.getElementById("pull-quote-author").textContent = t.citationAuthor;
+  setText("pull-quote-text", `« ${t.citation} »`);
+  setText("pull-quote-author", t.citationAuthor);
 }
 
 function initLanguageSwitch() {
   const btnFr = document.getElementById("lang-fr");
   const btnEn = document.getElementById("lang-en");
+  if (!btnFr || !btnEn) return;
 
   const setLang = (lang) => {
     currentLang = lang;
@@ -743,33 +779,35 @@ function initLanguageSwitch() {
 function initNavigation() {
   const burger = document.getElementById("burger-btn");
   const list = document.getElementById("nav-list");
-  burger.addEventListener("click", () => {
-    const open = list.classList.toggle("is-open");
-    burger.setAttribute("aria-expanded", String(open));
+  burger?.addEventListener("click", () => {
+    const open = list?.classList.toggle("is-open");
+    burger.setAttribute("aria-expanded", String(Boolean(open)));
   });
-  list.querySelectorAll("a").forEach((link) => {
+  list?.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       list.classList.remove("is-open");
-      burger.setAttribute("aria-expanded", "false");
+      burger?.setAttribute("aria-expanded", "false");
     });
   });
 
-  document.getElementById("ticker-toggle").addEventListener("click", () => {
+  document.getElementById("ticker-toggle")?.addEventListener("click", () => {
     const track = document.getElementById("ticker-track");
+    const toggleBtn = document.getElementById("ticker-toggle");
+    if (!track || !toggleBtn) return;
     const paused = track.classList.toggle("is-paused");
     const t = I18N[currentLang];
-    const toggleBtn = document.getElementById("ticker-toggle");
     toggleBtn.setAttribute("aria-pressed", String(paused));
     toggleBtn.textContent = paused ? t.play : t.pause;
   });
 }
 
 function initPrintButton() {
-  document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
+  document.getElementById("print-cv-btn")?.addEventListener("click", () => window.print());
 }
 
 function initReadingProgress() {
   const bar = document.getElementById("reading-progress");
+  if (!bar) return;
   window.addEventListener("scroll", () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
@@ -791,7 +829,7 @@ function initRevealObserver() {
         }
       });
     },
-    { threshold: 0.1 }
+    { threshold: 0.08 }
   );
   sections.forEach((s) => obs.observe(s));
 }
@@ -799,21 +837,23 @@ function initRevealObserver() {
 function initContactForm() {
   const form = document.getElementById("contact-form");
   const status = document.getElementById("form-status");
+  if (!form || !status) return;
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const name = document.getElementById("c-name").value.trim();
-    const email = document.getElementById("c-email").value.trim();
-    const message = document.getElementById("c-message").value.trim();
+    const name = document.getElementById("c-name")?.value.trim() || "";
+    const email = document.getElementById("c-email")?.value.trim() || "";
+    const message = document.getElementById("c-message")?.value.trim() || "";
 
     let valid = true;
-    document.getElementById("err-name").textContent = name ? "" : (currentLang === "fr" ? "Veuillez indiquer votre nom." : "Please enter your name.");
+    setText("err-name", name ? "" : (currentLang === "fr" ? "Veuillez indiquer votre nom." : "Please enter your name."));
     if (!name) valid = false;
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    document.getElementById("err-email").textContent = emailOk ? "" : (currentLang === "fr" ? "Veuillez saisir une adresse e-mail valide." : "Please enter a valid email address.");
+    setText("err-email", emailOk ? "" : (currentLang === "fr" ? "Veuillez saisir une adresse e-mail valide." : "Please enter a valid email address."));
     if (!emailOk) valid = false;
 
-    document.getElementById("err-message").textContent = message ? "" : (currentLang === "fr" ? "Veuillez écrire un message." : "Please write a message.");
+    setText("err-message", message ? "" : (currentLang === "fr" ? "Veuillez écrire un message." : "Please write a message."));
     if (!message) valid = false;
 
     if (!valid) {
@@ -834,13 +874,13 @@ function initEasterEgg() {
   let buffer = "";
 
   window.addEventListener("keydown", (e) => {
-    if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    if (["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName || "")) return;
     buffer = (buffer + e.key.toLowerCase()).slice(-4);
     if (buffer === "news") {
-      modal.showModal();
+      modal?.showModal();
       buffer = "";
     }
   });
 
-  closeBtn.addEventListener("click", () => modal.close());
+  closeBtn?.addEventListener("click", () => modal?.close());
 }
