@@ -1,78 +1,150 @@
 @import "tailwindcss";
 
-@page {
-  size: A4;
-  margin: 12mm 14mm;
+:root {
+  --bg-page: #f4f4f2;       /* Papier éditorial très légèrement chaud */
+  --bg-card: #ffffff;
+  --ink: #0a0a0c;           /* Noir profond */
+  --ink-muted: #52525b;
+  --border-grid: #d4d4d8;   /* Lignes de grille fines façon magazine */
+  --accent: #1d4ed8;        /* Bleu tech net */
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
+body {
+  background-color: var(--bg-page) !important;
+  color: var(--ink) !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header façon barre éditoriale minimaliste --- */
+header {
+  background-color: rgba(244, 244, 242, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--ink) !important;
+}
+
+/* --- Structure principale & Grille magazine --- */
+main {
+  max-width: 1120px !important;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* --- Hero : bloc sombre tech + photo cadrée éditorial --- */
+#entete {
+  background-color: var(--ink) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 3rem !important;
+  box-shadow: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+#entete::before {
+  content: "EDITION 2027 · STRATEGY & AI";
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.45);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+#entete h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 0.98 !important;
+  color: #ffffff !important;
+}
+
+#entete p,
+#entete span {
+  color: #d4d4d8 !important;
+}
+
+/* Badge disponibilité façon tag tech */
+#entete .rounded-full {
+  border-radius: 2px !important;
+  background-color: rgba(29, 78, 216, 0.22) !important;
+  border: 1px solid rgba(96, 165, 250, 0.5) !important;
+  color: #93c5fd !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Photo : rectangle éditorial net à la place du rond */
+#entete img {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  filter: contrast(1.04) saturate(0.92);
+  width: 150px !important;
+  height: 185px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* --- Sections : lignes franches & angles droits façon presse tech --- */
+main section {
+  background-color: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-top: 2.25rem !important;
+  margin-top: 2.75rem !important;
+}
+
+main section > h2,
+main section h2 {
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: uppercase;
+  color: var(--ink) !important;
+}
+
+/* Cartes internes plates à bordures fines (esprit Bento / Magazine) */
+main article,
+main section > div.bg-white,
+main section .rounded-2xl,
+main section .rounded-xl {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-grid) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+main article:hover {
+  border-color: var(--ink) !important;
+  transform: translateY(-2px);
+}
+
+/* Boutons & pills carrés / tech */
+button,
+a.rounded-full,
+a.rounded-lg {
+  border-radius: 2px !important;
+}
+
+/* --- Impression PDF propre --- */
 @media print {
-  html {
-    font-size: 13px;
-    scroll-behavior: auto;
+  body {
+    background: #ffffff !important;
   }
-
-  * {
+  #entete {
+    background: #0a0a0c !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-
-  body {
-    background-color: #ffffff;
-    color: #0f172a;
-  }
-
-  img {
-    max-width: 100%;
-    break-inside: avoid;
-  }
-
-  [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  section,
-  article {
-    break-inside: avoid;
-  }
-
-  a {
-    text-decoration: none;
-  }
-}
-.news-ticker {
-  overflow: hidden;
-  border-y: 1px solid #E2E8F0;
-  background: #0F172A;
-  color: #F8FAFC;
-  font-size: 0.85rem;
-  padding: 0.55rem 0;
-}
-
-.news-ticker__track {
-  display: flex;
-  gap: 1.5rem;
-  width: max-content;
-  animation: cv-marquee 28s linear infinite;
-}
-
-.news-ticker:hover .news-ticker__track {
-  animation-play-state: paused;
-}
-
-@keyframes cv-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@media (prefers-reduced-motion: reduce), print {
-  .news-ticker__track { animation: none; }
-  .news-ticker { display: none; }
 }
