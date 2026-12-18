@@ -94,7 +94,7 @@ const I18N = {
         resume: "Conception d'un prototype itératif pour prévenir les ruptures de stock à partir de données ERP, de l'analyse métier jusqu'à l'aide à la décision.",
         descriptionLongue: "Projet académique et appliqué : cadrage des besoins métiers, structuration des données ERP, identification des signaux faibles et prototypage itératif d'un MVP orienté réduction des ruptures et fiabilisation des approvisionnements.",
         stack: ["ERP", "Analyse métier", "LLM / IA", "KPI"],
-        image: "./photo.jpg",
+        image: "./priva.jpeg",
         demoUrl: "#contact",
         repoUrl: "https://github.com/Marinecadio/moncv"
       },
@@ -107,7 +107,7 @@ const I18N = {
         resume: "Diagnostic, benchmark et recommandations structurées pour une start-up innovante.",
         descriptionLongue: "Mission de conseil en équipe : analyse du positionnement, structuration des enjeux et restitution de recommandations opérationnelles.",
         stack: ["Stratégie", "Benchmark", "Restitution"],
-        image: "./photo.jpg",
+        image: "./cure51.jpeg",
         demoUrl: "#contact",
         repoUrl: "https://github.com/Marinecadio/moncv"
       },
@@ -165,7 +165,8 @@ const I18N = {
         items: [
           "LLM & prototypage MVP IA",
           "Make (automatisation)",
-          "VS Code & GitHub"
+          "VS Code & GitHub",
+          "Lovable"
         ]
       },
       {
@@ -343,7 +344,7 @@ const I18N = {
         resume: "Strategic diagnosis, benchmark and structured recommendations for an innovative start-up.",
         descriptionLongue: "Team consulting engagement: positioning analysis, issue framing and actionable recommendation delivery.",
         stack: ["Strategy", "Benchmark", "Delivery"],
-        image: "./photo.jpg",
+        image: "./cure51.jpeg",
         demoUrl: "#contact",
         repoUrl: "https://github.com/Marinecadio/moncv"
       },
@@ -401,7 +402,8 @@ const I18N = {
         items: [
           "LLMs & AI MVP prototyping",
           "Make (automation)",
-          "VS Code & GitHub"
+          "VS Code & GitHub",
+          "Lovable"
         ]
       },
       {
