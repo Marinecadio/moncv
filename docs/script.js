@@ -94,7 +94,7 @@ const I18N = {
         resume: "Conception d'un prototype itératif pour prévenir les ruptures de stock à partir de données ERP, de l'analyse métier jusqu'à l'aide à la décision.",
         descriptionLongue: "Projet académique et appliqué : cadrage des besoins métiers, structuration des données ERP, identification des signaux faibles et prototypage itératif d'un MVP orienté réduction des ruptures et fiabilisation des approvisionnements.",
         stack: ["ERP", "Analyse métier", "LLM / IA", "KPI"],
-        image: "./priva.jpeg",
+        image: "./previa.jpeg",
         demoUrl: "#contact",
         repoUrl: "https://github.com/Marinecadio/moncv"
       },
@@ -164,7 +164,7 @@ const I18N = {
         groupe: "IA & Logiciels",
         items: [
           "LLM & prototypage MVP IA",
-          "Make (automatisation)",
+          "Make (automatisation) & Loveable",
           "VS Code & GitHub",
           "Lovable"
         ]
@@ -331,7 +331,7 @@ const I18N = {
         resume: "Iterative prototype designed to prevent stockouts using ERP data, from business analysis to decision support.",
         descriptionLongue: "Applied project covering business scoping, ERP data structuring, weak-signal detection and iterative MVP prototyping focused on reducing stockouts.",
         stack: ["ERP", "Business analysis", "LLM / AI", "KPI"],
-        image: "./photo.jpg",
+        image: "./previa.jpg",
         demoUrl: "#contact",
         repoUrl: "https://github.com/Marinecadio/moncv"
       },
@@ -401,7 +401,7 @@ const I18N = {
         groupe: "AI & Software",
         items: [
           "LLMs & AI MVP prototyping",
-          "Make (automation)",
+          "Make (automation) & Loveable",
           "VS Code & GitHub",
           "Lovable"
         ]
