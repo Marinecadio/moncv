@@ -1056,3 +1056,237 @@ function initCvApp() {
 }
 
 initCvApp()
+function buildSlotMailto({ email, recruiter, slot1, slot2, slot3, lang }) {
+  const subject = encodeURIComponent(
+    lang === "en"
+      ? "Interview slot request — Marine Cadio"
+      : "Proposition de créneaux d'entretien — Marine Cadio"
+  );
+  const body = encodeURIComponent(
+    lang === "en"
+      ? `Hello Marine,\n\nHere are 3 slots for an interview${recruiter ? ` (${recruiter})` : ""}:\n1. ${slot1}\n2. ${slot2}\n3. ${slot3}\n\nBest regards,`
+      : `Bonjour Marine,\n\nVoici 3 propositions de créneaux pour un échange${recruiter ? ` (${recruiter})` : ""} :\n1. ${slot1}\n2. ${slot2}\n3. ${slot3}\n\nCordialement,`
+  );
+  return `mailto:${email}?subject=${subject}&body=${body}`;
+}
+const CONTACT_EMAIL = "marine.cadio3@gmail.com";
+
+function formatSlotValue(raw) {
+  if (!raw) return "";
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return raw;
+  const lang = document.documentElement.lang === "en" ? "en-GB" : "fr-FR";
+  return d.toLocaleString(lang, {
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function getSlotPayload() {
+  const recruiter = document.getElementById("slot-recruiter")?.value.trim() || "";
+  const slot1 = formatSlotValue(document.getElementById("slot-1")?.value || "");
+  const slot2 = formatSlotValue(document.getElementById("slot-2")?.value || "");
+  const slot3 = formatSlotValue(document.getElementById("slot-3")?.value || "");
+  const isEn = document.documentElement.lang === "en";
+
+  const subject = isEn
+    ? "Interview slot request — Marine Cadio"
+    : "Proposition de créneaux d'entretien — Marine Cadio";
+
+  const body = isEn
+    ? [
+        "Hello Marine,",
+        "",
+        `Here are 3 slots for an interview${recruiter ? ` (${recruiter})` : ""}:`,
+        `1. ${slot1 || "-"}`,
+        `2. ${slot2 || "-"}`,
+        `3. ${slot3 || "-"}`,
+        "",
+        "I will confirm the selected slot by email.",
+        "Best regards,",
+      ].join("\n")
+    : [
+        "Bonjour Marine,",
+        "",
+        `Voici 3 propositions de créneaux pour un échange${recruiter ? ` (${recruiter})` : ""} :`,
+        `1. ${slot1 || "-"}`,
+        `2. ${slot2 || "-"}`,
+        `3. ${slot3 || "-"}`,
+        "",
+        "Je vous remercie et reviendrai vers vous avec le créneau choisi.",
+        "Cordialement,",
+      ].join("\n");
+
+  return { subject, body };
+}
+
+const slotModal = document.getElementById("slot-modal");
+document.getElementById("open-slot-modal")?.addEventListener("click", () => {
+  slotModal?.showModal();
+});
+document.getElementById("close-slot-modal")?.addEventListener("click", () => {
+  slotModal?.close();
+});
+
+document.getElementById("slot-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const { subject, body } = getSlotPayload();
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+});
+
+document.getElementById("copy-slot-message")?.addEventListener("click", async () => {
+  const { subject, body } = getSlotPayload();
+  const text = `À : ${CONTACT_EMAIL}\nObjet : ${subject}\n\n${body}`;
+  const feedback = document.getElementById("slot-feedback");
+  try {
+    await navigator.clipboard.writeText(text);
+    if (feedback) feedback.textContent = "Message copié dans le presse-papier.";
+  } catch {
+    if (feedback) feedback.textContent = `Copie manuelle : ${CONTACT_EMAIL}`;
+  }
+  const CONTACT_EMAIL = "marine.cadio3@gmail.com";
+
+function formatSlotValue(raw) {
+  if (!raw) return "";
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return raw;
+  const lang = document.documentElement.lang === "en" ? "en-GB" : "fr-FR";
+  return d.toLocaleString(lang, {
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function getSlotPayload() {
+  const recruiter = document.getElementById("slot-recruiter")?.value.trim() || "";
+  const slot1 = formatSlotValue(document.getElementById("slot-1")?.value || "");
+  const slot2 = formatSlotValue(document.getElementById("slot-2")?.value || "");
+  const slot3 = formatSlotValue(document.getElementById("slot-3")?.value || "");
+  const isEn = document.documentElement.lang === "en";
+
+  const subject = isEn
+    ? "Interview slot request — Marine Cadio"
+    : "Proposition de créneaux d'entretien — Marine Cadio";
+
+  const body = isEn
+    ? [
+        "Hello Marine,",
+        "",
+        `Here are 3 slots for an interview${recruiter ? ` (${recruiter})` : ""}:`,
+        `1. ${slot1 || "-"}`,
+        `2. ${slot2 || "-"}`,
+        `3. ${slot3 || "-"}`,
+        "",
+        "I will confirm the selected slot by email.",
+        "Best regards,",
+      ].join("\n")
+    : [
+        "Bonjour Marine,",
+        "",
+        `Voici 3 propositions de créneaux pour un échange${recruiter ? ` (${recruiter})` : ""} :`,
+        `1. ${slot1 || "-"}`,
+        `2. ${slot2 || "-"}`,
+        `3. ${slot3 || "-"}`,
+        "",
+        "Je vous remercie et reviendrai vers vous avec le créneau choisi.",
+        "Cordialement,",
+      ].join("\n");
+
+  return { subject, body };
+}
+
+const slotModal = document.getElementById("slot-modal");
+document.getElementById("open-slot-modal")?.addEventListener("click", () => {
+  slotModal?.showModal();
+});
+document.getElementById("close-slot-modal")?.addEventListener("click", () => {
+  slotModal?.close();
+});
+
+document.getElementById("slot-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const { subject, body } = getSlotPayload();
+  const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+});
+
+document.getElementById("copy-slot-message")?.addEventListener("click", async () => {
+  const { subject, body } = getSlotPayload();
+  const text = `À : ${CONTACT_EMAIL}\nObjet : ${subject}\n\n${body}`;
+  const feedback = document.getElementById("slot-feedback");
+  try {
+    await navigator.clipboard.writeText(text);
+    if (feedback) feedback.textContent = "Message copié dans le presse-papier.";
+  } catch {
+    if (feedback) feedback.textContent = `Copie manuelle : ${CONTACT_EMAIL}`;
+  }
+
+  const CONTACT_EMAIL = "marine.cadio3@gmail.com";
+
+function formatSlotValue(raw) {
+  if (!raw) return "";
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return raw;
+  const lang = document.documentElement.lang === "en" ? "en-GB" : "fr-FR";
+  return d.toLocaleString(lang, {
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+function getSlotPayload() {
+  const recruiter = document.getElementById("slot-recruiter")?.value.trim() || "";
+  const slot1 = formatSlotValue(document.getElementById("slot-1")?.value || "");
+  const slot2 = formatSlotValue(document.getElementById("slot-2")?.value || "");
+  const slot3 = formatSlotValue(document.getElementById("slot-3")?.value || "");
+  const isEn = document.documentElement.lang === "en";
+
+  const subject = isEn
+    ? "Interview slot request — Marine Cadio"
+    : "Proposition de créneaux d'entretien — Marine Cadio";
+
+  const body = isEn
+    ? [
+        "Hello Marine,",
+        "",
+        `Here are 3 slots for an interview${recruiter ? ` (${recruiter})` : ""}:`,
+        `1. ${slot1 || "-"}`,
+        `2. ${slot2 || "-"}`,
+        `3. ${slot3 || "-"}`,
+        "",
+        "I will confirm the selected slot by email.",
+        "Best regards,",
+      ].join("\n")
+    : [
+        "Bonjour Marine,",
+        "",
+        `Voici 3 propositions de créneaux pour un échange${recruiter ? ` (${recruiter})` : ""} :`,
+        `1. ${slot1 || "-"}`,
+        `2. ${slot2 || "-"}`,
+        `3. ${slot3 || "-"}`,
+        "",
+        "Je vous remercie et reviendrai vers vous avec le créneau choisi.",
+        "Cordialement,",
+      ].join("\n");
+
+  return { subject, body };
+}
+
+const slotModal = document.getElementById("slot-modal");
+document.getElementById("open-slot-modal")?.addEventListener("click", () => {
+  slotModal?.showModal();
+});
+document.getElementById("close-slot-modal")?.addEventListener("click", () => {
+  slotModal?.close();
+});
+
