@@ -520,3 +520,14 @@ textarea:focus-visible {
   .reveal { opacity: 1 !important; transform: none !important; }
   .section, .hero { padding: 0.75rem 0 !important; border-bottom: 1px solid #CCCCCC !important; }
 }
+.ticker-viewport {
+  min-width: 0;
+  overflow: hidden;
+}
+.ticker-track {
+  padding-left: 0.75rem;
+}
+.hero.reveal {
+  opacity: 1;
+  transform: none;
+}
