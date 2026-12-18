@@ -1,55 +1,48 @@
 /* ==========================================================================
-   THE DAILY DEV — Données centralisées (modifiable sans toucher au HTML)
-   Remplace simplement les textes, images et liens ci-dessous.
+   THE DAILY DEV — Données centralisées (tout le CV de Marine Cadio)
    ========================================================================== */
 
 const DATA = {
-  // Identité & méta
   nom: "Marine Cadio",
-  metier: "Master Stratégie & Management International · Conseil IT & IA",
+  metier: "Master Stratégie & Management International · Conseil IT, IA & Transformation Digitale",
   annee: 2026,
-  ville: "Paris",
+  ville: "Paris — Mobile",
   meteo: "Ciel dégagé pour les recrutements",
-  cvPdfUrl: "#contact", // Remplace par "docs/CV-Marine-Cadio.pdf" quand prêt
-  portrait: "./photo.jpg", // Reprend ta photo existante
-  portraitLegende: "Marine Cadio, photographiée à Paris, 2026",
+  portrait: "./photo.jpg",
+  portraitLegende: "Marine Cadio, Paris — Mobile (France & International), 2026",
 
-  // La Une
-  kicker: "ÉDITION SPÉCIALE · STAGE DÈS LE 15 FÉVRIER 2027",
-  headline: "Marine Cadio relie stratégie métier, ERP et IA opérationnelle",
+  kicker: "ÉDITION SPÉCIALE · STAGE 6 MOIS DÈS LE 15 FÉVRIER 2027",
+  headline: "Marine Cadio : stratégie métier, transformation IT, IA & pilotage international",
   chapeau:
-    "Étudiante en Master Stratégie & Management International à l'Université Paris-Saclay, je vise le conseil en transformation IT et IA avec une approche analytique et orientée résultats.",
+    "Étudiante en Master Stratégie & Management International (Université Paris-Saclay), orientée conseil IT & IA, analyse de flux ERP, suivi de KPI et relation client internationale.",
   editorial: [
-    "Étudiante en Master Stratégie & Management International (Université Paris-Saclay), je vise le conseil en transformation IT et IA. J'ai conçu un MVP d'IA anti-rupture de stock sur données ERP, de l'analyse métier au prototype itératif. Mon parcours inclut une mission conseil pour la start-up CURE51 et une au Conseil régional d'Île-de-France.",
-    "À l'international (Vietnam, Espagne), j'ai analysé des flux, suivi des KPI et échangé avec différents interlocuteurs en anglais. Analytique et orientée résultats, j'apprends vite sur les enjeux technologiques et je suis mobile en France comme à l'international pour transformer des besoins métiers complexes en solutions concrètes."
+    "Étudiante en Master Stratégie & Management International à l'Université Paris-Saclay, je prépare un stage en conseil en transformation IT et IA à partir du 15 février 2027. J'ai conçu un MVP d'IA anti-rupture de stock sur données ERP, de l'analyse métier au prototypage itératif, et mené des missions conseil pour la start-up CURE51 ainsi que pour le Conseil régional d'Île-de-France.",
+    "Mon parcours combine rigueur analytique et terrain international : gestion de projet import/export chez Delta International JSC (Hanoï, Vietnam), marketing et prospection B2B chez Vins Nadal (Îles Baléares, Espagne), et relation client exigeante (COS, Citadium, Groupe Printemps, Zara / Inditex). Mobile depuis Paris en France comme à l'international."
   ],
 
-  // Encart "En bref"
   enBref: [
     { label: "Localisation", value: "Paris — Mobile (France & International)" },
     { label: "Disponibilité", value: "Stage 6 mois dès le 15 février 2027" },
-    { label: "Langues", value: "Français (natif) · Anglais (professionnel)" },
-    { label: "Objectif", value: "Conseil en transformation IT & IA" }
+    { label: "Formation", value: "Master Stratégie & Management Int. (Paris-Saclay)" },
+    { label: "Langues", value: "Français (natif) · Anglais (professionnel)" }
   ],
 
-  // Encart "Ce mois-ci"
   ceMoisCi: [
-    "Apprend : Gouvernance de l'IA & architectures ERP",
-    "Lit : Les enjeux de l'IA générative dans le conseil",
-    "Construit : Ce portfolio éditorial « The Daily Dev »"
+    "Apprend : Gouvernance IA & architectures ERP",
+    "Lit : Transformation digitale en cabinet de conseil",
+    "Construit : MVP anti-rupture de stock & CV The Daily Dev"
   ],
 
-  // Bandeau d'actualités (ticker) — 6 entrées liées aux projets
   ticker: [
-    { date: "DEC 2026", texte: "Lancement du CV éditorial The Daily Dev", lien: "dossier" },
-    { date: "NOV 2026", texte: "Prototype MVP d'IA anti-rupture de stock sur données ERP", lien: "projet-erp" },
-    { date: "OCT 2026", texte: "Mission conseil stratégique pour la start-up CURE51", lien: "projet-cure51" },
-    { date: "SEPT 2026", texte: "Mission conseil au Conseil régional d'Île-de-France", lien: "projet-idf" },
-    { date: "JUIN 2026", texte: "Analyse de flux et suivi de KPI à l'international (Vietnam)", lien: "projet-vietnam" },
-    { date: "MARS 2026", texte: "Échanges multiculturels & pilotage KPI en Espagne", lien: "archives" }
+    { date: "FÉV 2027", texte: "Disponible pour un stage Conseil IT, IA & Transformation Digitale", lien: "contact" },
+    { date: "2026", texte: "MVP d'IA anti-rupture de stock sur données ERP", lien: "projet-erp" },
+    { date: "2026", texte: "Mission conseil stratégique — CURE51", lien: "projet-cure51" },
+    { date: "2026", texte: "Mission conseil — Conseil régional d'Île-de-France", lien: "projet-idf" },
+    { date: "03/2026", texte: "Stage Management de projet import/export — Delta International JSC (Vietnam)", lien: "projet-vietnam" },
+    { date: "04/2025", texte: "Stage Marketing & Import/export — Vins Nadal (Espagne)", lien: "projet-espagne" },
+    { date: "2023–2025", texte: "Vente & relation client — COS, Citadium, Groupe Printemps, Zara / Inditex", lien: "archives" }
   ],
 
-  // Rubrique "Dossier 2026" (Projets)
   projets: [
     {
       id: "projet-erp",
@@ -58,9 +51,9 @@ const DATA = {
       titre: "MVP d'IA anti-rupture de stock sur données ERP",
       date: "2026",
       resume:
-        "Conception complète d'un prototype itératif visant à anticiper les ruptures de stock à partir de données ERP réelles.",
+        "Conception d'un prototype itératif pour prévenir les ruptures de stock à partir de données ERP, de l'analyse métier jusqu'à l'aide à la décision.",
       descriptionLongue:
-        "De l'analyse des besoins métiers à la modélisation des flux ERP, ce projet m'a permis de structurer un MVP d'IA anti-rupture de stock. L'objectif : réduire l'incertitude sur les approvisionnements, fiabiliser la prise de décision et livrer un prototype actionnable.",
+        "Projet académique et appliqué : cadrage des besoins métiers, structuration des données ERP, identification des signaux faibles et prototypage itératif d'un MVP orienté réduction des ruptures et fiabilisation des approvisionnements.",
       stack: ["ERP", "Analyse métier", "IA appliquée", "KPI"],
       image: "./photo.jpg",
       demoUrl: "#contact",
@@ -70,13 +63,13 @@ const DATA = {
       id: "projet-cure51",
       featured: false,
       categorie: "Autre",
-      titre: "Mission conseil pour la start-up CURE51",
+      titre: "Mission conseil stratégique — CURE51",
       date: "2026",
       resume:
-        "Accompagnement stratégique et structuration de recommandations concrètes pour une start-up innovante en santé / biotech.",
+        "Diagnostic, benchmark et recommandations structurées pour une start-up innovante.",
       descriptionLongue:
-        "Mission réalisée dans le cadre de mon parcours académique : diagnostic, synthèse des enjeux, benchmark et présentation de recommandations structurées orientées impact.",
-      stack: ["Stratégie", "Diagnostic", "Benchmark", "Restitution"],
+        "Mission de conseil en équipe : analyse du positionnement, structuration des enjeux et restitution de recommandations opérationnelles.",
+      stack: ["Stratégie", "Benchmark", "Restitution"],
       image: "./photo.jpg",
       demoUrl: "#contact",
       repoUrl: "https://github.com/Marinecadio/moncv"
@@ -85,13 +78,13 @@ const DATA = {
       id: "projet-idf",
       featured: false,
       categorie: "Autre",
-      titre: "Mission au Conseil régional d'Île-de-France",
+      titre: "Immersion & conseil — Conseil régional d'Île-de-France",
       date: "2026",
       resume:
-        "Intervention conseil en environnement institutionnel avec analyse d'enjeux et structuration de livrables décisionnels.",
+        "Analyse d'enjeux institutionnels et synthèse de livrables en environnement public.",
       descriptionLongue:
-        "Analyse de contexte, synthèse de données publiques et préparation de recommandations adaptées aux contraintes d'une grande collectivité territoriale.",
-      stack: ["Secteur public", "Analyse", "Synthèse", "Gouvernance"],
+        "Structuration d'une analyse de contexte, suivi d'indicateurs et élaboration de recommandations adaptées aux parties prenantes.",
+      stack: ["Secteur public", "Synthèse", "Gouvernance"],
       image: "./photo.jpg",
       demoUrl: "#contact",
       repoUrl: "https://github.com/Marinecadio/moncv"
@@ -100,74 +93,93 @@ const DATA = {
       id: "projet-vietnam",
       featured: false,
       categorie: "Web",
-      titre: "Pilotage de flux & KPI (Vietnam & Espagne)",
-      date: "2025–2026",
+      titre: "Management de projet import/export — Delta International JSC",
+      date: "03/2026",
       resume:
-        "Expériences internationales centrées sur l'analyse de flux, le suivi de KPI et la collaboration en anglais.",
+        "Analyse et pilotage de flux import/export à Hanoï (Vietnam), suivi de KPI et coordination en anglais.",
       descriptionLongue:
-        "Dans un environnement multiculturel (Vietnam, Espagne), j'ai assuré le suivi quotidien des indicateurs clés de performance, l'analyse des flux et les échanges avec différents interlocuteurs en anglais.",
-      stack: ["KPI", "Reporting", "Anglais", "International"],
+        "Suivi des données de flux, identification des points de blocage, pistes d'optimisation des processus et coordination multi-acteurs en anglais dans le respect des délais et de la conformité.",
+      stack: ["Flux", "KPI", "Anglais", "Conformité"],
+      image: "./photo.jpg",
+      demoUrl: "#contact",
+      repoUrl: "https://github.com/Marinecadio/moncv"
+    },
+    {
+      id: "projet-espagne",
+      featured: false,
+      categorie: "Web",
+      titre: "Marketing & Import/export — Vins Nadal",
+      date: "04/2025",
+      resume:
+        "Prospection B2B internationale aux Îles Baléares (Espagne), suivi KPI, SEO et supports print/digitaux.",
+      descriptionLongue:
+        "Identification et relance de prospects B2B, appui commercial, suivi des indicateurs de performance et référencement (SEO).",
+      stack: ["B2B", "KPI", "SEO", "International"],
       image: "./photo.jpg",
       demoUrl: "#contact",
       repoUrl: "https://github.com/Marinecadio/moncv"
     }
   ],
 
-  // Rubrique "Cote des compétences"
   competences: [
     {
-      groupe: "Stratégie & Conseil",
+      groupe: "Stratégie, ERP & Conseil",
       items: [
-        { nom: "Analyse métier & ERP", niveau: 88, delta: "+18 ↑" },
-        { nom: "Pilotage & suivi de KPI", niveau: 90, delta: "+15 ↑" },
-        { nom: "Structuration de recommandations", niveau: 85, delta: "+12 ↑" }
+        { nom: "Analyse métier & données ERP", niveau: 90, delta: "+18 ↑" },
+        { nom: "Pilotage KPI & reporting", niveau: 92, delta: "+15 ↑" },
+        { nom: "Structuration de recommandations", niveau: 86, delta: "+12 ↑" }
       ]
     },
     {
       groupe: "Outils & Tech",
       items: [
-        { nom: "IA appliquée & prototypage MVP", niveau: 80, delta: "+25 ↑" },
-        { nom: "Excel / Analyse de données", niveau: 88, delta: "+10 ↑" },
-        { nom: "HTML / CSS / Git / GitHub Pages", niveau: 72, delta: "+22 ↑" }
+        { nom: "Prototypage MVP IA", niveau: 82, delta: "+25 ↑" },
+        { nom: "Excel / Analyse de flux", niveau: 90, delta: "+10 ↑" },
+        { nom: "HTML / CSS / Git / GitHub Pages", niveau: 74, delta: "+22 ↑" }
       ]
     },
     {
       groupe: "Soft skills",
       items: [
-        { nom: "Esprit analytique", niveau: 94, delta: "+8 ↑" },
-        { nom: "Orientation résultats", niveau: 90, delta: "+11 ↑" },
-        { nom: "Apprentissage rapide (tech)", niveau: 92, delta: "+14 ↑" }
+        { nom: "Esprit analytique & synthèse", niveau: 94, delta: "+8 ↑" },
+        { nom: "Orientation résultats & adaptabilité", niveau: 92, delta: "+11 ↑" },
+        { nom: "Relation client & négociation", niveau: 90, delta: "+9 ↑" }
       ]
     },
     {
       groupe: "Langues",
       items: [
-        { nom: "Français (langue maternelle)", niveau: 100, delta: "stable" },
-        { nom: "Anglais (professionnel)", niveau: 86, delta: "+9 ↑" }
+        { nom: "Français (natif)", niveau: 100, delta: "stable" },
+        { nom: "Anglais (professionnel)", niveau: 88, delta: "+9 ↑" }
       ]
     }
   ],
 
-  // Rubrique "Archives" (Parcours)
   parcours: {
     experiences: [
       {
-        dates: "2026",
-        intitule: "Mission conseil — CURE51",
-        lieu: "Paris, France",
-        description: "Diagnostic stratégique, structuration de recommandations et restitution orientée impact."
+        dates: "03/2026",
+        intitule: "Stage Management de projet import/export — Delta International JSC",
+        lieu: "Hanoï, Vietnam",
+        description: "Analyse et pilotage de flux import/export, suivi des données, optimisation des processus et coordination en anglais."
       },
       {
         dates: "2026",
-        intitule: "Mission conseil — Conseil régional d'Île-de-France",
-        lieu: "Île-de-France",
-        description: "Analyse d'enjeux institutionnels et production de livrables d'aide à la décision."
+        intitule: "Missions conseil — CURE51 & Conseil régional d'Île-de-France",
+        lieu: "Paris / Île-de-France",
+        description: "Diagnostic stratégique, synthèse d'enjeux et livrables d'aide à la décision."
       },
       {
-        dates: "2025 – 2026",
-        intitule: "Expériences internationales (Vietnam, Espagne)",
-        lieu: "Vietnam & Espagne",
-        description: "Analyse de flux, suivi de KPI et collaboration en anglais avec des interlocuteurs variés."
+        dates: "04/2025",
+        intitule: "Stage Assistante Marketing et Import/export — Vins Nadal",
+        lieu: "Îles Baléares, Espagne",
+        description: "Prospection B2B internationale, suivi KPI, SEO et création de contenus print et digitaux."
+      },
+      {
+        dates: "2023 – 2025",
+        intitule: "Vente & relation client — COS, Citadium, Groupe Printemps, Zara / Inditex",
+        lieu: "France",
+        description: "Accueil, conseil, fidélisation client et suivi des objectifs (dont CDI temps partiel COS 11/2024–03/2025)."
       }
     ],
     formations: [
@@ -175,7 +187,7 @@ const DATA = {
         dates: "En cours · 2026",
         intitule: "Master Stratégie & Management International",
         lieu: "Université Paris-Saclay",
-        description: "Spécialisation en stratégie, gestion de projet international et transformation des organisations."
+        description: "Stratégie d'entreprise, management international et transformation IT / IA."
       }
     ]
   },
@@ -185,19 +197,14 @@ const DATA = {
     auteur: "Marine Cadio — Édition 2026"
   },
 
-  // Rubrique "Petites annonces" (Contact)
   contact: {
-    recherche: "Stage de 6 mois en Conseil Transformation IT, IA & Stratégie Digitale à partir du 15 février 2027.",
-    propose: "Rigueur analytique, expériences conseil (CURE51, Région Île-de-France), conception de MVP IA sur données ERP et aisance en anglais.",
+    recherche: "Stage de 6 mois en Conseil Transformation IT, IA & Stratégie Digitale à partir du 15 février 2027 (Paris — Mobile).",
+    propose: "Analyse métier & ERP, MVP IA, missions conseil (CURE51, Région Île-de-France), expérience internationale (Vietnam, Espagne) et relation client.",
     email: "marine.cadio3@gmail.com",
     linkedin: "https://www.linkedin.com/",
     github: "https://github.com/Marinecadio/moncv"
   }
 };
-
-/* ==========================================================================
-   INITIALISATION & GÉNÉRATION DU DOM
-   ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   renderMeta();
@@ -212,6 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initNavigation();
   initThemeToggle();
+  initPrintButton();
   initReadingProgress();
   initRevealObserver();
   initCounterAnimation();
@@ -221,19 +229,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function renderMeta() {
   const dateEl = document.getElementById("today-date");
-  const now = new Date();
   const formatted = new Intl.DateTimeFormat("fr-FR", {
     weekday: "long",
     day: "numeric",
     month: "long",
     year: "numeric"
-  }).format(now);
+  }).format(new Date());
   dateEl.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
 
   document.getElementById("issue-number").textContent = `N° ${DATA.annee}`;
   document.getElementById("meta-city").textContent = DATA.ville;
   document.getElementById("meta-weather").textContent = `Météo : ${DATA.meteo}`;
-  document.getElementById("cv-pdf-link").href = DATA.cvPdfUrl;
   document.getElementById("masthead-subtitle").textContent =
     `${DATA.metier} · Édition ${DATA.annee} · Le journal d'un profil à suivre`;
 }
@@ -263,9 +269,7 @@ function renderHero() {
   document.getElementById("hero-kicker").textContent = DATA.kicker;
   document.getElementById("hero-headline").textContent = DATA.headline;
   document.getElementById("hero-chapeau").textContent = DATA.chapeau;
-  document.getElementById("hero-editorial").innerHTML = DATA.editorial
-    .map((p) => `<p>${p}</p>`)
-    .join("");
+  document.getElementById("hero-editorial").innerHTML = DATA.editorial.map((p) => `<p>${p}</p>`).join("");
 
   const portraitImg = document.getElementById("hero-portrait");
   portraitImg.src = DATA.portrait;
@@ -274,22 +278,13 @@ function renderHero() {
     portraitImg.remove();
     const fallback = document.createElement("span");
     fallback.className = "press-photo__fallback";
-    fallback.textContent = DATA.nom
-      .split(" ")
-      .map((n) => n[0])
-      .join("");
+    fallback.textContent = "MC";
     document.getElementById("portrait-frame").appendChild(fallback);
   };
   document.getElementById("hero-caption").textContent = DATA.portraitLegende;
 
-  document.getElementById("brief-list").innerHTML = DATA.enBref
-    .map((b) => `<dt>${b.label}</dt><dd>${b.value}</dd>`)
-    .join("");
-
-  document.getElementById("this-month-list").innerHTML = DATA.ceMoisCi
-    .map((item) => `<li>${item}</li>`)
-    .join("");
-
+  document.getElementById("brief-list").innerHTML = DATA.enBref.map((b) => `<dt>${b.label}</dt><dd>${b.value}</dd>`).join("");
+  document.getElementById("this-month-list").innerHTML = DATA.ceMoisCi.map((i) => `<li>${i}</li>`).join("");
   document.getElementById("project-counter").dataset.target = String(DATA.projets.length);
 }
 
@@ -297,10 +292,7 @@ function renderFilters() {
   const categories = ["Tous", "Web", "Data", "Mobile", "Autre"];
   const wrap = document.getElementById("project-filters");
   wrap.innerHTML = categories
-    .map(
-      (cat) =>
-        `<button type="button" class="filter-btn ${cat === "Tous" ? "is-active" : ""}" data-cat="${cat}">${cat}</button>`
-    )
+    .map((cat) => `<button type="button" class="filter-btn ${cat === "Tous" ? "is-active" : ""}" data-cat="${cat}">${cat}</button>`)
     .join("");
 
   wrap.addEventListener("click", (e) => {
@@ -314,10 +306,7 @@ function renderFilters() {
 
 function renderProjects(filterCat) {
   const grid = document.getElementById("projects-grid");
-  const list =
-    filterCat === "Tous"
-      ? DATA.projets
-      : DATA.projets.filter((p) => p.categorie === filterCat);
+  const list = filterCat === "Tous" ? DATA.projets : DATA.projets.filter((p) => p.categorie === filterCat);
 
   if (!list.length) {
     grid.innerHTML = `<p class="meta-label">Aucun article dans cette catégorie pour le moment.</p>`;
@@ -337,7 +326,7 @@ function renderProjects(filterCat) {
           <p class="project-card__summary">${p.resume}</p>
           <p class="meta-label">${p.stack.join(" · ")}</p>
           <div class="project-card__links">
-            <a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer">Lire l'article</a>
+            <a href="${p.demoUrl}">Lire l'article</a>
             <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">Code source</a>
           </div>
         </div>
@@ -371,14 +360,12 @@ function openProjectModal(id) {
   img.alt = p.titre;
   document.getElementById("modal-body").textContent = p.descriptionLongue;
   document.getElementById("modal-stack").textContent = `Stack / Domaines : ${p.stack.join(" · ")}`;
-  document.getElementById("modal-demo").href = p.demoUrl;
   document.getElementById("modal-repo").href = p.repoUrl;
   modal.showModal();
 }
 
-document.getElementById("modal-close").addEventListener("click", () => {
-  document.getElementById("project-modal").close();
-});
+document.getElementById("modal-close").addEventListener("click", () => document.getElementById("project-modal").close());
+document.getElementById("modal-demo").addEventListener("click", () => document.getElementById("project-modal").close());
 
 function renderSkills() {
   const grid = document.getElementById("skills-grid");
@@ -395,9 +382,7 @@ function renderSkills() {
               <tr>
                 <td class="skill-name">${item.nom}</td>
                 <td class="skill-bar-cell">
-                  <div class="skill-bar">
-                    <span class="skill-bar__fill" data-level="${item.niveau}"></span>
-                  </div>
+                  <div class="skill-bar"><span class="skill-bar__fill" data-level="${item.niveau}"></span></div>
                 </td>
                 <td class="skill-delta">${item.delta}</td>
               </tr>`
@@ -428,10 +413,7 @@ function renderArchives() {
         .join("")}
     </div>`;
 
-  grid.innerHTML =
-    buildList("Expériences", DATA.parcours.experiences) +
-    buildList("Formations", DATA.parcours.formations);
-
+  grid.innerHTML = buildList("Expériences", DATA.parcours.experiences) + buildList("Formations", DATA.parcours.formations);
   document.getElementById("pull-quote-text").textContent = `« ${DATA.citation.texte} »`;
   document.getElementById("pull-quote-author").textContent = DATA.citation.auteur;
 }
@@ -455,10 +437,6 @@ function renderColophon() {
   document.getElementById("colophon-text").textContent =
     `Imprimé à ${DATA.ville} · Typographie Playfair Display & Source Serif 4 · © ${DATA.annee} ${DATA.nom}`;
 }
-
-/* ==========================================================================
-   INTERACTIONS
-   ========================================================================== */
 
 function initNavigation() {
   const burger = document.getElementById("burger-btn");
@@ -484,24 +462,25 @@ function initThemeToggle() {
       btn.setAttribute("aria-pressed", "true");
       label.textContent = "Édition de jour";
     }
-  } catch { /* ignore */ }
+  } catch {}
 
   btn.addEventListener("click", () => {
     const isNight = document.documentElement.classList.toggle("night");
     btn.setAttribute("aria-pressed", String(isNight));
     label.textContent = isNight ? "Édition de jour" : "Édition de nuit";
-    try {
-      localStorage.setItem("tdd-theme", isNight ? "night" : "day");
-    } catch { /* ignore */ }
+    try { localStorage.setItem("tdd-theme", isNight ? "night" : "day"); } catch {}
   });
+}
+
+function initPrintButton() {
+  document.getElementById("print-cv-btn").addEventListener("click", () => window.print());
 }
 
 function initReadingProgress() {
   const bar = document.getElementById("reading-progress");
   window.addEventListener("scroll", () => {
     const h = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = h > 0 ? (window.scrollY / h) * 100 : 0;
-    bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    bar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
   });
 }
 

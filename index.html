@@ -4,20 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Daily Dev — Marine Cadio · Conseil IT, IA &amp; Transformation Digitale</title>
-  <meta name="description" content="CV éditorial de Marine Cadio, étudiante en Master Stratégie & Management International (Université Paris-Saclay), à la recherche d'un stage en conseil transformation IT & IA." />
+  <meta name="description" content="CV one-page éditorial de Marine Cadio, Master Stratégie & Management International (Université Paris-Saclay), Paris — Mobile." />
 
-  <!-- Polices Google Fonts : Playfair Display, Source Serif 4, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <!-- Barre de progression de lecture (2px accent) -->
+<body id="top">
   <div id="reading-progress" aria-hidden="true"></div>
-
-  <!-- Lien d'évitement accessibilité -->
   <a href="#une" class="skip-link">Aller directement au contenu</a>
 
   <!-- a) Barre d'infos du haut -->
@@ -28,7 +24,7 @@
         <span class="sep" aria-hidden="true">·</span>
         <span id="issue-number">N° 2026</span>
         <span class="sep" aria-hidden="true">·</span>
-        <span id="meta-city">Paris</span>
+        <span id="meta-city">Paris — Mobile</span>
         <span class="sep hide-sm" aria-hidden="true">·</span>
         <span id="meta-weather" class="hide-sm">Météo : ciel dégagé pour les recrutements</span>
       </div>
@@ -36,7 +32,7 @@
         <button type="button" id="theme-toggle" class="topbar__btn" aria-pressed="false" aria-label="Activer le mode Édition de nuit">
           <span class="theme-label">Édition de nuit</span>
         </button>
-        <a id="cv-pdf-link" href="#" class="topbar__link" download>Télécharger le CV (PDF)</a>
+        <button type="button" id="print-cv-btn" class="topbar__btn">Imprimer / PDF</button>
       </div>
     </div>
   </div>
@@ -50,7 +46,6 @@
         <p id="masthead-subtitle" class="masthead__subtitle"></p>
       </div>
 
-      <!-- Navigation principale -->
       <nav class="main-nav" aria-label="Rubriques du journal">
         <button type="button" id="burger-btn" class="burger" aria-expanded="false" aria-controls="nav-list" aria-label="Ouvrir le menu">
           <span></span><span></span><span></span>
@@ -61,12 +56,13 @@
           <li><a href="#competences">Compétences</a></li>
           <li><a href="#archives">Parcours</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><a href="#mentions">Mentions</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- c) Bandeau d'actualités (ticker) — sticky -->
+  <!-- c) Bandeau d'actualités (ticker) -->
   <div class="ticker-wrap" role="region" aria-label="Dernières nouvelles">
     <div class="ticker-badge">DERNIÈRES NOUVELLES</div>
     <div class="ticker-viewport" id="ticker-viewport">
@@ -78,10 +74,9 @@
   </div>
 
   <main>
-    <!-- d) La Une (Hero) -->
+    <!-- d) La Une -->
     <section id="une" class="hero reveal">
       <div class="container hero__grid">
-        <!-- Colonne principale (2/3) -->
         <article class="hero__main">
           <p id="hero-kicker" class="kicker"></p>
           <h2 id="hero-headline" class="hero__headline"></h2>
@@ -99,7 +94,6 @@
           </div>
         </article>
 
-        <!-- Colonne latérale (1/3) -->
         <aside class="hero__aside" aria-label="Portrait et en bref">
           <figure class="press-photo">
             <div class="press-photo__frame" id="portrait-frame">
@@ -113,7 +107,6 @@
             <dl id="brief-list" class="brief-list"></dl>
           </div>
 
-          <!-- Encart original : Ce mois-ci -->
           <div class="brief-box this-month">
             <h3 class="brief-box__title meta-label">Ce mois-ci</h3>
             <ul id="this-month-list" class="this-month__list"></ul>
@@ -122,7 +115,7 @@
       </div>
     </section>
 
-    <!-- e) Rubrique « Dossier 2026 » (Projets) -->
+    <!-- e) Rubrique « Dossier 2026 » -->
     <section id="dossier" class="section reveal">
       <div class="container">
         <div class="section-header">
@@ -132,7 +125,6 @@
           </div>
           <div id="project-filters" class="filters" role="group" aria-label="Filtrer les projets par catégorie"></div>
         </div>
-
         <div id="projects-grid" class="projects-grid"></div>
       </div>
     </section>
@@ -147,12 +139,11 @@
           </div>
           <p class="section-note meta-label">Valeurs en hausse · Indice 2026</p>
         </div>
-
         <div id="skills-grid" class="skills-grid"></div>
       </div>
     </section>
 
-    <!-- g) Rubrique « Archives » (Parcours) -->
+    <!-- g) Rubrique « Archives » -->
     <section id="archives" class="section reveal">
       <div class="container">
         <div class="section-header">
@@ -172,7 +163,7 @@
       </div>
     </section>
 
-    <!-- h) Rubrique « Petites annonces » (Contact) -->
+    <!-- h) Rubrique « Petites annonces » -->
     <section id="contact" class="section reveal">
       <div class="container">
         <div class="section-header">
@@ -191,4 +182,94 @@
           <div class="classifieds__form-wrap">
             <h3 class="classifieds__form-title">Envoyer un télégramme</h3>
             <!-- Pour brancher à Formspree : ajoute action="https://formspree.io/f/TON_ID" method="POST" -->
-            <form id="contact-form" class="contact-
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-group">
+                <label for="c-name" class="meta-label">Nom complet *</label>
+                <input id="c-name" name="name" type="text" required placeholder="Camille Dupont" />
+                <span class="field-error" id="err-name"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-email" class="meta-label">Adresse e-mail *</label>
+                <input id="c-email" name="email" type="email" required placeholder="camille@cabinet.fr" />
+                <span class="field-error" id="err-email"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-message" class="meta-label">Votre message *</label>
+                <textarea id="c-message" name="message" rows="4" required placeholder="Bonjour Marine, parlons d'un stage en conseil IT & IA..."></textarea>
+                <span class="field-error" id="err-message"></span>
+              </div>
+              <button type="submit" class="btn btn--primary">Transmettre l'annonce</button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mentions légales intégrées sur la même page (sans adresse postale ni téléphone) -->
+    <section id="mentions" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-num meta-label">Informations réglementaires</span>
+            <h2 class="section-title">Mentions légales</h2>
+          </div>
+        </div>
+        <div class="legal-grid">
+          <article class="legal-box">
+            <h3 class="meta-label">Éditeur du site</h3>
+            <p><strong>Marine Cadio</strong> — Localisation : Paris — Mobile (France &amp; International).</p>
+            <p>Contact : <a href="mailto:marine.cadio3@gmail.com">marine.cadio3@gmail.com</a></p>
+          </article>
+          <article class="legal-box">
+            <h3 class="meta-label">Hébergement &amp; données</h3>
+            <p>Site statique hébergé sur GitHub Pages. Aucune adresse postale personnelle ni numéro de téléphone ne sont publiés.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- i) Colophon -->
+  <footer class="colophon">
+    <div class="container colophon__inner">
+      <p id="colophon-text"></p>
+      <a href="#top" class="colophon__top meta-label">Retour en haut ↑</a>
+    </div>
+  </footer>
+
+  <!-- Modale projet -->
+  <dialog id="project-modal" class="modal" aria-labelledby="modal-title">
+    <div class="modal__inner">
+      <button type="button" id="modal-close" class="modal__close" aria-label="Fermer la fenêtre">✕</button>
+      <p id="modal-category" class="kicker"></p>
+      <h3 id="modal-title" class="modal__title"></h3>
+      <p id="modal-date" class="meta-label modal__date"></p>
+      <figure class="modal__figure">
+        <img id="modal-image" src="" alt="" loading="lazy" />
+      </figure>
+      <p id="modal-body" class="modal__body"></p>
+      <p id="modal-stack" class="meta-label modal__stack"></p>
+      <div class="modal__links">
+        <a id="modal-demo" href="#contact" class="btn btn--primary">Contacter au sujet du projet</a>
+        <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--outline">Code source</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Easter Egg : taper "news" -->
+  <dialog id="easter-modal" class="modal modal--extra" aria-labelledby="easter-title">
+    <div class="modal__inner">
+      <button type="button" id="easter-close" class="modal__close" aria-label="Fermer l'édition extraordinaire">✕</button>
+      <p class="kicker">ÉDITION EXTRAORDINAIRE · FLASH SPÉCIAL</p>
+      <h3 id="easter-title" class="modal__title">Alerte rédaction : une candidate relie ERP, IA et conseil international</h3>
+      <p class="modal__body">
+        De Paris-Saclay à Hanoï en passant par les Îles Baléares, <strong>Marine Cadio</strong> transforme les flux métier et les KPI en décisions actionnables. Les équipes conseil IT &amp; IA sont prévenues pour février 2027.
+      </p>
+      <p class="meta-label">Vous avez tapé « news » — bien joué !</p>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
